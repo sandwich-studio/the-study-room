@@ -499,7 +499,12 @@ h3{font-size:calc(19px * var(--study-text-scale))}
       <button class="theme-preset" onclick="applyThemePreset('midnight')"><span class="theme-swatch" style="background:#101827"></span>Midnight Blue</button>
       <button class="theme-preset" onclick="applyThemePreset('burgundy')"><span class="theme-swatch" style="background:#24151c"></span>Burgundy</button>
       <button class="theme-preset" onclick="applyThemePreset('ivory')"><span class="theme-swatch" style="background:#eee8d8"></span>Light Ivory</button>
-      <button class="theme-preset" onclick="applyThemePreset('pink')"><span class="theme-swatch" style="background:#f2c6d2"></span>Blush Pink</button>
+      <button class="theme-preset" onclick="applyThemePreset('rose')"><span class="theme-swatch" style="background:#3a1f2b"></span>Rose Pink</button>
+      <button class="theme-preset" onclick="applyThemePreset('dustyrose')"><span class="theme-swatch" style="background:#38252d"></span>Dusty Rose</button>
+      <button class="theme-preset" onclick="applyThemePreset('berry')"><span class="theme-swatch" style="background:#321a28"></span>Berry Pink</button>
+      <button class="theme-preset" onclick="applyThemePreset('skyblue')"><span class="theme-swatch" style="background:#203750"></span>Sky Blue</button>
+      <button class="theme-preset" onclick="applyThemePreset('ocean')"><span class="theme-swatch" style="background:#102a3a"></span>Ocean Blue</button>
+      <button class="theme-preset" onclick="applyThemePreset('royal')"><span class="theme-swatch" style="background:#1d2340"></span>Royal Blue</button>
     </div>
     <div class="theme-controls">
       <div class="theme-control">
@@ -2388,7 +2393,12 @@ const studyThemePresets={
   forest:{...defaultStudyTheme},
   midnight:{...defaultStudyTheme,bg:"#101827",sidebar:"#17243a",box:"#1c2b43",accent:"#8eb8e8",text:"#edf3fb",sidebarText:"#edf3fb",boxText:"#edf3fb"},
   burgundy:{...defaultStudyTheme,bg:"#24151c",sidebar:"#301b26",box:"#3b202d",accent:"#d9a0ad",text:"#f7eaf0",sidebarText:"#f7eaf0",boxText:"#f7eaf0"},
-  pink:{...defaultStudyTheme,bg:"#fff1f5",sidebar:"#f3dce5",box:"#fff9fb",accent:"#b85f7d",text:"#49313b",sidebarText:"#49313b",boxText:"#49313b",bgOpacity:5,sidebarOpacity:5,boxOpacity:0},
+  rose:{...defaultStudyTheme,bg:"#3a1f2b",sidebar:"#4a2635",box:"#5b3042",accent:"#e6a0b4",text:"#fff0f4",sidebarText:"#fff0f4",boxText:"#fff0f4",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  dustyrose:{...defaultStudyTheme,bg:"#38252d",sidebar:"#50333f",box:"#62404e",accent:"#d99aae",text:"#f9eef1",sidebarText:"#f9eef1",boxText:"#f9eef1",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  berry:{...defaultStudyTheme,bg:"#321a28",sidebar:"#482337",box:"#5b2b43",accent:"#f08ab2",text:"#fff0f6",sidebarText:"#fff0f6",boxText:"#fff0f6",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  skyblue:{...defaultStudyTheme,bg:"#172638",sidebar:"#203750",box:"#294763",accent:"#9cc7e8",text:"#eff6fc",sidebarText:"#eff6fc",boxText:"#eff6fc",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  ocean:{...defaultStudyTheme,bg:"#102a3a",sidebar:"#163b50",box:"#1d4a60",accent:"#79c5dd",text:"#edf8fc",sidebarText:"#edf8fc",boxText:"#edf8fc",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  royal:{...defaultStudyTheme,bg:"#1d2340",sidebar:"#292f55",box:"#353d6b",accent:"#a9b9ff",text:"#f1f2ff",sidebarText:"#f1f2ff",boxText:"#f1f2ff",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
   ivory:{...defaultStudyTheme,bg:"#eee8d8",sidebar:"#ded5c1",box:"#f8f3e8",accent:"#80602e",text:"#29271f",sidebarText:"#29271f",boxText:"#29271f",bgOpacity:10,sidebarOpacity:10,boxOpacity:5}
 };
 let activeStudyTheme={...defaultStudyTheme};
