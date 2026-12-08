@@ -1,0 +1,2072 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE STUDY ROOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#101813;--sidebar:#141f18;--card:#19251e;--card2:#202d24;
+  --border:#354333;--gold:#c5a15d;--gold-light:#e1c58e;
+  --cream:#eee9dc;--muted:#9ba69b;--green:#718b69;
+  --danger:#c87970;--input:#111b15;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+.sidebar{width:265px;min-width:265px;background:var(--sidebar);border-right:1px solid var(--border);padding:28px 18px;min-height:100vh}
+.brand{padding:8px 14px 32px;border-bottom:1px solid var(--border);margin-bottom:25px}
+.brand-name{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:2px;color:var(--gold-light)}
+.brand-tagline{color:var(--muted);font-size:10px;letter-spacing:1.5px;line-height:1.8;margin-top:8px}
+.nav-label{color:#718074;font-size:10px;letter-spacing:2px;margin:25px 14px 10px;text-transform:uppercase}
+.nav-btn{width:100%;border:0;background:transparent;color:#b2bbb1;text-align:left;padding:14px;border-radius:10px;margin:3px 0;display:flex;align-items:center;gap:13px}
+.nav-btn:hover,.nav-btn.active{background:#292d20;color:var(--gold-light)}
+.nav-icon{color:var(--gold);font-size:18px;width:22px;text-align:center}
+.main{flex:1;min-width:0;padding:38px clamp(20px,4vw,58px);max-width:1600px;margin:0 auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.eyebrow{color:var(--gold);text-transform:uppercase;font-size:10px;letter-spacing:2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(27px,4vw,38px);margin:8px 0}
+h2{font-size:25px;margin:0 0 20px}
+h3{font-size:19px;margin:0 0 12px}
+p{color:var(--muted);line-height:1.7}
+.page{display:none}.page.active{display:block}
+.welcome{background:linear-gradient(120deg,#1b2a20,#17221b);border:1px solid var(--border);border-radius:17px;padding:35px;margin-bottom:28px}
+.welcome p{max-width:650px;margin-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:25px 0 38px}
+.stat-card,.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.stat-label{color:var(--muted);font-size:12px;text-transform:uppercase}
+.stat-number{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:29px;margin:15px 0 5px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:34px 0 16px}
+.section-heading h2{margin:0}
+.growth-overview{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:28px}
+.growth-row{margin-bottom:23px}.growth-row:last-child{margin-bottom:0}
+.growth-row-top{display:flex;justify-content:space-between;margin-bottom:10px;gap:10px}
+.growth-percent{color:var(--gold-light)}
+.progress-track{height:7px;background:#344239;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#718b69,#c5a15d);border-radius:20px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.quick-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:23px;color:var(--cream);text-align:left;min-height:110px;transition:.2s}
+.quick-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.quick-icon{display:block;color:var(--gold);font-size:21px;margin-bottom:15px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+input,textarea,select{width:100%;color:var(--cream);background:var(--input);border:1px solid var(--border);border-radius:9px;padding:13px 14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+label{display:block;color:var(--muted);font-size:12px;margin:17px 0 8px}
+.search-input{max-width:340px}
+.btn{border:1px solid var(--border);border-radius:9px;padding:11px 17px;background:var(--card2);color:var(--cream);transition:.2s}
+.btn:hover{border-color:var(--gold);color:var(--gold-light)}
+.btn-primary{background:var(--gold);color:#171b14;border-color:var(--gold);font-weight:700}
+.btn-primary:hover{background:var(--gold-light);color:#171b14}
+.btn-danger{color:var(--danger)}
+.note-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:20px;align-items:start}
+.note-list{display:grid;gap:12px}
+.note-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;cursor:pointer;transition:.2s}
+.note-item:hover{border-color:var(--gold)}
+.note-item h3{margin:7px 0}
+.note-meta{font-size:11px;color:var(--muted)}
+.note-preview{color:var(--muted);margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.editor-actions,.quality-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.quality-card{margin-bottom:14px}
+.quality-card .growth-row-top{align-items:center}
+.history-item{border-left:2px solid var(--gold);padding:3px 0 15px 16px;margin:15px 0}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px}
+.muted{color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.full{grid-column:1/-1}
+.daily-box{background:linear-gradient(130deg,#1d2a20,#19251e);border:1px solid var(--border);border-radius:15px;padding:30px;margin-bottom:20px}
+.daily-verse{font-family:'Playfair Display',serif;font-size:23px;line-height:1.6;color:var(--cream);white-space:pre-wrap;overflow-wrap:anywhere}
+.daily-reference{color:var(--gold-light);margin-top:15px}
+.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}
+.footer-note{color:#778378;font-size:11px;line-height:1.7;margin-top:25px}
+.mobile-menu{display:none}
+.daily-entry-details{white-space:pre-wrap;overflow-wrap:anywhere}
+.daily-entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.daily-source-link{color:var(--gold-light);text-decoration:none}
+.daily-source-link:hover{text-decoration:underline}
+button:disabled{opacity:.55;cursor:wait}
+.storage-pill{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:5px 10px;color:var(--gold-light);font-size:11px;margin-top:8px}
+
+/* OFFICIAL DAILY TEXT PUBLICATIONS */
+
+.publication-links{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+
+.publication-link{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:17px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--cream);
+  text-decoration:none;
+  transition:.2s;
+}
+
+.publication-link:hover{
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+
+.publication-link strong{
+  color:var(--gold-light);
+  font-size:14px;
+}
+
+.publication-link span{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.publication-link .publication-action{
+  color:var(--gold);
+  margin-top:5px;
+}
+
+/* CUSTOM CONFIRMATION DIALOG */
+.confirm-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:9999;
+}
+.confirm-box{
+  width:min(420px,100%);
+  background:var(--card);
+  border:1px solid var(--gold);
+  border-radius:15px;
+  padding:25px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45);
+}
+.confirm-box h3{
+  color:var(--gold-light);
+  margin-bottom:12px;
+}
+.confirm-box p{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.confirm-box .editor-actions{
+  justify-content:flex-end;
+}
+
+@media(max-width:900px){
+.sidebar{width:220px;min-width:220px}
+.note-layout{grid-template-columns:1fr}
+.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+.app{display:block}
+.sidebar{display:none;width:100%;min-width:0;min-height:auto;padding:15px}
+.sidebar.open{display:block}
+.brand{padding-bottom:15px;margin-bottom:10px}
+.nav-label{margin-top:15px}
+.main{padding:22px 16px}
+.mobile-menu{display:inline-block}
+.stats{grid-template-columns:1fr;gap:10px}
+.stat-card{padding:17px}
+.stat-number{margin:8px 0 3px}
+.quick-grid{grid-template-columns:1fr 1fr}
+.quick-card{padding:17px}
+.welcome{padding:23px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.daily-box{padding:21px}
+.daily-verse{font-size:20px}
+.publication-links{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-name">THE STUDY ROOM</div>
+    <div class="brand-tagline">A PRIVATE SPACE FOR KNOWLEDGE,<br>REFLECTION & FAITH.</div>
+  </div>
+  <div class="nav-label">Workspace</div>
+  <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+  <button class="nav-btn" data-page="notebook"><span class="nav-icon">▤</span>My Notebook</button>
+  <div class="nav-label">Study Collection</div>
+  <button class="nav-btn" data-page="bible"><span class="nav-icon">◇</span>Bible Study</button>
+  <button class="nav-btn" data-page="gems"><span class="nav-icon">✧</span>Spiritual Gems</button>
+  <button class="nav-btn" data-page="meeting"><span class="nav-icon">▧</span>Meeting Notes</button>
+  <button class="nav-btn" data-page="daily"><span class="nav-icon">☼</span>Daily Text</button>
+  <div class="nav-label">Personal Development</div>
+  <button class="nav-btn" data-page="growth"><span class="nav-icon">◇</span>Personal Growth</button>
+  <button class="nav-btn" data-page="bookmarks"><span class="nav-icon">☆</span>Bookmarks</button>
+  <div class="nav-label">Preferences</div>
+  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+</aside>
+
+<main class="main">
+<div class="topbar">
+  <div><div class="eyebrow">YOUR PRIVATE WORKSPACE</div><h1 id="pageTitle">Welcome to your Study Room.</h1></div>
+  <button class="btn mobile-menu" onclick="toggleSidebar()">☰ Menu</button>
+</div>
+
+<section class="page active" id="page-dashboard">
+  <div class="welcome">
+    <div class="eyebrow">A PLACE TO GROW</div>
+    <h2>Knowledge. Reflection. Faith.</h2>
+    <p>A quiet place to learn, reflect, organize your thoughts, and keep track of your personal growth.</p>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-label">Total Notes</div><div class="stat-number" id="dashNotes">0</div><div class="muted">Saved entries</div></div>
+    <div class="stat-card"><div class="stat-label">Qualities</div><div class="stat-number" id="dashQualities">0</div><div class="muted">Being monitored</div></div>
+    <div class="stat-card"><div class="stat-label">Bookmarks</div><div class="stat-number" id="dashBookmarks">0</div><div class="muted">Saved favorites</div></div>
+  </div>
+  <div class="section-heading"><h2>Personal Growth Overview</h2><button class="btn" onclick="showPage('growth')">View all →</button></div>
+  <div class="growth-overview" id="dashboardGrowth"><div class="empty">Loading personal growth...</div></div>
+  <div class="section-heading"><h2>Quick Access</h2></div>
+  <div class="quick-grid">
+    <button class="quick-card" onclick="newNote('Bible Study')"><span class="quick-icon">◇</span>New Bible Study</button>
+    <button class="quick-card" onclick="newNote('Spiritual Gems')"><span class="quick-icon">✧</span>New Spiritual Gem</button>
+    <button class="quick-card" onclick="newNote('Meeting Notes')"><span class="quick-icon">▧</span>Meeting Notes</button>
+    <button class="quick-card" onclick="newNote('Personal Study')"><span class="quick-icon">▤</span>Personal Note</button>
+    <button class="quick-card" onclick="showPage('growth')"><span class="quick-icon">◇</span>Personal Growth</button>
+    <button class="quick-card" onclick="showPage('daily')"><span class="quick-icon">☼</span>Daily Text</button>
+  </div>
+  <div class="section-heading"><h2>Recently Added</h2><button class="btn" onclick="showPage('notebook')">Open notebook →</button></div>
+  <div id="recentNotes" class="note-list"></div>
+  <p class="footer-note">Personal growth percentages are only for your own reflection and tracking. They do not measure your spirituality, your worth, or your relationship with God.</p>
+</section>
+
+<section class="page" id="page-notebook">
+  <div class="section-heading"><h2>My Notebook</h2><button class="btn btn-primary" onclick="newNote()">+ New Note</button></div>
+  <div class="toolbar">
+    <input class="search-input" id="noteSearch" placeholder="Search your notes..." oninput="renderNotes()">
+    <select id="categoryFilter" onchange="renderNotes()" style="max-width:220px">
+      <option value="">All Categories</option><option>Bible Study</option><option>Spiritual Gems</option><option>Meeting Notes</option><option>Personal Study</option>
+    </select>
+  </div>
+  <div class="note-layout">
+    <div id="noteList" class="note-list"></div>
+    <div class="card" id="noteEditor">
+      <h3 id="editorHeading">Create a Note</h3><input type="hidden" id="noteId">
+      <label>Category</label>
+      <select id="noteCategory"><option>Personal Study</option><option>Bible Study</option><option>Spiritual Gems</option><option>Meeting Notes</option></select>
+      <label>Title</label><input id="noteTitle" placeholder="Enter note title">
+      <label>Content</label><textarea id="noteContent" placeholder="Write your thoughts, research, or reflections..."></textarea>
+      <div class="editor-actions">
+        <button class="btn btn-primary" onclick="saveNote()">Save Note</button><button class="btn" onclick="clearEditor()">Clear</button><button class="btn btn-danger" id="deleteNoteBtn" onclick="removeNote()" style="display:none">Delete</button>
+      </div>
+      <div class="status" id="noteStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-bible">
+  <div class="section-heading"><h2>Bible Study</h2><button class="btn btn-primary" onclick="newNote('Bible Study')">+ New Study</button></div>
+  <p>Keep your Bible research, scripture notes, and personal lessons organized in one place.</p><div id="bibleNotes" class="note-list"></div>
+</section>
+
+<section class="page" id="page-gems">
+  <div class="section-heading"><h2>Spiritual Gems</h2><button class="btn btn-primary" onclick="newNote('Spiritual Gems')">+ Add Gem</button></div>
+  <p>Save meaningful thoughts and lessons from your Bible reading.</p><div id="gemNotes" class="note-list"></div>
+</section>
+
+<section class="page" id="page-meeting">
+  <div class="section-heading"><h2>Meeting Notes</h2><button class="btn btn-primary" onclick="newNote('Meeting Notes')">+ New Entry</button></div>
+  <p>Keep your meeting preparation, comments, and personal notes together.</p><div id="meetingNotes" class="note-list"></div>
+</section>
+
+<section class="page" id="page-daily">
+  <div class="section-heading"><h2>Daily Text</h2><button class="btn" onclick="loadDailyEntries();loadAutomaticDailyText()">↻ Refresh</button></div>
+  <div class="daily-box">
+    <div class="eyebrow">OFFICIAL DAILY TEXT • JW.ORG / WOL</div>
+    <label for="dailyTextLanguage">Daily Text Language</label>
+    <select id="dailyTextLanguage" onchange="changeDailyTextLanguage()" style="max-width:260px;margin-bottom:20px">
+      <option value="tl">Tagalog</option><option value="ilo">Iloko</option><option value="en">English</option>
+    </select>
+
+    <!-- OFFICIAL PUBLICATION DOWNLOAD LINKS -->
+    <div style="margin:10px 0 22px">
+      <h3>Download the Daily Text Publication</h3>
+      <p>Open the official JW.org publication page to view or download the complete 2027 Daily Text publication.</p>
+
+      <div class="publication-links">
+
+        <a
+          class="publication-link"
+          href="https://www.jw.org/tl/library/brosyur/Pagsusuri-sa-Kasulatan-Araw-araw-2027/"
+          target="_blank"
+          rel="noopener"
+        >
+          <strong>Tagalog</strong>
+          <span>Pagsusuri sa Kasulatan Araw-araw 2027</span>
+          <span class="publication-action">Open / Download ↗</span>
+        </a>
+
+        <a
+          class="publication-link"
+          href="https://www.jw.org/ilo/libraria/broshur/Examining-the-Scriptures-Daily-2027/"
+          target="_blank"
+          rel="noopener"
+        >
+          <strong>Iloko</strong>
+          <span>Examining the Scriptures Daily 2027</span>
+          <span class="publication-action">Open / Download ↗</span>
+        </a>
+
+        <a
+          class="publication-link"
+          href="https://www.jw.org/en/library/brochures/Examining-the-Scriptures-Daily-2027/"
+          target="_blank"
+          rel="noopener"
+        >
+          <strong>English</strong>
+          <span>Examining the Scriptures Daily 2027</span>
+          <span class="publication-action">Open / Download ↗</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div id="autoDailyDate" class="daily-reference">Loading today's Daily Text...</div>
+    <div class="daily-verse" id="autoDailyVerse">Please wait...</div>
+    <div class="daily-reference" id="autoDailyReference"></div>
+    <div id="autoDailyCommentary" class="daily-entry-details" style="margin-top:20px;color:var(--muted);line-height:1.8"></div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="useAutomaticDailyText()">Use This Scripture in My Entry</button>
+      <a id="autoDailySource" href="https://wol.jw.org/tl/" target="_blank" rel="noopener" class="btn daily-source-link">Read on JW.org / WOL ↗</a>
+    </div>
+    <div class="status" id="autoDailyStatus"></div>
+  </div>
+
+  <div class="daily-box">
+    <div class="eyebrow">MY DAILY REFLECTION</div>
+    <div class="daily-verse" id="dailyDisplay">Your daily text will appear here after you save an entry.</div>
+    <div class="daily-reference" id="dailyReference"></div>
+  </div>
+
+  <div class="card">
+    <h3 id="dailyFormTitle">Save a Daily Text Entry</h3><input type="hidden" id="dailyId">
+    <div class="form-grid">
+      <div><label>Date</label><input type="date" id="dailyDate"></div>
+      <div>
+        <label>Find an entry by date</label>
+        <div style="display:flex;gap:8px"><input type="date" id="dailySearchDate"><button class="btn" onclick="findDailyByDate()">Find</button></div>
+      </div>
+    </div>
+    <label>Scripture / Daily Text</label><textarea id="dailyVerse" placeholder="Enter the scripture or daily text..."></textarea>
+    <label>Bible Reference</label><input id="dailyRef" placeholder="Example: Matthew 6:33">
+    <label>Explanation</label><textarea id="dailyExplanation" placeholder="Write the explanation or key points..."></textarea>
+    <label>Related Scriptures</label><textarea id="dailyRelated" placeholder="Add related Bible verses..."></textarea>
+    <label>Personal Reflection</label><textarea id="dailyReflection" placeholder="What did you learn? How can you apply it?"></textarea>
+    <div class="editor-actions">
+      <button class="btn btn-primary" id="dailySaveButton" onclick="saveDailyText()">Save Entry</button>
+      <button class="btn" onclick="clearDailyForm()">Clear Form</button>
+      <button class="btn btn-danger" id="dailyDeleteButton" onclick="deleteDailyEntry()" style="display:none">Delete Entry</button>
+    </div>
+    <div class="status" id="dailyStatus"></div>
+  </div>
+  <div class="section-heading"><h2>Saved Entries</h2><input class="search-input" id="dailySearch" placeholder="Search entries..." oninput="renderDailyEntries()"></div>
+  <div id="dailyList" class="note-list"><div class="empty">Loading saved entries...</div></div>
+  <p class="footer-note">The automatic Daily Text is retrieved from the Watchtower ONLINE LIBRARY. Your personal notes and reflections are saved locally in this browser using IndexedDB.</p>
+</section>
+
+<section class="page" id="page-growth">
+  <div class="section-heading"><h2>Personal Growth Monitor</h2><button class="btn" onclick="clearGrowthForm()">+ New Quality</button></div>
+  <p>A personal space to reflect on qualities you want to develop. You decide when and how to update your progress.</p>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-label">Qualities</div><div class="stat-number" id="growthTotal">0</div><div class="muted">Being monitored</div></div>
+    <div class="stat-card"><div class="stat-label">Average Percentage</div><div class="stat-number" id="growthAverage">0%</div><div class="muted">Based on your entries</div></div>
+    <div class="stat-card"><div class="stat-label">Updates</div><div class="stat-number" id="growthUpdates">0</div><div class="muted">Saved history entries</div></div>
+  </div>
+  <div class="card">
+    <h3 id="growthFormTitle">Add a Quality</h3><input type="hidden" id="qualityId">
+    <label>Quality</label><input id="qualityName" placeholder="Example: Patience, Humility, Self-control">
+    <div class="form-grid">
+      <div><label>Your Personal Percentage (%)</label><input type="number" id="qualityPercentage" min="0" max="100" step="1" placeholder="0 - 100"></div>
+      <div><label>Update Frequency</label><select id="qualityFrequency"><option>Daily</option><option selected>Weekly</option><option>Monthly</option><option>Yearly</option></select></div>
+    </div>
+    <label>Personal Reflection</label><textarea id="qualityReflection" placeholder="What have you noticed? What can you improve?"></textarea>
+    <div class="editor-actions"><button class="btn btn-primary" onclick="saveGrowth()">Save Update</button><button class="btn" onclick="clearGrowthForm()">Clear</button></div>
+    <div class="status" id="growthStatus"></div>
+  </div>
+  <div class="section-heading"><h2>My Qualities</h2></div><div id="growthList"></div>
+  <div class="section-heading"><h2>Progress History</h2></div>
+  <div class="card" id="growthHistory"><div class="empty">Choose a quality and select View History.</div></div>
+  <p class="footer-note">These percentages are personal self-assessments only. They are not a measure of actual spirituality, personal worth, or God's approval.</p>
+</section>
+
+<section class="page" id="page-bookmarks">
+  <div class="section-heading"><h2>Bookmarks</h2></div><p>Your saved favorite notes.</p><div id="bookmarkList" class="note-list"></div>
+</section>
+
+<section class="page" id="page-settings">
+  <div class="section-heading"><h2>Settings</h2></div>
+  <div class="card"><h3>About The Study Room</h3><p>A private space for knowledge, reflection, and faith.</p><p class="muted">Version 2.1 • Local-first</p></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Your Data</h3>
+    <p>Export your notes, personal growth records, bookmarks, and Daily Text entries as a JSON backup file.</p>
+    <button class="btn btn-primary" onclick="exportNotes()">Export Backup</button>
+    <div class="status" id="backupStatus"></div>
+
+    <div style="border-top:1px solid var(--border);margin:22px 0"></div>
+
+    <h3>Restore Your Backup</h3>
+    <p>Select a previously exported THE STUDY ROOM JSON backup file to restore your records on this device.</p>
+    <input
+      type="file"
+      id="backupFileInput"
+      accept=".json,application/json"
+      style="display:none"
+      onchange="importBackup(event)"
+    >
+    <button class="btn btn-primary" id="importBackupButton" onclick="document.getElementById('backupFileInput').click()">Import / Restore Backup</button>
+    <div class="status" id="restoreStatus"></div>
+    <p class="footer-note">Important: Restoring a backup replaces your current notes, qualities, progress history, bookmarks, and Daily Text entries with the records in the selected backup. Export your current data first if you want to keep a separate copy.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Storage Information</h3>
+    <p>Your personal records and Daily Text cache are saved in IndexedDB in this browser on this device. They are not saved to the app owner's Google Sheets.</p>
+    <p>Use Export Backup regularly to keep a separate copy of your records. Browser data cleanup or device changes may affect locally stored information.</p>
+    <div class="storage-pill" id="storageStatus">Checking local storage...</div>
+  </div>
+</section>
+</main>
+</div>
+
+<!-- CUSTOM CONFIRMATION DIALOG -->
+<div id="confirmModal" class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">Confirm deletion</h3>
+    <p id="confirmMessage"></p>
+    <div class="editor-actions">
+      <button class="btn btn-danger" id="confirmYes">Delete</button>
+      <button class="btn" id="confirmNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* DATABASE CONFIGURATION */
+
+const DB_NAME = 'TheStudyRoomDB';
+const DB_VERSION = 2;
+
+let db = null;
+let dbReady = false;
+
+let notes = [];
+let qualities = [];
+let bookmarks = [];
+let dailyEntries = [];
+let qualityHistory = [];
+let automaticDailyText = null;
+let dailyTextRequestNumber = 0;
+
+const pageTitles = {
+  dashboard:'Welcome to your Study Room.',
+  notebook:'My Notebook',
+  bible:'Bible Study',
+  gems:'Spiritual Gems',
+  meeting:'Meeting Notes',
+  daily:'Daily Text',
+  growth:'Personal Growth',
+  bookmarks:'Bookmarks',
+  settings:'Settings'
+};
+
+function showStatus(id,message){
+  const el=document.getElementById(id);
+  if(el)el.textContent=message;
+}
+
+/* CUSTOM CONFIRMATION */
+
+function showAppConfirm(message,title='Confirm deletion',confirmLabel='Delete'){
+  return new Promise(resolve=>{
+    const modal=document.getElementById('confirmModal');
+    const yes=document.getElementById('confirmYes');
+    const no=document.getElementById('confirmNo');
+
+    document.getElementById('confirmTitle').textContent=title;
+    document.getElementById('confirmMessage').textContent=message;
+    yes.textContent=confirmLabel;
+
+    const finish=value=>{
+      modal.style.display='none';
+      yes.onclick=null;
+      no.onclick=null;
+      resolve(value);
+    };
+
+    yes.onclick=()=>finish(true);
+    no.onclick=()=>finish(false);
+
+    modal.style.display='flex';
+    yes.focus();
+  });
+}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function isAppsScriptAvailable(){
+  return typeof google!=='undefined' && google.script && google.script.run;
+}
+
+/* INDEXEDDB SETUP */
+
+function openStudyDatabase(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){
+      reject(new Error('IndexedDB is not supported by this browser.'));
+      return;
+    }
+
+    const request=indexedDB.open(DB_NAME,DB_VERSION);
+
+    request.onupgradeneeded=event=>{
+      const database=event.target.result;
+
+      if(!database.objectStoreNames.contains('notes')){
+        database.createObjectStore('notes',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('qualities')){
+        database.createObjectStore('qualities',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('qualityHistory')){
+        const store=database.createObjectStore('qualityHistory',{keyPath:'id'});
+        store.createIndex('qualityId','qualityId',{unique:false});
+      }
+
+      if(!database.objectStoreNames.contains('dailyEntries')){
+        database.createObjectStore('dailyEntries',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('bookmarks')){
+        database.createObjectStore('bookmarks',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('dailyTextCache')){
+        database.createObjectStore('dailyTextCache',{keyPath:'language'});
+      }
+    };
+
+    request.onsuccess=()=>resolve(request.result);
+
+    request.onerror=()=>{
+      reject(request.error || new Error('Unable to open local database.'));
+    };
+
+    request.onblocked=()=>{
+      reject(new Error('Database upgrade is blocked by another open tab. Close other Study Room tabs and try again.'));
+    };
+  });
+}
+
+function storeRequest(storeName,mode,operation){
+  return new Promise((resolve,reject)=>{
+    if(!db){
+      reject(new Error('Local database is not ready.'));
+      return;
+    }
+
+    let transaction;
+
+    try{
+      transaction=db.transaction(storeName,mode);
+    }catch(error){
+      reject(error);
+      return;
+    }
+
+    const store=transaction.objectStore(storeName);
+    let request;
+    let result;
+
+    try{
+      request=operation(store);
+    }catch(error){
+      reject(error);
+      return;
+    }
+
+    if(request){
+      request.onsuccess=()=>{result=request.result;};
+      request.onerror=()=>reject(request.error);
+    }
+
+    transaction.oncomplete=()=>resolve(result);
+    transaction.onerror=()=>reject(transaction.error || new Error('Database transaction failed.'));
+    transaction.onabort=()=>reject(transaction.error || new Error('Database transaction was cancelled.'));
+  });
+}
+
+function dbGetAll(storeName){
+  return storeRequest(storeName,'readonly',store=>store.getAll());
+}
+
+function dbPut(storeName,value){
+  return storeRequest(storeName,'readwrite',store=>store.put(value));
+}
+
+function dbDelete(storeName,key){
+  return storeRequest(storeName,'readwrite',store=>store.delete(key));
+}
+
+function dbGet(storeName,key){
+  return storeRequest(storeName,'readonly',store=>store.get(key));
+}
+
+/* INITIALIZATION */
+
+async function initializeApp(){
+  try{
+    db=await openStudyDatabase();
+    dbReady=true;
+
+    await loadAllLocalData();
+
+    updateStorageStatus('Local database ready');
+    showStatus('noteStatus','Your workspace is ready.');
+
+  }catch(error){
+    console.error(error);
+    updateStorageStatus('Local storage unavailable');
+
+    alert('Unable to start local storage: '+error.message+
+      '\nPlease use an updated browser with IndexedDB enabled.');
+
+    return;
+  }
+
+  const savedLanguage=localStorage.getItem('studyRoomDailyTextLanguage')||'tl';
+
+  document.getElementById('dailyTextLanguage').value=
+    ['tl','ilo','en'].includes(savedLanguage)?savedLanguage:'tl';
+
+  document.getElementById('dailyDate').value=getLocalDateString();
+  document.getElementById('dailySearchDate').value=getLocalDateString();
+
+  renderNotes();
+  renderGrowth();
+  renderDailyEntries();
+  renderBookmarks();
+  updateDashboard();
+
+  await loadAutomaticDailyText();
+}
+
+async function loadAllLocalData(){
+  const results=await Promise.all([
+    dbGetAll('notes'),
+    dbGetAll('qualities'),
+    dbGetAll('bookmarks'),
+    dbGetAll('dailyEntries'),
+    dbGetAll('qualityHistory')
+  ]);
+
+  notes=sortNewest(results[0]||[]);
+  qualities=sortNewest(results[1]||[]);
+  bookmarks=results[2]||[];
+  dailyEntries=sortNewest(results[3]||[]);
+  qualityHistory=sortNewest(results[4]||[]);
+}
+
+function sortNewest(items){
+  return items.sort((a,b)=>
+    new Date(b.updated||b.date||0)-new Date(a.updated||a.date||0)
+  );
+}
+
+function updateStorageStatus(message){
+  const el=document.getElementById('storageStatus');
+  if(el)el.textContent=message;
+}
+
+/* NAVIGATION */
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  document.querySelectorAll('.nav-btn').forEach(b=>
+    b.classList.toggle('active',b.dataset.page===name)
+  );
+
+  const page=document.getElementById('page-'+name);
+  if(page)page.classList.add('active');
+
+  document.getElementById('pageTitle').textContent=pageTitles[name]||'THE STUDY ROOM';
+  document.getElementById('sidebar').classList.remove('open');
+
+  if(name==='growth')renderGrowth();
+  if(name==='bookmarks')renderBookmarks();
+
+  if(name==='daily'){
+    renderDailyEntries();
+    if(!automaticDailyText)loadAutomaticDailyText();
+  }
+
+  renderNotes();
+  updateDashboard();
+}
+
+document.querySelectorAll('.nav-btn').forEach(button=>{
+  button.addEventListener('click',()=>showPage(button.dataset.page));
+});
+
+/* NOTES */
+
+async function newNote(category){
+  showPage('notebook');
+  clearEditor();
+
+  if(category)document.getElementById('noteCategory').value=category;
+
+  document.getElementById('noteTitle').focus();
+  document.getElementById('noteEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function clearEditor(){
+  document.getElementById('noteId').value='';
+  document.getElementById('noteTitle').value='';
+  document.getElementById('noteContent').value='';
+  document.getElementById('noteCategory').value='Personal Study';
+  document.getElementById('editorHeading').textContent='Create a Note';
+  document.getElementById('deleteNoteBtn').style.display='none';
+  showStatus('noteStatus','');
+}
+
+function editNote(id){
+  const note=notes.find(n=>String(n.id)===String(id));
+  if(!note)return;
+
+  showPage('notebook');
+
+  document.getElementById('noteId').value=note.id;
+  document.getElementById('noteTitle').value=note.title||'';
+  document.getElementById('noteContent').value=note.content||'';
+  document.getElementById('noteCategory').value=note.category||'Personal Study';
+  document.getElementById('editorHeading').textContent='Edit Note';
+  document.getElementById('deleteNoteBtn').style.display='inline-block';
+
+  document.getElementById('noteEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function saveNote(){
+  if(!dbReady){
+    showStatus('noteStatus','Local database is not ready.');
+    return;
+  }
+
+  const id=document.getElementById('noteId').value||createId();
+  const title=document.getElementById('noteTitle').value.trim();
+  const content=document.getElementById('noteContent').value;
+  const category=document.getElementById('noteCategory').value;
+
+  if(!title&&!content.trim()){
+    showStatus('noteStatus','Please enter a title or content.');
+    return;
+  }
+
+  const existing=notes.find(n=>String(n.id)===String(id));
+  const now=new Date().toISOString();
+
+  const note={
+    id,
+    date:existing?.date||now,
+    updated:now,
+    category,
+    title:title||'Untitled',
+    content
+  };
+
+  try{
+    await dbPut('notes',note);
+    await loadAllLocalData();
+    renderNotes();
+    updateDashboard();
+    showStatus('noteStatus','Note saved on this device.');
+    clearEditor();
+  }catch(error){
+    console.error(error);
+    showStatus('noteStatus','Unable to save note: '+error.message);
+  }
+}
+
+/* DELETE NOTE: CUSTOM DIALOG */
+
+async function removeNote(){
+  const id=document.getElementById('noteId').value;
+  if(!id)return;
+
+  await deleteNoteById(id);
+}
+
+async function deleteNoteById(id){
+  const note=notes.find(n=>String(n.id)===String(id));
+  if(!note)return;
+
+  const confirmed=await showAppConfirm(
+    'Delete "'+(note.title||'Untitled')+
+    '"?\n\nThis action cannot be undone.',
+    'Delete Note',
+    'Delete'
+  );
+
+  if(!confirmed)return;
+
+  try{
+    await dbDelete('notes',id);
+
+    const related=bookmarks.filter(
+      b=>String(b.noteId)===String(id)
+    );
+
+    for(const item of related){
+      await dbDelete('bookmarks',item.id);
+    }
+
+    if(String(document.getElementById('noteId').value)===String(id)){
+      clearEditor();
+    }
+
+    await loadAllLocalData();
+
+    renderNotes();
+    renderBookmarks();
+    updateDashboard();
+
+    showStatus('noteStatus','Note deleted from this device.');
+
+  }catch(error){
+    console.error(error);
+    showStatus('noteStatus','Unable to delete: '+error.message);
+  }
+}
+
+function renderNotes(){
+  const list=document.getElementById('noteList');
+  if(!list)return;
+
+  const search=(document.getElementById('noteSearch')?.value||'').toLowerCase();
+  const category=document.getElementById('categoryFilter')?.value||'';
+
+  const filtered=notes.filter(note=>
+    ((note.title||'').toLowerCase().includes(search)||
+     (note.content||'').toLowerCase().includes(search))&&
+    (!category||note.category===category)
+  );
+
+  list.innerHTML='';
+
+  if(!filtered.length){
+    list.innerHTML='<div class="empty">No notes found. Create your first note.</div>';
+  }else{
+    filtered.forEach(note=>list.appendChild(createNoteCard(note)));
+  }
+
+  renderCategoryPages();
+}
+
+function createNoteCard(note){
+  const card=document.createElement('div');
+  card.className='note-item';
+
+  const title=document.createElement('h3');
+  title.textContent=note.title||'Untitled';
+
+  const meta=document.createElement('div');
+  meta.className='note-meta';
+  meta.textContent=(note.category||'Personal Study')+' • '+formatDate(note.updated||note.date);
+
+  const preview=document.createElement('p');
+  preview.className='note-preview';
+  preview.textContent=(note.content||'').slice(0,150);
+
+  const actions=document.createElement('div');
+  actions.className='editor-actions';
+
+  const edit=document.createElement('button');
+  edit.className='btn';
+  edit.textContent='Open';
+  edit.onclick=event=>{
+    event.stopPropagation();
+    editNote(note.id);
+  };
+
+  const mark=document.createElement('button');
+  mark.className='btn';
+  mark.textContent=isBookmarked(note.id)?'★ Saved':'☆ Bookmark';
+  mark.onclick=event=>{
+    event.stopPropagation();
+    toggleBookmark(note.id);
+  };
+
+  const del=document.createElement('button');
+  del.className='btn btn-danger';
+  del.textContent='Delete';
+  del.onclick=event=>{
+    event.stopPropagation();
+    deleteNoteById(note.id);
+  };
+
+  actions.append(edit,mark,del);
+  card.append(title,meta,preview,actions);
+  card.onclick=()=>editNote(note.id);
+
+  return card;
+}
+
+function renderCategoryPages(){
+  const groups={
+    bibleNotes:'Bible Study',
+    gemNotes:'Spiritual Gems',
+    meetingNotes:'Meeting Notes'
+  };
+
+  Object.entries(groups).forEach(([elementId,category])=>{
+    const box=document.getElementById(elementId);
+    if(!box)return;
+
+    box.innerHTML='';
+
+    const items=notes.filter(note=>note.category===category);
+
+    if(!items.length){
+      box.innerHTML='<div class="empty">No entries yet.</div>';
+      return;
+    }
+
+    items.forEach(note=>box.appendChild(createNoteCard(note)));
+  });
+}
+
+/* BOOKMARKS */
+
+function isBookmarked(noteId){
+  return bookmarks.some(item=>String(item.noteId)===String(noteId));
+}
+
+async function toggleBookmark(noteId){
+  try{
+    const existing=bookmarks.find(item=>String(item.noteId)===String(noteId));
+
+    if(existing){
+      await dbDelete('bookmarks',existing.id);
+    }else{
+      await dbPut('bookmarks',{
+        id:createId(),
+        noteId,
+        date:new Date().toISOString()
+      });
+    }
+
+    bookmarks=await dbGetAll('bookmarks');
+    renderNotes();
+    renderBookmarks();
+    updateDashboard();
+
+  }catch(error){
+    console.error(error);
+    alert('Unable to update bookmark: '+error.message);
+  }
+}
+
+function renderBookmarks(){
+  const box=document.getElementById('bookmarkList');
+  if(!box)return;
+
+  box.innerHTML='';
+
+  const saved=notes.filter(note=>isBookmarked(note.id));
+
+  if(!saved.length){
+    box.innerHTML='<div class="empty">You have no bookmarks yet.</div>';
+    return;
+  }
+
+  saved.forEach(note=>box.appendChild(createNoteCard(note)));
+}
+
+/* PERSONAL GROWTH */
+
+function renderGrowth(){
+  const box=document.getElementById('growthList');
+  if(!box)return;
+
+  box.innerHTML='';
+
+  const total=qualities.length;
+
+  const average=total
+    ?Math.round(qualities.reduce((sum,item)=>sum+Number(item.percentage||0),0)/total)
+    :0;
+
+  document.getElementById('growthTotal').textContent=total;
+  document.getElementById('growthAverage').textContent=average+'%';
+  document.getElementById('growthUpdates').textContent=qualityHistory.length;
+
+  if(!total){
+    box.innerHTML='<div class="empty">No qualities added yet. Start with one quality you want to develop.</div>';
+  }
+
+  qualities.forEach(item=>{
+    const card=document.createElement('div');
+    card.className='card quality-card';
+
+    const top=document.createElement('div');
+    top.className='growth-row-top';
+
+    const name=document.createElement('strong');
+    name.textContent=item.quality;
+
+    const percent=document.createElement('span');
+    percent.className='growth-percent';
+    percent.textContent=Number(item.percentage)+'%';
+
+    top.append(name,percent);
+
+    const track=document.createElement('div');
+    track.className='progress-track';
+
+    const fill=document.createElement('div');
+    fill.className='progress-fill';
+    fill.style.width=Math.max(0,Math.min(100,Number(item.percentage)))+'%';
+
+    track.append(fill);
+
+    const frequency=document.createElement('p');
+    frequency.textContent='Update frequency: '+(item.frequency||'Weekly');
+
+    const reflection=document.createElement('p');
+    reflection.textContent=item.reflection||'No reflection added.';
+    reflection.style.whiteSpace='pre-wrap';
+
+    const actions=document.createElement('div');
+    actions.className='quality-actions';
+
+    const edit=document.createElement('button');
+    edit.className='btn';
+    edit.textContent='Edit / Update';
+    edit.onclick=()=>editGrowth(item.id);
+
+    const history=document.createElement('button');
+    history.className='btn';
+    history.textContent='View History';
+    history.onclick=()=>showGrowthHistory(item.id);
+
+    const del=document.createElement('button');
+    del.className='btn btn-danger';
+    del.textContent='Delete';
+    del.onclick=()=>deleteGrowth(item.id);
+
+    actions.append(edit,history,del);
+    card.append(top,track,frequency,reflection,actions);
+    box.append(card);
+  });
+
+  document.getElementById('dashQualities').textContent=total;
+  renderDashboardGrowth();
+}
+
+async function saveGrowth(){
+  if(!dbReady){
+    showStatus('growthStatus','Local database is not ready.');
+    return;
+  }
+
+  const id=document.getElementById('qualityId').value||createId();
+  const quality=document.getElementById('qualityName').value.trim();
+  const input=document.getElementById('qualityPercentage').value;
+  const percentage=Number(input);
+  const frequency=document.getElementById('qualityFrequency').value;
+  const reflection=document.getElementById('qualityReflection').value;
+
+  if(!quality){
+    showStatus('growthStatus','Please enter a quality name.');
+    return;
+  }
+
+  if(input===''||!Number.isFinite(percentage)||percentage<0||percentage>100){
+    showStatus('growthStatus','Enter a percentage from 0 to 100.');
+    return;
+  }
+
+  const now=new Date().toISOString();
+  const existing=qualities.find(item=>String(item.id)===String(id));
+
+  const data={
+    id,
+    quality,
+    percentage,
+    frequency,
+    reflection,
+    created:existing?.created||now,
+    updated:now
+  };
+
+  try{
+    await dbPut('qualities',data);
+
+    await dbPut('qualityHistory',{
+      id:createId(),
+      qualityId:id,
+      quality,
+      percentage,
+      frequency,
+      reflection,
+      updated:now
+    });
+
+    await loadAllLocalData();
+    renderGrowth();
+    updateDashboard();
+    clearGrowthForm();
+
+    showStatus('growthStatus','Your update and history have been saved on this device.');
+
+  }catch(error){
+    showStatus('growthStatus','Unable to save: '+error.message);
+  }
+}
+
+function editGrowth(id){
+  const item=qualities.find(q=>String(q.id)===String(id));
+  if(!item)return;
+
+  document.getElementById('qualityId').value=item.id;
+  document.getElementById('qualityName').value=item.quality||'';
+  document.getElementById('qualityPercentage').value=item.percentage;
+  document.getElementById('qualityFrequency').value=item.frequency||'Weekly';
+  document.getElementById('qualityReflection').value=item.reflection||'';
+  document.getElementById('growthFormTitle').textContent='Update Quality';
+
+  document.getElementById('qualityName').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+async function deleteGrowth(id){
+  const item=qualities.find(q=>String(q.id)===String(id));
+  if(!item)return;
+
+  const confirmed=await showAppConfirm(
+    'Delete "'+item.quality+'" and all its progress history?\n\nThis action cannot be undone.',
+    'Delete Quality',
+    'Delete'
+  );
+
+  if(!confirmed)return;
+
+  try{
+    await dbDelete('qualities',id);
+
+    const relatedHistory=qualityHistory.filter(
+      entry=>String(entry.qualityId)===String(id)
+    );
+
+    for(const entry of relatedHistory){
+      await dbDelete('qualityHistory',entry.id);
+    }
+
+    if(String(document.getElementById('qualityId').value)===String(id)){
+      clearGrowthForm();
+    }
+
+    await loadAllLocalData();
+
+    renderGrowth();
+    updateDashboard();
+
+    document.getElementById('growthHistory').innerHTML=
+      '<div class="empty">Choose a quality and select View History.</div>';
+
+    showStatus(
+      'growthStatus',
+      'Quality and its progress history deleted successfully.'
+    );
+
+  }catch(error){
+    console.error(error);
+    showStatus(
+      'growthStatus',
+      'Unable to delete quality: '+error.message
+    );
+  }
+}
+
+function clearGrowthForm(){
+  document.getElementById('qualityId').value='';
+  document.getElementById('qualityName').value='';
+  document.getElementById('qualityPercentage').value='';
+  document.getElementById('qualityFrequency').value='Weekly';
+  document.getElementById('qualityReflection').value='';
+  document.getElementById('growthFormTitle').textContent='Add a Quality';
+
+  showStatus('growthStatus','');
+}
+
+async function showGrowthHistory(id){
+  const box=document.getElementById('growthHistory');
+  box.innerHTML='<div class="empty">Loading history...</div>';
+
+  try{
+    const history=(await dbGetAll('qualityHistory'))
+      .filter(item=>String(item.qualityId)===String(id))
+      .sort((a,b)=>new Date(b.updated)-new Date(a.updated));
+
+    box.innerHTML='';
+
+    if(!history.length){
+      box.innerHTML='<div class="empty">No history entries found.</div>';
+      return;
+    }
+
+    history.forEach(item=>{
+      const entry=document.createElement('div');
+      entry.className='history-item';
+
+      const title=document.createElement('strong');
+      title.textContent=item.percentage+'% • '+item.quality;
+
+      const date=document.createElement('p');
+      date.textContent=formatDate(item.updated)+' • '+item.frequency;
+
+      const reflection=document.createElement('p');
+      reflection.textContent=item.reflection||'No reflection recorded.';
+      reflection.style.whiteSpace='pre-wrap';
+
+      entry.append(title,date,reflection);
+      box.append(entry);
+    });
+
+  }catch(error){
+    box.textContent='Unable to load history: '+error.message;
+  }
+}
+
+function renderDashboardGrowth(){
+  const box=document.getElementById('dashboardGrowth');
+  if(!box)return;
+
+  box.innerHTML='';
+
+  if(!qualities.length){
+    box.innerHTML='<div class="empty">Add a quality in Personal Growth to see your overview here.</div>';
+    return;
+  }
+
+  qualities.forEach(item=>{
+    const row=document.createElement('div');
+    row.className='growth-row';
+
+    const top=document.createElement('div');
+    top.className='growth-row-top';
+
+    const name=document.createElement('span');
+    name.textContent=item.quality;
+
+    const percent=document.createElement('span');
+    percent.className='growth-percent';
+    percent.textContent=Number(item.percentage)+'%';
+
+    top.append(name,percent);
+
+    const track=document.createElement('div');
+    track.className='progress-track';
+
+    const fill=document.createElement('div');
+    fill.className='progress-fill';
+    fill.style.width=Math.max(0,Math.min(100,Number(item.percentage)))+'%';
+
+    track.append(fill);
+    row.append(top,track);
+    box.append(row);
+  });
+}
+
+/* AUTOMATIC DAILY TEXT CACHE: INDEXEDDB */
+
+function getSelectedDailyTextLanguage(){
+  const selector=document.getElementById('dailyTextLanguage');
+  return selector?selector.value:'tl';
+}
+
+async function saveAutomaticDailyTextCache(language,result){
+  if(!dbReady||!result)return;
+
+  const record={
+    language,
+    result,
+    savedAt:new Date().toISOString()
+  };
+
+  await dbPut('dailyTextCache',record);
+}
+
+async function getAutomaticDailyTextCache(language){
+  if(!dbReady)return null;
+
+  const record=await dbGet('dailyTextCache',language);
+  return record&&record.result?record.result:null;
+}
+
+function displayAutomaticDailyText(result,isCached){
+  if(!result)return;
+
+  automaticDailyText=result;
+
+  document.getElementById('autoDailyDate').textContent=
+    (result.dateLabel||result.date||'')+(isCached?' • Cached copy':'');
+
+  document.getElementById('autoDailyVerse').textContent=result.verse||'';
+  document.getElementById('autoDailyReference').textContent=result.reference||'';
+  document.getElementById('autoDailyCommentary').textContent=result.commentary||'';
+
+  document.getElementById('autoDailySource').href=
+    result.sourceUrl||'https://wol.jw.org/tl/';
+}
+
+async function changeDailyTextLanguage(){
+  const language=getSelectedDailyTextLanguage();
+
+  localStorage.setItem('studyRoomDailyTextLanguage',language);
+
+  automaticDailyText=null;
+
+  await loadAutomaticDailyText(language);
+}
+
+async function loadAutomaticDailyText(language){
+  const verseBox=document.getElementById('autoDailyVerse');
+  const dateBox=document.getElementById('autoDailyDate');
+  const referenceBox=document.getElementById('autoDailyReference');
+  const commentaryBox=document.getElementById('autoDailyCommentary');
+
+  if(!verseBox||!dateBox)return;
+
+  language=language||getSelectedDailyTextLanguage()||'tl';
+
+  const requestNumber=++dailyTextRequestNumber;
+
+  let cached=null;
+
+  try{
+    cached=await getAutomaticDailyTextCache(language);
+  }catch(error){
+    console.error('Unable to read Daily Text cache:',error);
+  }
+
+  if(requestNumber!==dailyTextRequestNumber)return;
+
+  if(!isAppsScriptAvailable()){
+    if(cached){
+      displayAutomaticDailyText(cached,true);
+      showStatus('autoDailyStatus','Showing the last saved Daily Text. Connect to the internet to refresh.');
+      return;
+    }
+
+    dateBox.textContent='Daily Text unavailable';
+    verseBox.textContent='Open the deployed Study Room app while connected to the internet to retrieve the Daily Text.';
+    referenceBox.textContent='';
+    commentaryBox.textContent='';
+    showStatus('autoDailyStatus','No cached Daily Text is available on this device.');
+    return;
+  }
+
+  dateBox.textContent='Fetching today’s Daily Text...';
+  verseBox.textContent='Please wait...';
+  referenceBox.textContent='';
+  commentaryBox.textContent='';
+  showStatus('autoDailyStatus','');
+
+  google.script.run
+    .withSuccessHandler(async result=>{
+      if(requestNumber!==dailyTextRequestNumber)return;
+
+      if(!result||!result.verse){
+        if(cached){
+          displayAutomaticDailyText(cached,true);
+          showStatus('autoDailyStatus','No new Daily Text was returned. Showing the saved copy.');
+        }else{
+          showStatus('autoDailyStatus','No Daily Text was returned.');
+        }
+        return;
+      }
+
+      displayAutomaticDailyText(result,false);
+
+      try{
+        await saveAutomaticDailyTextCache(language,result);
+        showStatus('autoDailyStatus','Daily Text loaded and cached on this device in '+(result.languageName||language)+'.');
+      }catch(error){
+        console.error('Unable to save Daily Text cache:',error);
+        showStatus('autoDailyStatus','Daily Text loaded, but the local cache could not be saved.');
+      }
+    })
+    .withFailureHandler(error=>{
+      if(requestNumber!==dailyTextRequestNumber)return;
+
+      if(cached){
+        displayAutomaticDailyText(cached,true);
+        showStatus('autoDailyStatus','Unable to refresh. Showing the last saved Daily Text.');
+        return;
+      }
+
+      dateBox.textContent='Daily Text unavailable';
+      verseBox.textContent='Unable to retrieve today’s Daily Text automatically.';
+      commentaryBox.textContent='';
+      showStatus('autoDailyStatus','Error: '+(error&&error.message?error.message:'Unable to connect to WOL.'));
+    })
+    .getAutomaticDailyText(language);
+}
+
+function useAutomaticDailyText(){
+  if(!automaticDailyText){
+    showStatus('autoDailyStatus','Please wait for the Daily Text to load.');
+    return;
+  }
+
+  document.getElementById('dailyDate').value=
+    automaticDailyText.date||getLocalDateString();
+
+  document.getElementById('dailyVerse').value=automaticDailyText.verse||'';
+  document.getElementById('dailyRef').value=automaticDailyText.reference||'';
+  document.getElementById('dailyExplanation').value=automaticDailyText.commentary||'';
+
+  document.getElementById('dailyReflection').focus();
+
+  showStatus('dailyStatus','Scripture and reference added. You can now write your personal reflection.');
+
+  document.getElementById('dailyFormTitle').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* DAILY TEXT PERSONAL ENTRIES */
+
+async function loadDailyEntries(){
+  try{
+    dailyEntries=sortNewest(await dbGetAll('dailyEntries'));
+    renderDailyEntries();
+
+    showStatus(
+      'dailyStatus',
+      dailyEntries.length+' saved entr'+(dailyEntries.length===1?'y':'ies')+' on this device.'
+    );
+
+  }catch(error){
+    showStatus('dailyStatus','Unable to load local entries: '+error.message);
+  }
+}
+
+async function saveDailyText(){
+  if(!dbReady){
+    showStatus('dailyStatus','Local database is not ready.');
+    return;
+  }
+
+  const id=document.getElementById('dailyId').value||createId();
+  const date=document.getElementById('dailyDate').value;
+  const verse=document.getElementById('dailyVerse').value.trim();
+  const reference=document.getElementById('dailyRef').value.trim();
+  const explanation=document.getElementById('dailyExplanation').value.trim();
+  const relatedScriptures=document.getElementById('dailyRelated').value.trim();
+  const reflection=document.getElementById('dailyReflection').value.trim();
+
+  if(!date){
+    showStatus('dailyStatus','Please select a date.');
+    return;
+  }
+
+  if(!verse&&!reference){
+    showStatus('dailyStatus','Please enter the Daily Text or Bible reference.');
+    return;
+  }
+
+  const existing=dailyEntries.find(item=>String(item.id)===String(id));
+
+  const data={
+    id,date,verse,reference,explanation,relatedScriptures,reflection,
+    created:existing?.created||new Date().toISOString(),
+    updated:new Date().toISOString()
+  };
+
+  const button=document.getElementById('dailySaveButton');
+  button.disabled=true;
+  button.textContent='Saving...';
+
+  showStatus('dailyStatus','Saving your entry on this device...');
+
+  try{
+    await dbPut('dailyEntries',data);
+    await loadDailyEntries();
+
+    button.disabled=false;
+    button.textContent='Save Entry';
+
+    showStatus('dailyStatus','Daily Text entry saved on this device.');
+
+    clearDailyForm(false);
+
+  }catch(error){
+    button.disabled=false;
+    button.textContent='Save Entry';
+
+    showStatus('dailyStatus','Unable to save: '+error.message);
+  }
+}
+
+function clearDailyForm(showMessage=true){
+  document.getElementById('dailyId').value='';
+  document.getElementById('dailyDate').value=getLocalDateString();
+  document.getElementById('dailyVerse').value='';
+  document.getElementById('dailyRef').value='';
+  document.getElementById('dailyExplanation').value='';
+  document.getElementById('dailyRelated').value='';
+  document.getElementById('dailyReflection').value='';
+
+  document.getElementById('dailyFormTitle').textContent='Save a Daily Text Entry';
+  document.getElementById('dailySaveButton').textContent='Save Entry';
+  document.getElementById('dailyDeleteButton').style.display='none';
+
+  if(showMessage)showStatus('dailyStatus','');
+}
+
+function renderDailyEntries(){
+  const box=document.getElementById('dailyList');
+  if(!box)return;
+
+  const search=(document.getElementById('dailySearch')?.value||'').toLowerCase().trim();
+
+  const filtered=dailyEntries.filter(item=>{
+    const text=[
+      item.date,item.verse,item.reference,item.explanation,
+      item.relatedScriptures,item.reflection
+    ].join(' ').toLowerCase();
+
+    return text.includes(search);
+  });
+
+  box.innerHTML='';
+
+  if(!dailyEntries.length){
+    box.innerHTML='<div class="empty">No Daily Text entries saved yet. Add your first entry above.</div>';
+
+    document.getElementById('dailyDisplay').textContent=
+      'Your daily text will appear here after you save an entry.';
+
+    document.getElementById('dailyReference').textContent='';
+    return;
+  }
+
+  if(!filtered.length){
+    box.innerHTML='<div class="empty">No entries match your search.</div>';
+    return;
+  }
+
+  displayDailyEntry(filtered[0]);
+
+  filtered.forEach(entry=>{
+    const card=document.createElement('div');
+    card.className='note-item';
+
+    const title=document.createElement('h3');
+    title.textContent=entry.reference||'Daily Text';
+
+    const meta=document.createElement('div');
+    meta.className='note-meta';
+    meta.textContent=formatDate(entry.date);
+
+    const verse=document.createElement('p');
+    verse.className='note-preview';
+    verse.textContent=entry.verse||'';
+
+    const explanation=document.createElement('p');
+    explanation.className='note-preview';
+    explanation.textContent=entry.explanation||'';
+
+    const reflection=document.createElement('p');
+    reflection.className='note-preview';
+    reflection.textContent=entry.reflection||'';
+
+    const actions=document.createElement('div');
+    actions.className='daily-entry-actions';
+
+    const view=document.createElement('button');
+    view.className='btn';
+    view.textContent='View';
+    view.onclick=()=>displayDailyEntry(entry);
+
+    const edit=document.createElement('button');
+    edit.className='btn';
+    edit.textContent='Edit';
+    edit.onclick=()=>editDailyEntry(entry.id);
+
+    const del=document.createElement('button');
+    del.className='btn btn-danger';
+    del.textContent='Delete';
+    del.onclick=()=>deleteDailyEntry(entry.id);
+
+    actions.append(view,edit,del);
+    card.append(title,meta,verse,explanation,reflection,actions);
+    box.append(card);
+  });
+}
+
+function displayDailyEntry(entry){
+  if(!entry)return;
+
+  const parts=[];
+
+  if(entry.verse)parts.push(entry.verse);
+  if(entry.explanation)parts.push('Explanation\n'+entry.explanation);
+  if(entry.relatedScriptures)parts.push('Related Scriptures\n'+entry.relatedScriptures);
+  if(entry.reflection)parts.push('Personal Reflection\n'+entry.reflection);
+
+  document.getElementById('dailyDisplay').textContent=
+    parts.join('\n\n')||'No text has been entered.';
+
+  document.getElementById('dailyReference').textContent=
+    [entry.reference,formatDate(entry.date)].filter(Boolean).join(' • ');
+}
+
+function editDailyEntry(id){
+  const entry=dailyEntries.find(item=>String(item.id)===String(id));
+  if(!entry)return;
+
+  document.getElementById('dailyId').value=entry.id;
+  document.getElementById('dailyDate').value=normalizeDate(entry.date);
+  document.getElementById('dailyVerse').value=entry.verse||'';
+  document.getElementById('dailyRef').value=entry.reference||'';
+  document.getElementById('dailyExplanation').value=entry.explanation||'';
+  document.getElementById('dailyRelated').value=entry.relatedScriptures||'';
+  document.getElementById('dailyReflection').value=entry.reflection||'';
+
+  document.getElementById('dailyFormTitle').textContent='Edit Daily Text Entry';
+  document.getElementById('dailySaveButton').textContent='Update Entry';
+  document.getElementById('dailyDeleteButton').style.display='inline-block';
+
+  displayDailyEntry(entry);
+
+  document.getElementById('dailyFormTitle').scrollIntoView({behavior:'smooth',block:'center'});
+
+  showStatus('dailyStatus','Editing entry for '+formatDate(entry.date)+'.');
+}
+
+async function deleteDailyEntry(id){
+  if(!id)id=document.getElementById('dailyId').value;
+
+  if(!id){
+    showStatus('dailyStatus','Select an entry first.');
+    return;
+  }
+
+  if(!confirm('Are you sure you want to delete this Daily Text entry?'))return;
+
+  try{
+    await dbDelete('dailyEntries',id);
+
+    if(String(document.getElementById('dailyId').value)===String(id)){
+      clearDailyForm(false);
+    }
+
+    await loadDailyEntries();
+
+    showStatus('dailyStatus','Entry deleted from this device.');
+
+  }catch(error){
+    showStatus('dailyStatus','Unable to delete: '+error.message);
+  }
+}
+
+function findDailyByDate(){
+  const date=document.getElementById('dailySearchDate').value;
+
+  if(!date){
+    showStatus('dailyStatus','Please select a date to find.');
+    return;
+  }
+
+  const entry=dailyEntries.find(item=>normalizeDate(item.date)===date);
+
+  if(!entry){
+    showStatus('dailyStatus','No saved entry found for '+formatDate(date)+'.');
+    return;
+  }
+
+  displayDailyEntry(entry);
+  editDailyEntry(entry.id);
+}
+
+/* DATE HELPERS */
+
+function normalizeDate(value){
+  if(!value)return '';
+
+  if(typeof value==='string'){
+    const match=value.match(/^(\d{4}-\d{2}-\d{2})/);
+    if(match)return match[1];
+  }
+
+  const date=new Date(value);
+
+  if(isNaN(date.getTime()))return String(value).slice(0,10);
+
+  return date.getFullYear()+'-'+
+    String(date.getMonth()+1).padStart(2,'0')+'-'+
+    String(date.getDate()).padStart(2,'0');
+}
+
+/* DASHBOARD */
+
+function updateDashboard(){
+  document.getElementById('dashNotes').textContent=notes.length;
+  document.getElementById('dashBookmarks').textContent=bookmarks.length;
+  document.getElementById('dashQualities').textContent=qualities.length;
+
+  renderDashboardGrowth();
+
+  const recent=document.getElementById('recentNotes');
+  if(!recent)return;
+
+  recent.innerHTML='';
+
+  if(!notes.length){
+    recent.innerHTML='<div class="empty">Your recent notes will appear here.</div>';
+    return;
+  }
+
+  notes.slice(0,3).forEach(note=>recent.appendChild(createNoteCard(note)));
+}
+
+/* UTILITIES */
+
+function createId(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+
+  return 'sr-'+Date.now()+'-'+Math.random().toString(16).slice(2);
+}
+
+function getLocalDateString(){
+  const date=new Date();
+
+  return date.getFullYear()+'-'+
+    String(date.getMonth()+1).padStart(2,'0')+'-'+
+    String(date.getDate()).padStart(2,'0');
+}
+
+function formatDate(value){
+  if(!value)return '';
+
+  const normalized=normalizeDate(value);
+  const date=new Date(normalized+'T12:00:00');
+
+  if(isNaN(date.getTime()))return String(value);
+
+  return date.toLocaleDateString(undefined,{
+    year:'numeric',
+    month:'short',
+    day:'numeric'
+  });
+}
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#039;'
+  })[char]);
+}
+
+/* EXPORT LOCAL BACKUP */
+
+async function exportNotes(){
+  if(!dbReady){
+    showStatus('backupStatus','Local database is not ready yet.');
+    return;
+  }
+
+  try{
+    await loadAllLocalData();
+
+    const data={
+      app:'THE STUDY ROOM',
+      backupVersion:2,
+      exportedAt:new Date().toISOString(),
+      notes,
+      qualities,
+      qualityHistory,
+      bookmarks,
+      dailyEntries
+    };
+
+    const blob=new Blob(
+      [JSON.stringify(data,null,2)],
+      {type:'application/json'}
+    );
+
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+
+    link.href=url;
+    link.download='THE-STUDY-ROOM-backup-'+getLocalDateString()+'.json';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+    showStatus('backupStatus','Backup file created successfully.');
+
+  }catch(error){
+    console.error(error);
+    showStatus('backupStatus','Unable to create backup: '+error.message);
+  }
+}
+
+/* IMPORT / RESTORE LOCAL BACKUP */
+
+function validateBackupData(data){
+  if(!data||typeof data!=='object'||Array.isArray(data)){
+    throw new Error('The selected file does not contain a valid backup object.');
+  }
+
+  if(data.app!=='THE STUDY ROOM'){
+    throw new Error('This file is not a THE STUDY ROOM backup.');
+  }
+
+  if(data.backupVersion!==2){
+    throw new Error('Unsupported backup version. Please select a version 2 backup file.');
+  }
+
+  const requiredStores=[
+    'notes',
+    'qualities',
+    'qualityHistory',
+    'bookmarks',
+    'dailyEntries'
+  ];
+
+  requiredStores.forEach(storeName=>{
+    if(!Array.isArray(data[storeName])){
+      throw new Error('The backup is missing valid "'+storeName+'" data.');
+    }
+
+    data[storeName].forEach((record,index)=>{
+      if(
+        !record||
+        typeof record!=='object'||
+        Array.isArray(record)||
+        record.id===undefined||
+        record.id===null
+      ){
+        throw new Error(
+          'Invalid record found in "'+storeName+'" at item '+(index+1)+'.'
+        );
+      }
+    });
+  });
+
+  return requiredStores;
+}
+
+function replaceLocalDataFromBackup(data,storeNames){
+  return new Promise((resolve,reject)=>{
+    if(!db){
+      reject(new Error('Local database is not ready.'));
+      return;
+    }
+
+    let transaction;
+
+    try{
+      transaction=db.transaction(storeNames,'readwrite');
+
+      storeNames.forEach(storeName=>{
+        const store=transaction.objectStore(storeName);
+
+        store.clear();
+
+        data[storeName].forEach(record=>{
+          store.put(record);
+        });
+      });
+
+    }catch(error){
+      try{
+        if(transaction)transaction.abort();
+      }catch(abortError){
+        console.error(abortError);
+      }
+
+      reject(error);
+      return;
+    }
+
+    transaction.oncomplete=()=>{
+      resolve(true);
+    };
+
+    transaction.onerror=()=>{
+      reject(
+        transaction.error||
+        new Error('The restore transaction failed.')
+      );
+    };
+
+    transaction.onabort=()=>{
+      reject(
+        transaction.error||
+        new Error('The restore transaction was cancelled.')
+      );
+    };
+  });
+}
+
+function readBackupFile(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+
+    reader.onload=()=>{
+      try{
+        const parsed=JSON.parse(reader.result);
+        resolve(parsed);
+      }catch(error){
+        reject(new Error('The selected file is not valid JSON.'));
+      }
+    };
+
+    reader.onerror=()=>{
+      reject(new Error('Unable to read the selected backup file.'));
+    };
+
+    reader.onabort=()=>{
+      reject(new Error('Reading the backup file was cancelled.'));
+    };
+
+    reader.readAsText(file);
+  });
+}
+
+async function importBackup(event){
+  const input=event.target;
+  const file=input.files&&input.files[0];
+
+  if(!file){
+    return;
+  }
+
+  if(!dbReady){
+    showStatus('restoreStatus','Local database is not ready yet.');
+    input.value='';
+    return;
+  }
+
+  if(!file.name.toLowerCase().endsWith('.json')){
+    showStatus('restoreStatus','Please select a JSON backup file.');
+    input.value='';
+    return;
+  }
+
+  const importButton=document.getElementById('importBackupButton');
+
+  importButton.disabled=true;
+  importButton.textContent='Checking Backup...';
+  showStatus('restoreStatus','Reading and checking your backup file...');
+
+  try{
+    const backupData=await readBackupFile(file);
+    const storeNames=validateBackupData(backupData);
+
+    const summary=
+      'The backup file is valid.\n\n'+
+      'Notes: '+backupData.notes.length+'\n'+
+      'Qualities: '+backupData.qualities.length+'\n'+
+      'Progress history: '+backupData.qualityHistory.length+'\n'+
+      'Bookmarks: '+backupData.bookmarks.length+'\n'+
+      'Daily Text entries: '+backupData.dailyEntries.length+
+      '\n\nRESTORE WILL REPLACE THE CURRENT RECORDS ON THIS DEVICE.'+
+      '\n\nIf you want to keep your current records, cancel and export a backup first.';
+
+    const confirmed=await showAppConfirm(
+      summary,
+      'Confirm Backup Restore',
+      'Restore'
+    );
+
+    if(!confirmed){
+      showStatus('restoreStatus','Restore cancelled. Your existing records were not changed.');
+      return;
+    }
+
+    importButton.textContent='Restoring...';
+    showStatus('restoreStatus','Restoring your records. Please wait...');
+
+    await replaceLocalDataFromBackup(backupData,storeNames);
+
+    await loadAllLocalData();
+
+    clearEditor();
+    clearGrowthForm();
+    clearDailyForm(false);
+
+    document.getElementById('growthHistory').innerHTML=
+      '<div class="empty">Choose a quality and select View History.</div>';
+
+    renderNotes();
+    renderGrowth();
+    renderDailyEntries();
+    renderBookmarks();
+    updateDashboard();
+
+    updateStorageStatus('Local database ready');
+
+    showStatus(
+      'restoreStatus',
+      'Backup restored successfully! Your records are now available on this device.'
+    );
+
+  }catch(error){
+    console.error('Backup restore error:',error);
+
+    showStatus(
+      'restoreStatus',
+      'Restore failed. Your existing records have not been intentionally replaced. Details: '+error.message
+    );
+
+  }finally{
+    importButton.disabled=false;
+    importButton.textContent='Import / Restore Backup';
+
+    input.value='';
+  }
+}
+
+/* START APPLICATION */
+
+initializeApp();
+</script>
+</body>
+</html>
