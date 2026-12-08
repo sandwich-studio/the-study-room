@@ -197,6 +197,28 @@ button:disabled{opacity:.55;cursor:wait}
 .daily-verse{font-size:20px}
 .publication-links{grid-template-columns:1fr}
 }
+
+/* CUSTOM THEME */
+body{background-color:var(--bg);background-image:linear-gradient(var(--bg-overlay,rgba(16,24,19,.35)),var(--bg-overlay,rgba(16,24,19,.35))),var(--bg-image,none);background-size:cover;background-position:center;background-attachment:fixed}
+.sidebar{background-color:var(--sidebar);background-image:linear-gradient(var(--sidebar-overlay,rgba(20,31,24,.25)),var(--sidebar-overlay,rgba(20,31,24,.25))),var(--sidebar-image,none);background-size:cover;background-position:center}
+.card,.stat-card,.welcome,.growth-overview,.daily-box,.note-item,.quick-card,.publication-link{background-color:var(--card);background-image:linear-gradient(var(--box-overlay,rgba(25,37,30,.20)),var(--box-overlay,rgba(25,37,30,.20))),var(--box-image,none);background-size:cover;background-position:center;color:var(--box-text,var(--cream))}
+.sidebar{color:var(--sidebar-text,var(--cream))}
+.sidebar .nav-btn{color:var(--sidebar-text,#b2bbb1)}
+.sidebar .brand-name,.sidebar .nav-icon{color:var(--sidebar-accent,var(--gold-light))}
+.card,.stat-card,.welcome,.growth-overview,.daily-box,.note-item,.quick-card,.publication-link{color:var(--box-text,var(--cream))}
+.card p,.stat-card .muted,.welcome p,.growth-overview p,.daily-box p,.note-item p,.publication-link span{color:var(--box-muted,var(--muted))}
+.theme-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.theme-control{border:1px solid var(--border);border-radius:12px;padding:16px;background:rgba(0,0,0,.08)}
+.theme-control h3{margin-bottom:8px}
+.theme-control input[type=color]{height:44px;padding:4px;max-width:100%}
+.theme-control input[type=range]{padding:0;accent-color:var(--gold)}
+.theme-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.theme-preset{border:1px solid var(--border);border-radius:10px;padding:12px;text-align:left;color:var(--cream);background:var(--card);display:flex;align-items:center;gap:10px}
+.theme-swatch{width:35px;height:35px;border-radius:50%;border:2px solid rgba(255,255,255,.35);flex:0 0 auto}
+.theme-file{font-size:12px}
+.theme-help{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:650px){.theme-controls{grid-template-columns:1fr}.theme-presets{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 
@@ -419,6 +441,57 @@ button:disabled{opacity:.55;cursor:wait}
 
 <section class="page" id="page-settings">
   <div class="section-heading"><h2>Settings</h2></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Customize Theme</h3>
+    <p>Choose a ready-made theme or customize the background, sidebar, and content boxes separately. Changes are saved on this device.</p>
+    <h3>Ready-made Themes</h3>
+    <div class="theme-presets">
+      <button class="theme-preset" onclick="applyThemePreset('forest')"><span class="theme-swatch" style="background:#101813"></span>Forest Green</button>
+      <button class="theme-preset" onclick="applyThemePreset('midnight')"><span class="theme-swatch" style="background:#101827"></span>Midnight Blue</button>
+      <button class="theme-preset" onclick="applyThemePreset('burgundy')"><span class="theme-swatch" style="background:#24151c"></span>Burgundy</button>
+      <button class="theme-preset" onclick="applyThemePreset('ivory')"><span class="theme-swatch" style="background:#eee8d8"></span>Light Ivory</button>
+    </div>
+    <div class="theme-controls">
+      <div class="theme-control">
+        <h3>App Background</h3>
+        <label>Background color</label><input type="color" id="themeBgColor" value="#101813" onchange="updateThemeColor('bg',this.value)">
+        <label>Background picture</label><input class="theme-file" type="file" id="themeBgImage" accept="image/*" onchange="uploadThemeImage('bg',this)">
+        <label>Picture overlay / opacity <span id="themeBgOpacityLabel">35%</span></label><input type="range" id="themeBgOpacity" min="0" max="95" value="35" oninput="updateThemeOpacity('bg',this.value)">
+        <button class="btn" onclick="clearThemeImage('bg')">Remove picture</button>
+      </div>
+      <div class="theme-control">
+        <h3>Sidebar</h3>
+        <label>Sidebar color</label><input type="color" id="themeSidebarColor" value="#141f18" onchange="updateThemeColor('sidebar',this.value)">
+        <label>Sidebar picture</label><input class="theme-file" type="file" id="themeSidebarImage" accept="image/*" onchange="uploadThemeImage('sidebar',this)">
+        <label>Picture overlay / opacity <span id="themeSidebarOpacityLabel">25%</span></label><input type="range" id="themeSidebarOpacity" min="0" max="95" value="25" oninput="updateThemeOpacity('sidebar',this.value)">
+        <label>Sidebar text color</label><input type="color" id="themeSidebarText" value="#eee9dc" onchange="updateThemeColor('sidebarText',this.value)">
+        <button class="btn" onclick="clearThemeImage('sidebar')">Remove picture</button>
+      </div>
+      <div class="theme-control">
+        <h3>Content Boxes</h3>
+        <label>Box color</label><input type="color" id="themeBoxColor" value="#19251e" onchange="updateThemeColor('box',this.value)">
+        <label>Box picture</label><input class="theme-file" type="file" id="themeBoxImage" accept="image/*" onchange="uploadThemeImage('box',this)">
+        <label>Picture overlay / opacity <span id="themeBoxOpacityLabel">20%</span></label><input type="range" id="themeBoxOpacity" min="0" max="95" value="20" oninput="updateThemeOpacity('box',this.value)">
+        <label>Box text color</label><input type="color" id="themeBoxText" value="#eee9dc" onchange="updateThemeColor('boxText',this.value)">
+        <button class="btn" onclick="clearThemeImage('box')">Remove picture</button>
+      </div>
+      <div class="theme-control">
+        <h3>Text & Accents</h3>
+        <label>Main text color</label><input type="color" id="themeTextColor" value="#eee9dc" onchange="updateThemeColor('text',this.value)">
+        <label>Accent color</label><input type="color" id="themeAccentColor" value="#c5a15d" onchange="updateThemeColor('accent',this.value)">
+        <p class="theme-help">Use light text on dark surfaces and dark text on light surfaces. You can fine-tune each text color above.</p>
+        <button class="btn" onclick="autoThemeText()">Auto text contrast</button>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="saveTheme()">Save Theme</button>
+      <button class="btn" onclick="resetTheme()">Reset Default</button>
+    </div>
+    <div class="status" id="themeStatus"></div>
+    <p class="theme-help">Tip: large photos are automatically resized before saving to help reduce device storage use. Themes are stored locally on this device and are not synced to other devices.</p>
+  </div>
+
   <div class="card"><h3>About The Study Room</h3><p>A private space for knowledge, reflection, and faith.</p><p class="muted">Version 2.1 • Local-first</p></div>
 
   <div class="card" style="margin-top:16px">
@@ -661,6 +734,8 @@ async function initializeApp(){
 
     return;
   }
+
+  loadStudyTheme();
 
   const savedLanguage=localStorage.getItem('studyRoomDailyTextLanguage')||'tl';
 
@@ -2076,6 +2151,136 @@ async function importBackup(event){
 
     input.value='';
   }
+}
+
+
+/* THEME CUSTOMIZATION */
+const defaultStudyTheme={
+  bg:"#101813",sidebar:"#141f18",box:"#19251e",text:"#eee9dc",
+  sidebarText:"#eee9dc",boxText:"#eee9dc",accent:"#c5a15d",
+  bgOpacity:35,sidebarOpacity:25,boxOpacity:20,
+  bgImage:"",sidebarImage:"",boxImage:""
+};
+const studyThemePresets={
+  forest:{...defaultStudyTheme},
+  midnight:{...defaultStudyTheme,bg:"#101827",sidebar:"#17243a",box:"#1c2b43",accent:"#8eb8e8",text:"#edf3fb",sidebarText:"#edf3fb",boxText:"#edf3fb"},
+  burgundy:{...defaultStudyTheme,bg:"#24151c",sidebar:"#301b26",box:"#3b202d",accent:"#d9a0ad",text:"#f7eaf0",sidebarText:"#f7eaf0",boxText:"#f7eaf0"},
+  ivory:{...defaultStudyTheme,bg:"#eee8d8",sidebar:"#ded5c1",box:"#f8f3e8",accent:"#80602e",text:"#29271f",sidebarText:"#29271f",boxText:"#29271f",bgOpacity:10,sidebarOpacity:10,boxOpacity:5}
+};
+let activeStudyTheme={...defaultStudyTheme};
+
+function themeColor(key,value){
+  const map={bg:"--bg",sidebar:"--sidebar",box:"--card",text:"--cream",sidebarText:"--sidebar-text",boxText:"--box-text",accent:"--gold"};
+  if(map[key])document.documentElement.style.setProperty(map[key],value);
+  if(key==="accent")document.documentElement.style.setProperty("--gold-light",value);
+}
+function applyStudyTheme(){
+  const t=activeStudyTheme;
+  Object.keys(t).forEach(k=>{if(typeof t[k]==="string"&&k!=="bgImage"&&k!=="sidebarImage"&&k!=="boxImage")themeColor(k,t[k]);});
+  const root=document.documentElement;
+  root.style.setProperty("--bg-overlay","rgba("+hexRgb(t.bg)+","+((Number(t.bgOpacity)||0)/100)+")");
+  root.style.setProperty("--sidebar-overlay","rgba("+hexRgb(t.sidebar)+","+((Number(t.sidebarOpacity)||0)/100)+")");
+  root.style.setProperty("--box-overlay","rgba("+hexRgb(t.box)+","+((Number(t.boxOpacity)||0)/100)+")");
+  ["bg","sidebar","box"].forEach(k=>{
+    root.style.setProperty("--"+k+"-image",t[k+"Image"]?'url("'+t[k+"Image"]+'")':"none");
+  });
+  syncThemeControls();
+}
+function hexRgb(hex){
+  const h=String(hex||"#000000").replace("#","");
+  const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16);
+  return [(n>>16)&255,(n>>8)&255,n&255].join(",");
+}
+function syncThemeControls(){
+  const t=activeStudyTheme;
+  const ids={themeBgColor:"bg",themeSidebarColor:"sidebar",themeBoxColor:"box",themeTextColor:"text",themeSidebarText:"sidebarText",themeBoxText:"boxText",themeAccentColor:"accent"};
+  Object.keys(ids).forEach(id=>{const el=document.getElementById(id);if(el)el.value=t[ids[id]];});
+  [["themeBgOpacity","bg"],["themeSidebarOpacity","sidebar"],["themeBoxOpacity","box"]].forEach(([id,k])=>{
+    const el=document.getElementById(id);if(el)el.value=t[k+"Opacity"];
+    const label=document.getElementById(id+"Label");if(label)label.textContent=t[k+"Opacity"]+"%";
+  });
+}
+function updateThemeColor(key,value){activeStudyTheme[key]=value;applyStudyTheme();saveTheme(false);}
+function updateThemeOpacity(key,value){
+  activeStudyTheme[key+"Opacity"]=Number(value);
+  applyStudyTheme();
+  saveTheme(false);
+}
+function saveTheme(showMessage=true){
+  try{
+    localStorage.setItem("studyRoomCustomTheme",JSON.stringify(activeStudyTheme));
+    if(showMessage)showStatus("themeStatus","Your theme has been saved on this device.");
+  }catch(error){
+    showStatus("themeStatus","Unable to save theme. Try using a smaller picture.");
+  }
+}
+function loadStudyTheme(){
+  try{
+    const saved=localStorage.getItem("studyRoomCustomTheme");
+    if(saved)activeStudyTheme={...defaultStudyTheme,...JSON.parse(saved)};
+  }catch(error){console.warn("Theme settings could not be loaded:",error);}
+  applyStudyTheme();
+}
+function applyThemePreset(name){
+  const preset=studyThemePresets[name];
+  if(!preset)return;
+  activeStudyTheme={...preset};
+  applyStudyTheme();
+  saveTheme();
+  showStatus("themeStatus",""+name.charAt(0).toUpperCase()+name.slice(1)+" theme applied.");
+}
+function updateThemeImageFromFile(key,file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("Unable to read this picture."));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("This picture could not be opened."));
+      img.onload=()=>{
+        const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        activeStudyTheme[key+"Image"]=canvas.toDataURL("image/jpeg",0.76);
+        applyStudyTheme();saveTheme(false);
+        resolve();
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function uploadThemeImage(key,input){
+  const file=input.files&&input.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){showStatus("themeStatus","Please choose an image file.");input.value="";return;}
+  showStatus("themeStatus","Preparing picture...");
+  try{await updateThemeImageFromFile(key,file);showStatus("themeStatus","Picture applied and saved on this device.");}
+  catch(error){showStatus("themeStatus",error.message);}
+  input.value="";
+}
+function clearThemeImage(key){
+  activeStudyTheme[key+"Image"]="";
+  applyStudyTheme();saveTheme();
+  showStatus("themeStatus","Background picture removed.");
+}
+function luminance(hex){
+  const rgb=hexRgb(hex).split(",").map(Number).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});
+  return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+}
+function autoThemeText(){
+  const bgLum=luminance(activeStudyTheme.bg),boxLum=luminance(activeStudyTheme.box),sideLum=luminance(activeStudyTheme.sidebar);
+  activeStudyTheme.text=bgLum>.45?"#20231f":"#eee9dc";
+  activeStudyTheme.boxText=boxLum>.45?"#20231f":"#eee9dc";
+  activeStudyTheme.sidebarText=sideLum>.45?"#20231f":"#eee9dc";
+  applyStudyTheme();saveTheme();
+  showStatus("themeStatus","Text colors adjusted for better contrast. Check the result and fine-tune if needed.");
+}
+function resetTheme(){
+  activeStudyTheme={...defaultStudyTheme};
+  applyStudyTheme();saveTheme();
+  showStatus("themeStatus","Original Forest Green design restored.");
 }
 
 /* START APPLICATION */
