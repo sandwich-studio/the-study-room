@@ -267,6 +267,7 @@ h3{font-size:calc(19px * var(--study-text-scale))}
   <button class="nav-btn" data-page="gems"><span class="nav-icon">✧</span>Spiritual Gems</button>
   <button class="nav-btn" data-page="meeting"><span class="nav-icon">▧</span>Meeting Notes</button>
   <button class="nav-btn" data-page="daily"><span class="nav-icon">☼</span>Daily Text</button>
+  <button class="nav-btn" data-page="characters"><span class="nav-icon">♙</span>Bible Character Study</button>
   <div class="nav-label">Personal Development</div>
   <button class="nav-btn" data-page="growth"><span class="nav-icon">◇</span>Personal Growth</button>
   <button class="nav-btn" data-page="bookmarks"><span class="nav-icon">☆</span>Bookmarks</button>
@@ -483,6 +484,81 @@ h3{font-size:calc(19px * var(--study-text-scale))}
   <p class="footer-note">These percentages are personal self-assessments only. They are not a measure of actual spirituality, personal worth, or God's approval.</p>
 </section>
 
+<section class="page" id="page-characters">
+  <div class="section-heading">
+    <h2>Bible Character Study</h2>
+    <button class="btn btn-primary" type="button" onclick="newCharacterStudy()">+ New Character</button>
+  </div>
+  <p>Explore Bible characters, record what you learn, and save personal applications on this device.</p>
+  <div class="card" style="margin-bottom:20px">
+    <div class="toolbar" style="margin-bottom:8px">
+      <input class="search-input" id="characterSearch" placeholder="Search Bible characters..." oninput="renderCharacterStudies()">
+      <a class="btn" href="https://www.jw.org/tl/turo-ng-bibliya/pambata/bible-card/" target="_blank" rel="noopener">View JW.org Bible Cards ↗</a>
+    </div>
+    <p class="theme-help">The JW.org link opens the official Bible Cards page. Images saved inside this app must be your own uploaded pictures or images you have permission to use.</p>
+  </div>
+  <div id="characterStarterList" class="card" style="margin-bottom:20px">
+    <h3>Start with a Bible Character</h3>
+    <div id="characterSuggestions" class="theme-presets"></div>
+  </div>
+  <div id="characterStudyList" class="note-list"></div>
+  <div class="card" id="characterEditor" style="margin-top:22px">
+    <h3 id="characterEditorHeading">Character Profile</h3>
+    <input type="hidden" id="characterId">
+    <div class="form-grid">
+      <div class="full">
+        <label for="characterName">Name of Character</label>
+        <input id="characterName" placeholder="Enter the Bible character's name">
+      </div>
+      <div class="full">
+        <label>Picture</label>
+        <div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap">
+          <img id="characterImagePreview" alt="Character picture preview" style="display:none;width:116px;height:116px;object-fit:cover;border-radius:12px;border:1px solid var(--border)">
+          <div>
+            <input id="characterImageFile" type="file" accept="image/*" onchange="previewCharacterImage(this)" style="max-width:300px">
+            <button class="btn" type="button" onclick="clearCharacterImage()" style="margin-top:9px">Remove Picture</button>
+          </div>
+        </div>
+        <p class="theme-help">Choose a picture from your device. It will be resized and stored locally for offline use.</p>
+      </div>
+      <div class="full">
+        <label for="characterVerses">Bible Books and Verses: Where to Read</label>
+        <textarea id="characterVerses" placeholder="Example: Genesis 12:1-9; Hebrews 11:8-12"></textarea>
+      </div>
+      <div class="full">
+        <label for="characterFamily">Family Tree</label>
+        <textarea id="characterFamily" placeholder="Parents, spouse, children, siblings, and other family connections"></textarea>
+      </div>
+      <div>
+        <label for="characterBirth">Year of Birth</label>
+        <input id="characterBirth" placeholder="Enter year if known, otherwise leave blank">
+      </div>
+      <div>
+        <label for="characterQualities">Qualities</label>
+        <textarea id="characterQualities" placeholder="What qualities did this person show?"></textarea>
+      </div>
+      <div class="full">
+        <label for="characterLessons">Lessons</label>
+        <textarea id="characterLessons" placeholder="What lessons can we learn from this person's life?"></textarea>
+      </div>
+      <div class="full">
+        <label for="characterApplication">What Can I Apply?</label>
+        <textarea id="characterApplication" placeholder="How can I apply these lessons in my life?"></textarea>
+      </div>
+      <div class="full">
+        <label for="characterKeyVerse">Key Verse</label>
+        <textarea id="characterKeyVerse" placeholder="Write the key scripture and why it is important"></textarea>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" type="button" onclick="saveCharacterStudy()">Save Character Study</button>
+      <button class="btn" type="button" onclick="clearCharacterForm()">Clear Form</button>
+      <button class="btn btn-danger" id="deleteCharacterButton" type="button" onclick="deleteCharacterStudy()" style="display:none">Delete</button>
+    </div>
+    <div class="status" id="characterStatus" aria-live="polite"></div>
+  </div>
+</section>
+
 <section class="page" id="page-bookmarks">
   <div class="section-heading"><h2>Bookmarks</h2></div><p>Your saved favorite notes.</p><div id="bookmarkList" class="note-list"></div>
 </section>
@@ -650,7 +726,7 @@ h3{font-size:calc(19px * var(--study-text-scale))}
 /* DATABASE CONFIGURATION */
 
 const DB_NAME = 'TheStudyRoomDB';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 let db = null;
 let dbReady = false;
@@ -660,6 +736,8 @@ let qualities = [];
 let bookmarks = [];
 let dailyEntries = [];
 let qualityHistory = [];
+let characterStudies = [];
+let activeCharacterImage = '';
 let automaticDailyText = null;
 let dailyTextRequestNumber = 0;
 
@@ -670,6 +748,7 @@ const pageTitles = {
   gems:'Spiritual Gems',
   meeting:'Meeting Notes',
   daily:'Daily Text',
+  characters:'Bible Character Study',
   growth:'Personal Growth',
   bookmarks:'Bookmarks',
   settings:'Settings'
@@ -752,6 +831,10 @@ function openStudyDatabase(){
 
       if(!database.objectStoreNames.contains('dailyTextCache')){
         database.createObjectStore('dailyTextCache',{keyPath:'language'});
+      }
+
+      if(!database.objectStoreNames.contains('characterStudies')){
+        database.createObjectStore('characterStudies',{keyPath:'id'});
       }
     };
 
@@ -857,6 +940,7 @@ async function initializeApp(){
   renderGrowth();
   renderDailyEntries();
   renderBookmarks();
+  renderCharacterStudies();
   updateDashboard();
 
   await loadAutomaticDailyText();
@@ -868,7 +952,8 @@ async function loadAllLocalData(){
     dbGetAll('qualities'),
     dbGetAll('bookmarks'),
     dbGetAll('dailyEntries'),
-    dbGetAll('qualityHistory')
+    dbGetAll('qualityHistory'),
+    dbGetAll('characterStudies')
   ]);
 
   notes=sortNewest(results[0]||[]);
@@ -876,6 +961,7 @@ async function loadAllLocalData(){
   bookmarks=results[2]||[];
   dailyEntries=sortNewest(results[3]||[]);
   qualityHistory=sortNewest(results[4]||[]);
+  characterStudies=sortNewest(results[5]||[]);
 }
 
 function sortNewest(items){
@@ -906,6 +992,7 @@ function showPage(name){
 
   if(name==='growth')renderGrowth();
   if(name==='bookmarks')renderBookmarks();
+  if(name==='characters')renderCharacterStudies();
 
   if(name==='daily'){
     renderDailyEntries();
@@ -1039,6 +1126,7 @@ async function deleteNoteById(id){
 
     renderNotes();
     renderBookmarks();
+    renderCharacterStudies();
     updateDashboard();
 
     showStatus('noteStatus','Note deleted from this device.');
@@ -1191,6 +1279,219 @@ function renderBookmarks(){
 
   saved.forEach(note=>box.appendChild(createNoteCard(note)));
 }
+
+
+/* BIBLE CHARACTER STUDY */
+
+const suggestedBibleCharacters=[
+  'Adam','Eve','Noah','Abraham','Sarah','Isaac','Rebekah','Jacob','Joseph',
+  'Moses','Miriam','Joshua','Rahab','Deborah','Gideon','Ruth','Naomi','Hannah',
+  'Samuel','David','Jonathan','Solomon','Elijah','Elisha','Hezekiah','Josiah',
+  'Esther','Mordecai','Daniel','Nehemiah','Mary','Joseph','John the Baptist',
+  'Peter','John','Paul','Jesus'
+];
+
+function renderCharacterStudies(){
+  const suggestions=document.getElementById('characterSuggestions');
+  const list=document.getElementById('characterStudyList');
+  if(!suggestions||!list)return;
+
+  const existingNames=new Set(characterStudies.map(item=>(item.name||'').toLowerCase()));
+  suggestions.innerHTML='';
+  suggestedBibleCharacters.filter(name=>!existingNames.has(name.toLowerCase())).forEach(name=>{
+    const button=document.createElement('button');
+    button.className='theme-preset';
+    button.type='button';
+    button.textContent='+ '+name;
+    button.onclick=()=>newCharacterStudy(name);
+    suggestions.appendChild(button);
+  });
+
+  const query=(document.getElementById('characterSearch')?.value||'').trim().toLowerCase();
+  const filtered=characterStudies.filter(item=>
+    [item.name,item.verses,item.qualities].some(value=>String(value||'').toLowerCase().includes(query))
+  );
+
+  list.innerHTML='';
+  if(!filtered.length){
+    list.innerHTML='<div class="empty">'+(characterStudies.length?'No matching character studies found.':'No character studies saved yet. Choose a name above or create your own.')+'</div>';
+    return;
+  }
+
+  filtered.forEach(item=>{
+    const card=document.createElement('article');
+    card.className='note-item';
+    card.style.display='flex';
+    card.style.gap='16px';
+    card.style.alignItems='flex-start';
+
+    if(item.image){
+      const img=document.createElement('img');
+      img.src=item.image;
+      img.alt=item.name||'Bible character';
+      img.style.cssText='width:92px;height:92px;object-fit:cover;border-radius:10px;flex:0 0 auto';
+      card.appendChild(img);
+    }
+
+    const content=document.createElement('div');
+    content.style.minWidth='0';
+    const title=document.createElement('h3');
+    title.textContent=item.name||'Unnamed Character';
+    const details=document.createElement('p');
+    details.className='note-preview';
+    details.textContent=item.verses||'Add Bible books and verses to this profile.';
+    const actions=document.createElement('div');
+    actions.className='editor-actions';
+    const edit=document.createElement('button');
+    edit.className='btn';
+    edit.type='button';
+    edit.textContent='Open / Edit';
+    edit.onclick=()=>editCharacterStudy(item.id);
+    actions.appendChild(edit);
+    content.append(title,details,actions);
+    card.appendChild(content);
+    list.appendChild(card);
+  });
+}
+
+function newCharacterStudy(name=''){
+  clearCharacterForm();
+  if(name)document.getElementById('characterName').value=name;
+  document.getElementById('characterEditorHeading').textContent='New Character Profile';
+  document.getElementById('characterEditor').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('characterName').focus();
+}
+
+function clearCharacterForm(){
+  ['characterId','characterName','characterVerses','characterFamily','characterBirth',
+   'characterQualities','characterLessons','characterApplication','characterKeyVerse'
+  ].forEach(id=>document.getElementById(id).value='');
+  activeCharacterImage='';
+  const preview=document.getElementById('characterImagePreview');
+  preview.removeAttribute('src');
+  preview.style.display='none';
+  document.getElementById('characterImageFile').value='';
+  document.getElementById('characterEditorHeading').textContent='Character Profile';
+  document.getElementById('deleteCharacterButton').style.display='none';
+  showStatus('characterStatus','');
+}
+
+function editCharacterStudy(id){
+  const item=characterStudies.find(entry=>String(entry.id)===String(id));
+  if(!item)return;
+  document.getElementById('characterId').value=item.id;
+  document.getElementById('characterName').value=item.name||'';
+  document.getElementById('characterVerses').value=item.verses||'';
+  document.getElementById('characterFamily').value=item.family||'';
+  document.getElementById('characterBirth').value=item.birth||'';
+  document.getElementById('characterQualities').value=item.qualities||'';
+  document.getElementById('characterLessons').value=item.lessons||'';
+  document.getElementById('characterApplication').value=item.application||'';
+  document.getElementById('characterKeyVerse').value=item.keyVerse||'';
+  activeCharacterImage=item.image||'';
+  const preview=document.getElementById('characterImagePreview');
+  if(activeCharacterImage){preview.src=activeCharacterImage;preview.style.display='block';}
+  else{preview.removeAttribute('src');preview.style.display='none';}
+  document.getElementById('characterImageFile').value='';
+  document.getElementById('characterEditorHeading').textContent='Edit Character Profile';
+  document.getElementById('deleteCharacterButton').style.display='inline-block';
+  showStatus('characterStatus','');
+  document.getElementById('characterEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function previewCharacterImage(input){
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){
+    showStatus('characterStatus','Please choose an image file.');
+    input.value='';
+    return;
+  }
+  if(file.size>12*1024*1024){
+    showStatus('characterStatus','Please choose an image smaller than 12 MB.');
+    input.value='';
+    return;
+  }
+  const reader=new FileReader();
+  reader.onerror=()=>showStatus('characterStatus','Unable to read this picture.');
+  reader.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>showStatus('characterStatus','This picture could not be opened.');
+    img.onload=()=>{
+      const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      const context=canvas.getContext('2d');
+      context.drawImage(img,0,0,canvas.width,canvas.height);
+      activeCharacterImage=canvas.toDataURL('image/jpeg',0.78);
+      const preview=document.getElementById('characterImagePreview');
+      preview.src=activeCharacterImage;
+      preview.style.display='block';
+      showStatus('characterStatus','Picture ready. Save the profile to keep it offline.');
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearCharacterImage(){
+  activeCharacterImage='';
+  const preview=document.getElementById('characterImagePreview');
+  preview.removeAttribute('src');
+  preview.style.display='none';
+  document.getElementById('characterImageFile').value='';
+}
+
+async function saveCharacterStudy(){
+  if(!dbReady){showStatus('characterStatus','Local database is not ready.');return;}
+  const id=document.getElementById('characterId').value||createId();
+  const name=document.getElementById('characterName').value.trim();
+  if(!name){showStatus('characterStatus','Please enter the character name.');return;}
+  const existing=characterStudies.find(item=>String(item.id)===String(id));
+  const now=new Date().toISOString();
+  const record={
+    id,name,image:activeCharacterImage,
+    verses:document.getElementById('characterVerses').value.trim(),
+    family:document.getElementById('characterFamily').value.trim(),
+    birth:document.getElementById('characterBirth').value.trim(),
+    qualities:document.getElementById('characterQualities').value.trim(),
+    lessons:document.getElementById('characterLessons').value.trim(),
+    application:document.getElementById('characterApplication').value.trim(),
+    keyVerse:document.getElementById('characterKeyVerse').value.trim(),
+    created:existing?.created||now,updated:now
+  };
+  try{
+    await dbPut('characterStudies',record);
+    characterStudies=sortNewest(await dbGetAll('characterStudies'));
+    renderCharacterStudies();
+    showStatus('characterStatus','Character study saved on this device and available offline.');
+    document.getElementById('characterId').value=id;
+    document.getElementById('characterEditorHeading').textContent='Edit Character Profile';
+    document.getElementById('deleteCharacterButton').style.display='inline-block';
+  }catch(error){
+    console.error(error);
+    showStatus('characterStatus','Unable to save character study: '+error.message);
+  }
+}
+
+async function deleteCharacterStudy(){
+  const id=document.getElementById('characterId').value;
+  const item=characterStudies.find(entry=>String(entry.id)===String(id));
+  if(!id||!item)return;
+  const confirmed=await showAppConfirm('Delete the character study for '+item.name+'? This cannot be undone.','Delete Character Study','Delete');
+  if(!confirmed)return;
+  try{
+    await dbDelete('characterStudies',id);
+    characterStudies=sortNewest(await dbGetAll('characterStudies'));
+    clearCharacterForm();
+    renderCharacterStudies();
+    showStatus('characterStatus','Character study deleted from this device.');
+  }catch(error){
+    showStatus('characterStatus','Unable to delete: '+error.message);
+  }
+}
+
 
 /* PERSONAL GROWTH */
 
@@ -2036,13 +2337,14 @@ async function exportNotes(){
 
     const data={
       app:'THE STUDY ROOM',
-      backupVersion:2,
+      backupVersion:3,
       exportedAt:new Date().toISOString(),
       notes,
       qualities,
       qualityHistory,
       bookmarks,
-      dailyEntries
+      dailyEntries,
+      characterStudies
     };
 
     const blob=new Blob(
@@ -2081,8 +2383,8 @@ function validateBackupData(data){
     throw new Error('This file is not a THE STUDY ROOM backup.');
   }
 
-  if(data.backupVersion!==2){
-    throw new Error('Unsupported backup version. Please select a version 2 backup file.');
+  if(![2,3].includes(data.backupVersion)){
+    throw new Error('Unsupported backup version. Please select a version 2 or 3 backup file.');
   }
 
   const requiredStores=[
@@ -2092,6 +2394,15 @@ function validateBackupData(data){
     'bookmarks',
     'dailyEntries'
   ];
+
+  if(data.backupVersion>=3){
+    if(!Array.isArray(data.characterStudies)){
+      throw new Error('The backup is missing valid character study data.');
+    }
+    requiredStores.push('characterStudies');
+  }else if(Array.isArray(data.characterStudies)){
+    requiredStores.push('characterStudies');
+  }
 
   requiredStores.forEach(storeName=>{
     if(!Array.isArray(data[storeName])){
@@ -2237,7 +2548,8 @@ async function importBackup(event){
       'Qualities: '+backupData.qualities.length+'\n'+
       'Progress history: '+backupData.qualityHistory.length+'\n'+
       'Bookmarks: '+backupData.bookmarks.length+'\n'+
-      'Daily Text entries: '+backupData.dailyEntries.length+
+      'Daily Text entries: '+backupData.dailyEntries.length+'\n'+
+      'Bible Character Studies: '+(backupData.characterStudies||[]).length+
       '\n\nMERGE IMPORT will add records from this backup.'+
       '\nYour existing records on this device will be kept.'+
       '\nIf the same record ID exists in both places, the current device record will be kept.';
