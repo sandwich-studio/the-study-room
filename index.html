@@ -249,6 +249,101 @@ h3{font-size:calc(19px * var(--study-text-scale))}
 .text-size-value{min-width:52px;text-align:center;color:var(--gold-light);font-weight:700}
 .text-size-samples{border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:12px}
 
+
+/* BIBLE CHARACTER STUDY WORKSHEET */
+.character-page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:28px 0 18px}
+.character-page-heading h2{margin:7px 0}
+.character-page-heading p{max-width:760px;margin:0}
+.character-library{margin-bottom:20px}
+.character-toolbar{align-items:center;margin-bottom:14px}
+.character-library-label{font-size:10px;letter-spacing:1.7px;color:var(--gold-light);font-weight:700;margin:8px 0 12px}
+.character-starter-label{margin-top:24px}
+.character-saved-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.character-saved-card{display:flex;gap:12px;align-items:center;min-width:0;padding:12px;border:1px solid var(--border);border-radius:11px;background:rgba(0,0,0,.08)}
+.character-saved-thumb{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:8px;background:var(--input)}
+.character-saved-placeholder{display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Playfair Display',serif;font-size:22px}
+.character-saved-info{min-width:0;flex:1}
+.character-saved-info strong{display:block;color:var(--cream);overflow-wrap:anywhere}
+.character-saved-info small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
+.character-saved-card .btn{padding:8px 10px;white-space:nowrap}
+.character-suggestions{display:flex;flex-wrap:wrap;gap:8px}
+.character-suggestions .btn{padding:8px 12px}
+.character-editor{margin-top:22px}
+.character-editor-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.character-editor-top h3{font-size:23px;margin:6px 0}
+.character-editor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.character-identity-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--border)}
+.character-short-text{min-height:92px}
+.character-illustration{border:1px solid var(--border);border-radius:13px;padding:15px;background:rgba(0,0,0,.08)}
+.character-image-frame{min-height:260px;border:1px dashed var(--border);border-radius:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(0,0,0,.12)}
+.character-image-frame img{width:100%;height:300px;object-fit:contain;display:block}
+.character-image-placeholder{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;padding:24px;color:var(--muted)}
+.character-image-placeholder strong{color:var(--cream);font-family:'Playfair Display',serif;font-size:18px}
+.character-image-symbol{font-size:34px;color:var(--gold)}
+.character-image-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.character-file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.character-worksheet{display:grid;gap:12px;padding-top:22px}
+.character-section{border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.07);overflow:hidden}
+.character-section>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:17px;cursor:pointer}
+.character-section>summary::-webkit-details-marker{display:none}
+.character-section>summary:after{content:'+';margin-left:auto;color:var(--gold-light);font-size:20px}
+.character-section[open]>summary:after{content:'−'}
+.character-section>summary strong{display:block;color:var(--cream);font-size:14px}
+.character-section>summary small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.character-section-number{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(197,161,93,.13);color:var(--gold-light);font-size:11px;font-weight:700;flex:0 0 34px}
+.character-section-body{padding:0 17px 18px}
+.character-section-body label{margin-top:12px}
+.character-family-guide{color:var(--muted);font-size:12px;margin:0 0 12px}
+.character-repeat-list{display:grid;gap:10px}
+.character-repeat-row{border:1px solid var(--border);border-radius:10px;padding:13px;background:rgba(0,0,0,.08)}
+.character-repeat-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.character-repeat-fields .character-field-wide{grid-column:1/-1}
+.character-repeat-fields label{margin:5px 0 6px}
+.character-repeat-fields input,.character-repeat-fields textarea{margin-bottom:5px}
+.character-repeat-fields textarea{min-height:72px}
+.character-repeat-controls{display:flex;justify-content:flex-end;gap:7px;margin-top:8px}
+.character-repeat-controls .btn{padding:7px 11px}
+.character-add-btn{margin-top:11px}
+.character-bottom-actions{border-top:1px solid var(--border);margin-top:22px;padding-top:14px}
+.character-bottom-actions .editor-actions{justify-content:flex-end}
+.character-long-text{min-height:220px}
+@media(max-width:760px){
+  .character-identity-grid{grid-template-columns:1fr}
+  .character-saved-grid{grid-template-columns:1fr}
+  .character-editor-top{display:block}
+  .character-editor-actions{margin-top:14px}
+}
+@media(max-width:520px){
+  .character-page-heading{display:block}
+  .character-page-heading>.btn{margin-top:12px;width:100%}
+  .character-repeat-fields{grid-template-columns:1fr}
+  .character-repeat-fields .character-field-wide{grid-column:auto}
+  .character-image-frame{min-height:210px}
+  .character-image-frame img{height:230px}
+  .character-section>summary{padding:14px}
+}
+@media print{
+  body.character-print-mode *{visibility:hidden!important}
+  body.character-print-mode #characterEditor,
+  body.character-print-mode #characterEditor *{visibility:visible!important}
+  body.character-print-mode #characterEditor{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:16px!important;background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}
+  body.character-print-mode #characterEditor .character-editor-actions,
+  body.character-print-mode #characterEditor .character-bottom-actions .editor-actions,
+  body.character-print-mode #characterEditor .character-add-btn,
+  body.character-print-mode #characterEditor .character-repeat-controls,
+  body.character-print-mode #characterEditor .character-image-controls{display:none!important}
+  body.character-print-mode #characterEditor .character-section{break-inside:avoid;background:#fff!important;border:1px solid #bbb!important}
+  body.character-print-mode #characterEditor .character-section>summary strong,
+  body.character-print-mode #characterEditor label,
+  body.character-print-mode #characterEditor h3,
+  body.character-print-mode #characterEditor .character-library-label{color:#111!important}
+  body.character-print-mode #characterEditor input,
+  body.character-print-mode #characterEditor textarea{background:#fff!important;color:#111!important;border:0!important;padding:4px 0!important}
+  body.character-print-mode #characterEditor .character-illustration{background:#fff!important}
+  body.character-print-mode #characterEditor .character-image-frame{min-height:120px}
+  body.character-print-mode #characterEditor .character-image-frame img{height:180px}
+}
+
 </style>
 </head>
 
@@ -485,77 +580,171 @@ h3{font-size:calc(19px * var(--study-text-scale))}
 </section>
 
 <section class="page" id="page-characters">
-  <div class="section-heading">
-    <h2>Bible Character Study</h2>
+  <div class="character-page-heading">
+    <div>
+      <div class="eyebrow">STUDY • REFLECT • APPLY</div>
+      <h2>Bible Character Study</h2>
+      <p>Explore a Bible character's life, family, qualities, and example. Keep your research and personal reflections together.</p>
+    </div>
     <button class="btn btn-primary" type="button" onclick="newCharacterStudy()">+ New Character</button>
   </div>
-  <p>Explore Bible characters, record what you learn, and save personal applications on this device.</p>
-  <div class="card" style="margin-bottom:20px">
-    <div class="toolbar" style="margin-bottom:8px">
-      <input class="search-input" id="characterSearch" placeholder="Search Bible characters..." oninput="renderCharacterStudies()">
-      <a class="btn" href="https://www.jw.org/tl/turo-ng-bibliya/pambata/bible-card/" target="_blank" rel="noopener">View JW.org Bible Cards ↗</a>
+
+  <div class="card character-library">
+    <div class="toolbar character-toolbar">
+      <input class="search-input" id="characterSearch" placeholder="Search saved characters..." oninput="renderCharacterStudies()" aria-label="Search saved Bible characters">
+      <a class="btn" href="https://www.jw.org/tl/turo-ng-bibliya/pambata/bible-card/" target="_blank" rel="noopener">Official JW.org Bible Cards ↗</a>
     </div>
-    <p class="theme-help">The JW.org link opens the official Bible Cards page. Images saved inside this app must be your own uploaded pictures or images you have permission to use.</p>
+    <div class="character-library-label">SAVED CHARACTER STUDIES</div>
+    <div id="characterStudyList" class="character-saved-grid"></div>
+    <div class="character-library-label character-starter-label">START A STUDY WITH A BIBLE CHARACTER</div>
+    <div id="characterSuggestions" class="character-suggestions"></div>
+    <p class="theme-help">The JW.org link opens the official Bible Cards collection. Upload only pictures you own or have permission to use. Saved pictures stay on this device for offline access.</p>
   </div>
-  <div id="characterStarterList" class="card" style="margin-bottom:20px">
-    <h3>Start with a Bible Character</h3>
-    <div id="characterSuggestions" class="theme-presets"></div>
-  </div>
-  <div id="characterStudyList" class="note-list"></div>
-  <div class="card" id="characterEditor" style="margin-top:22px">
-    <h3 id="characterEditorHeading">Character Profile</h3>
-    <input type="hidden" id="characterId">
-    <div class="form-grid">
-      <div class="full">
-        <label for="characterName">Name of Character</label>
-        <input id="characterName" placeholder="Enter the Bible character's name">
+
+  <div class="card character-editor" id="characterEditor">
+    <div class="character-editor-top">
+      <div>
+        <div class="eyebrow">INTERACTIVE WORKSHEET</div>
+        <h3 id="characterEditorHeading">New Bible Character Study</h3>
+        <p class="theme-help">Complete the sections that are useful to your research. You can save a study even when some sections are blank.</p>
       </div>
-      <div class="full">
-        <label>Picture</label>
-        <div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap">
-          <img id="characterImagePreview" alt="Character picture preview" style="display:none;width:116px;height:116px;object-fit:cover;border-radius:12px;border:1px solid var(--border)">
-          <div>
-            <input id="characterImageFile" type="file" accept="image/*" onchange="previewCharacterImage(this)" style="max-width:300px">
-            <button class="btn" type="button" onclick="clearCharacterImage()" style="margin-top:9px">Remove Picture</button>
+      <div class="character-editor-actions">
+        <button class="btn" type="button" onclick="clearCharacterForm()">Clear</button>
+        <button class="btn btn-primary" type="button" onclick="saveCharacterStudy()">Save Study</button>
+      </div>
+    </div>
+
+    <div class="character-identity-grid">
+      <div class="character-identity-fields">
+        <label for="characterName">Character Name</label>
+        <input id="characterName" placeholder="Enter the Bible character's name">
+        <label for="characterAlternativeNames">Alternative Names</label>
+        <input id="characterAlternativeNames" placeholder="Other names, titles, or forms of the name">
+        <label for="characterDescription">Short Description</label>
+        <textarea id="characterDescription" class="character-short-text" placeholder="Who was this person? Briefly describe their role in the Bible."></textarea>
+      </div>
+      <div class="character-illustration">
+        <div class="character-library-label">CHARACTER ILLUSTRATION</div>
+        <div class="character-image-frame">
+          <img id="characterImagePreview" alt="Bible character illustration preview" style="display:none">
+          <div id="characterImagePlaceholder" class="character-image-placeholder">
+            <span class="character-image-symbol">✧</span>
+            <strong>Your illustration</strong>
+            <span>Upload a picture to personalize this study.</span>
           </div>
         </div>
-        <p class="theme-help">Choose a picture from your device. It will be resized and stored locally for offline use.</p>
-      </div>
-      <div class="full">
-        <label for="characterVerses">Bible Books and Verses: Where to Read</label>
-        <textarea id="characterVerses" placeholder="Example: Genesis 12:1-9; Hebrews 11:8-12"></textarea>
-      </div>
-      <div class="full">
-        <label for="characterFamily">Family Tree</label>
-        <textarea id="characterFamily" placeholder="Parents, spouse, children, siblings, and other family connections"></textarea>
-      </div>
-      <div>
-        <label for="characterBirth">Year of Birth</label>
-        <input id="characterBirth" placeholder="Enter year if known, otherwise leave blank">
-      </div>
-      <div>
-        <label for="characterQualities">Qualities</label>
-        <textarea id="characterQualities" placeholder="What qualities did this person show?"></textarea>
-      </div>
-      <div class="full">
-        <label for="characterLessons">Lessons</label>
-        <textarea id="characterLessons" placeholder="What lessons can we learn from this person's life?"></textarea>
-      </div>
-      <div class="full">
-        <label for="characterApplication">What Can I Apply?</label>
-        <textarea id="characterApplication" placeholder="How can I apply these lessons in my life?"></textarea>
-      </div>
-      <div class="full">
-        <label for="characterKeyVerse">Key Verse</label>
-        <textarea id="characterKeyVerse" placeholder="Write the key scripture and why it is important"></textarea>
+        <div class="character-image-controls">
+          <label class="btn" for="characterImageFile">Upload / Replace Image</label>
+          <input id="characterImageFile" type="file" accept="image/*" onchange="previewCharacterImage(this)" class="character-file-input">
+          <button class="btn btn-danger" type="button" onclick="clearCharacterImage()">Remove Image</button>
+        </div>
+        <p class="theme-help">Images are resized before being saved in your local study database.</p>
       </div>
     </div>
-    <div class="editor-actions">
-      <button class="btn btn-primary" type="button" onclick="saveCharacterStudy()">Save Character Study</button>
-      <button class="btn" type="button" onclick="clearCharacterForm()">Clear Form</button>
-      <button class="btn btn-danger" id="deleteCharacterButton" type="button" onclick="deleteCharacterStudy()" style="display:none">Delete</button>
+
+    <div class="character-worksheet">
+      <details class="character-section" open>
+        <summary><span class="character-section-number">01</span><span><strong>Bible Books &amp; Verses</strong><small>Where can I read about this person?</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-references" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('references')">+ Add Bible Reference</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">02</span><span><strong>Family Tree</strong><small>Parents, siblings, spouse, children, and relatives</small></span></summary>
+        <div class="character-section-body">
+          <div class="character-family-guide">Record each family member and describe the relationship to the main character.</div>
+          <div id="characterRepeat-familyMembers" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('familyMembers')">+ Add Family Member</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">03</span><span><strong>Family Dynamics</strong><small>Relationships, circumstances, challenges, and events</small></span></summary>
+        <div class="character-section-body form-grid">
+          <div class="full"><label for="characterFamilyRelationships">Relationships</label><textarea id="characterFamilyRelationships" placeholder="Describe the relationships within the family."></textarea></div>
+          <div class="full"><label for="characterFamilyCircumstances">Family Circumstances</label><textarea id="characterFamilyCircumstances" placeholder="What were the family's circumstances?"></textarea></div>
+          <div class="full"><label for="characterFamilyChallenges">Challenges</label><textarea id="characterFamilyChallenges" placeholder="What difficulties did the family experience?"></textarea></div>
+          <div class="full"><label for="characterFamilyEvents">Important Family Events</label><textarea id="characterFamilyEvents" placeholder="Record important events involving the family."></textarea></div>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">04</span><span><strong>Interesting Facts</strong><small>Details worth remembering</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-interestingFacts" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('interestingFacts')">+ Add Interesting Fact</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">05</span><span><strong>Major Events in Their Life</strong><small>Build a chronological timeline</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-majorEvents" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('majorEvents')">+ Add Life Event</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">06</span><span><strong>Personality &amp; Qualities</strong><small>Qualities shown and supporting scriptures</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-qualitiesList" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('qualitiesList')">+ Add Quality</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">07</span><span><strong>Key Verse</strong><small>A scripture that captures an important lesson</small></span></summary>
+        <div class="character-section-body form-grid">
+          <div class="full"><label for="characterKeyVerseText">Scripture Text</label><textarea id="characterKeyVerseText" placeholder="Write the scripture text."></textarea></div>
+          <div class="full"><label for="characterKeyVerseReference">Bible Reference</label><input id="characterKeyVerseReference" placeholder="Example: Hebrews 11:7"></div>
+          <div class="full"><label for="characterKeyVerseWhy">Why This Verse Is Important</label><textarea id="characterKeyVerseWhy" placeholder="Explain why this verse is meaningful to this character's life."></textarea></div>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">08</span><span><strong>Lessons From Their Life</strong><small>What can I learn from this person's example?</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-lifeLessons" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('lifeLessons')">+ Add Lesson</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">09</span><span><strong>What Can I Apply?</strong><small>Turn lessons into personal action</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-applications" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('applications')">+ Add Personal Application</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">10</span><span><strong>Questions for Further Study</strong><small>Questions to research later</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-studyQuestions" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('studyQuestions')">+ Add Study Question</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">11</span><span><strong>Additional Notes / Personal Meditation</strong><small>Personal thoughts, research, prayers, and reminders</small></span></summary>
+        <div class="character-section-body">
+          <label for="characterAdditionalNotes">Personal Notes &amp; Meditation</label>
+          <textarea id="characterAdditionalNotes" class="character-long-text" placeholder="Write your personal thoughts, additional research, prayers, or reminders here."></textarea>
+        </div>
+      </details>
     </div>
-    <div class="status" id="characterStatus" aria-live="polite"></div>
+
+    <div class="character-bottom-actions">
+      <div class="status" id="characterStatus" aria-live="polite"></div>
+      <div class="editor-actions">
+        <button class="btn" type="button" onclick="clearCharacterForm()">Clear Form</button>
+        <button class="btn" type="button" onclick="exportBibleCharacterStudy()">Print / Save as PDF</button>
+        <button class="btn btn-danger" id="deleteCharacterButton" type="button" onclick="deleteCharacterStudy()" style="display:none">Delete Study</button>
+        <button class="btn btn-primary" type="button" onclick="saveCharacterStudy()">Save Study</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1287,9 +1476,101 @@ const suggestedBibleCharacters=[
   'Adam','Eve','Noah','Abraham','Sarah','Isaac','Rebekah','Jacob','Joseph',
   'Moses','Miriam','Joshua','Rahab','Deborah','Gideon','Ruth','Naomi','Hannah',
   'Samuel','David','Jonathan','Solomon','Elijah','Elisha','Hezekiah','Josiah',
-  'Esther','Mordecai','Daniel','Nehemiah','Mary','Joseph','John the Baptist',
-  'Peter','John','Paul','Jesus'
+  'Esther','Mordecai','Daniel','Nehemiah','Mary','Joseph (husband of Mary)',
+  'John the Baptist','Peter','John','Paul','Jesus'
 ];
+
+const characterEntryConfig={
+  references:{
+    title:'Bible Reference',
+    fields:[
+      {key:'book',label:'Bible Book',placeholder:'Example: Genesis'},
+      {key:'chapterVerse',label:'Chapter and Verse',placeholder:'Example: 12:1-9'},
+      {key:'additional',label:'Additional References',placeholder:'Other related verses',wide:true,area:true}
+    ]
+  },
+  familyMembers:{
+    title:'Family Member',
+    fields:[
+      {key:'relationship',label:'Relationship',type:'select',options:['Parents','Siblings','Main Character','Spouse','Children','Other Relatives']},
+      {key:'name',label:'Family Member Name',placeholder:'Name'},
+      {key:'description',label:'Relationship Description',placeholder:'Explain the relationship or add a Bible reference.',wide:true,area:true}
+    ]
+  },
+  interestingFacts:{
+    title:'Interesting Fact',
+    fields:[{key:'fact',label:'Fact',placeholder:'Record an interesting detail.',wide:true,area:true}]
+  },
+  majorEvents:{
+    title:'Life Event',
+    fields:[
+      {key:'title',label:'Event Title',placeholder:'Name of the event'},
+      {key:'reference',label:'Bible Reference',placeholder:'Book chapter:verse'},
+      {key:'description',label:'Description',placeholder:'What happened? What was the outcome?',wide:true,area:true}
+    ]
+  },
+  qualitiesList:{
+    title:'Quality',
+    fields:[
+      {key:'quality',label:'Quality',placeholder:'Example: Faith'},
+      {key:'reference',label:'Supporting Bible Reference',placeholder:'Book chapter:verse'},
+      {key:'explanation',label:'Explanation',placeholder:'How did the character show this quality?',wide:true,area:true}
+    ]
+  },
+  lifeLessons:{
+    title:'Life Lesson',
+    fields:[{key:'lesson',label:'Lesson',placeholder:'What can be learned from this example?',wide:true,area:true}]
+  },
+  applications:{
+    title:'Personal Application',
+    fields:[
+      {key:'lesson',label:'Lesson',placeholder:'What lesson will I apply?'},
+      {key:'how',label:'How I Can Apply It',placeholder:'What action can I take?',wide:true,area:true},
+      {key:'reflection',label:'Personal Reflection',placeholder:'What will I think about or work on?',wide:true,area:true}
+    ]
+  },
+  studyQuestions:{
+    title:'Further Study Question',
+    fields:[{key:'question',label:'Question',placeholder:'What would I like to research?',wide:true,area:true}]
+  }
+};
+
+function characterLegacyText(item,key){
+  return String(item&&item[key]||'').trim();
+}
+
+function normalizeCharacterStudy(item){
+  const data={...(item||{})};
+  if(!Array.isArray(data.references)){
+    data.references=String(data.verses||'').split(/[;\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>{
+      const match=value.match(/^(.+?)\s+(\d+:\d.*)$/);
+      return match?{book:match[1],chapterVerse:match[2],additional:''}:{book:value,chapterVerse:'',additional:''};
+    });
+  }
+  if(!Array.isArray(data.familyMembers)){
+    data.familyMembers=String(data.family||'').split(/\n+/).map(value=>value.trim()).filter(Boolean).map(value=>({relationship:'Other Relatives',name:value,description:''}));
+  }
+  if(!data.familyDynamics)data.familyDynamics={relationships:'',circumstances:'',challenges:'',events:''};
+  if(!Array.isArray(data.interestingFacts))data.interestingFacts=[];
+  if(!Array.isArray(data.majorEvents))data.majorEvents=[];
+  if(!Array.isArray(data.qualitiesList)){
+    data.qualitiesList=String(data.qualities||'').split(/[;\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>({quality:value,explanation:'',reference:''}));
+  }
+  if(!data.keyVerseData){
+    data.keyVerseData={text:String(data.keyVerse||''),reference:'',why:''};
+  }
+  if(!Array.isArray(data.lifeLessons)){
+    data.lifeLessons=String(data.lessons||'').split(/[;\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>({lesson:value}));
+  }
+  if(!Array.isArray(data.applications)){
+    data.applications=String(data.application||'').split(/[;\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>({lesson:value,how:'',reflection:''}));
+  }
+  if(!Array.isArray(data.studyQuestions))data.studyQuestions=[];
+  data.alternativeNames=data.alternativeNames||'';
+  data.description=data.description||'';
+  data.additionalNotes=data.additionalNotes||'';
+  return data;
+}
 
 function renderCharacterStudies(){
   const suggestions=document.getElementById('characterSuggestions');
@@ -1300,7 +1581,7 @@ function renderCharacterStudies(){
   suggestions.innerHTML='';
   suggestedBibleCharacters.filter(name=>!existingNames.has(name.toLowerCase())).forEach(name=>{
     const button=document.createElement('button');
-    button.className='theme-preset';
+    button.className='btn';
     button.type='button';
     button.textContent='+ '+name;
     button.onclick=()=>newCharacterStudy(name);
@@ -1308,92 +1589,245 @@ function renderCharacterStudies(){
   });
 
   const query=(document.getElementById('characterSearch')?.value||'').trim().toLowerCase();
-  const filtered=characterStudies.filter(item=>
-    [item.name,item.verses,item.qualities].some(value=>String(value||'').toLowerCase().includes(query))
-  );
+  const filtered=characterStudies.filter(item=>{
+    const record=normalizeCharacterStudy(item);
+    const searchable=[
+      item.name,record.alternativeNames,record.description,
+      ...(record.references||[]).flatMap(entry=>[entry.book,entry.chapterVerse,entry.additional])
+    ];
+    return searchable.some(value=>String(value||'').toLowerCase().includes(query));
+  }).sort((a,b)=>new Date(b.updated||0)-new Date(a.updated||0));
 
   list.innerHTML='';
   if(!filtered.length){
-    list.innerHTML='<div class="empty">'+(characterStudies.length?'No matching character studies found.':'No character studies saved yet. Choose a name above or create your own.')+'</div>';
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.textContent=characterStudies.length?'No matching character studies found.':'No saved character studies yet. Create a new study or choose a suggested character below.';
+    list.appendChild(empty);
     return;
   }
 
   filtered.forEach(item=>{
     const card=document.createElement('article');
-    card.className='note-item';
-    card.style.display='flex';
-    card.style.gap='16px';
-    card.style.alignItems='flex-start';
-
+    card.className='character-saved-card';
     if(item.image){
       const img=document.createElement('img');
+      img.className='character-saved-thumb';
       img.src=item.image;
-      img.alt=item.name||'Bible character';
-      img.style.cssText='width:92px;height:92px;object-fit:cover;border-radius:10px;flex:0 0 auto';
+      img.alt=(item.name||'Bible character')+' illustration';
       card.appendChild(img);
+    }else{
+      const placeholder=document.createElement('div');
+      placeholder.className='character-saved-thumb character-saved-placeholder';
+      placeholder.textContent='✧';
+      card.appendChild(placeholder);
     }
-
-    const content=document.createElement('div');
-    content.style.minWidth='0';
-    const title=document.createElement('h3');
-    title.textContent=item.name||'Unnamed Character';
-    const details=document.createElement('p');
-    details.className='note-preview';
-    details.textContent=item.verses||'Add Bible books and verses to this profile.';
-    const actions=document.createElement('div');
-    actions.className='editor-actions';
-    const edit=document.createElement('button');
-    edit.className='btn';
-    edit.type='button';
-    edit.textContent='Open / Edit';
-    edit.onclick=()=>editCharacterStudy(item.id);
-    actions.appendChild(edit);
-    content.append(title,details,actions);
-    card.appendChild(content);
+    const info=document.createElement('div');
+    info.className='character-saved-info';
+    const name=document.createElement('strong');
+    name.textContent=item.name||'Unnamed Character';
+    const meta=document.createElement('small');
+    const record=normalizeCharacterStudy(item);
+    meta.textContent=(record.references.length?record.references.length+' Bible reference(s)':'No Bible references yet')+' • Updated '+formatDate(item.updated||item.created);
+    info.append(name,meta);
+    const open=document.createElement('button');
+    open.className='btn';
+    open.type='button';
+    open.textContent='Open';
+    open.onclick=()=>editCharacterStudy(item.id);
+    card.append(info,open);
     list.appendChild(card);
   });
+}
+
+function createCharacterEntryField(config,value,section,index){
+  const wrap=document.createElement('div');
+  if(config.wide)wrap.className='character-field-wide';
+  const label=document.createElement('label');
+  label.textContent=config.label;
+  const id='character-'+section+'-'+index+'-'+config.key;
+  label.htmlFor=id;
+  let input;
+  if(config.type==='select'){
+    input=document.createElement('select');
+    (config.options||[]).forEach(option=>{
+      const opt=document.createElement('option');
+      opt.value=option;
+      opt.textContent=option;
+      input.appendChild(opt);
+    });
+  }else if(config.area){
+    input=document.createElement('textarea');
+    input.rows=2;
+  }else{
+    input=document.createElement('input');
+    input.type='text';
+    input.placeholder=config.placeholder||'';
+  }
+  input.id=id;
+  input.value=value||'';
+  input.dataset.field=config.key;
+  wrap.append(label,input);
+  return wrap;
+}
+
+function renderCharacterEntryRows(section){
+  const target=document.getElementById('characterRepeat-'+section);
+  if(!target)return;
+  const config=characterEntryConfig[section];
+  const entries=Array.isArray(characterFormData[section])?characterFormData[section]:[];
+  target.innerHTML='';
+  if(!entries.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.textContent='No entries added yet.';
+    target.appendChild(empty);
+    return;
+  }
+  entries.forEach((entry,index)=>{
+    const row=document.createElement('div');
+    row.className='character-repeat-row';
+    row.dataset.index=String(index);
+    const fields=document.createElement('div');
+    fields.className='character-repeat-fields';
+    config.fields.forEach(field=>fields.appendChild(createCharacterEntryField(field,entry[field.key],section,index)));
+    const controls=document.createElement('div');
+    controls.className='character-repeat-controls';
+    if(section==='majorEvents'){
+      const up=document.createElement('button');
+      up.className='btn';up.type='button';up.textContent='↑';up.title='Move event up';
+      up.disabled=index===0;up.onclick=()=>moveCharacterEntry(section,index,-1);
+      const down=document.createElement('button');
+      down.className='btn';down.type='button';down.textContent='↓';down.title='Move event down';
+      down.disabled=index===entries.length-1;down.onclick=()=>moveCharacterEntry(section,index,1);
+      controls.append(up,down);
+    }
+    const remove=document.createElement('button');
+    remove.className='btn btn-danger';remove.type='button';remove.textContent='Remove';
+    remove.onclick=()=>removeCharacterEntry(section,index);
+    controls.appendChild(remove);
+    row.append(fields,controls);
+    target.appendChild(row);
+  });
+}
+
+let characterFormData={};
+
+function collectCharacterEntryRows(section){
+  const target=document.getElementById('characterRepeat-'+section);
+  if(!target)return [];
+  return Array.from(target.querySelectorAll('.character-repeat-row')).map(row=>{
+    const entry={};
+    row.querySelectorAll('[data-field]').forEach(input=>{
+      entry[input.dataset.field]=input.value.trim();
+    });
+    return entry;
+  });
+}
+
+function syncCharacterFormEntries(){
+  Object.keys(characterEntryConfig).forEach(section=>{
+    characterFormData[section]=collectCharacterEntryRows(section);
+  });
+}
+
+function addCharacterEntry(section){
+  if(!characterEntryConfig[section])return;
+  syncCharacterFormEntries();
+  characterFormData[section].push({});
+  renderCharacterEntryRows(section);
+  const sectionNode=document.getElementById('characterRepeat-'+section)?.closest('details');
+  if(sectionNode)sectionNode.open=true;
+}
+
+function removeCharacterEntry(section,index){
+  syncCharacterFormEntries();
+  characterFormData[section].splice(index,1);
+  renderCharacterEntryRows(section);
+}
+
+function moveCharacterEntry(section,index,direction){
+  syncCharacterFormEntries();
+  const next=index+direction;
+  const entries=characterFormData[section];
+  if(next<0||next>=entries.length)return;
+  [entries[index],entries[next]]=[entries[next],entries[index]];
+  renderCharacterEntryRows(section);
+}
+
+function setCharacterFormData(record){
+  characterFormData={};
+  Object.keys(characterEntryConfig).forEach(section=>{
+    characterFormData[section]=Array.isArray(record[section])?record[section].map(entry=>({...entry})):[];
+    renderCharacterEntryRows(section);
+  });
+}
+
+function setCharacterImagePreview(){
+  const preview=document.getElementById('characterImagePreview');
+  const placeholder=document.getElementById('characterImagePlaceholder');
+  if(activeCharacterImage){
+    preview.src=activeCharacterImage;
+    preview.style.display='block';
+    placeholder.style.display='none';
+  }else{
+    preview.removeAttribute('src');
+    preview.style.display='none';
+    placeholder.style.display='flex';
+  }
 }
 
 function newCharacterStudy(name=''){
   clearCharacterForm();
   if(name)document.getElementById('characterName').value=name;
-  document.getElementById('characterEditorHeading').textContent='New Character Profile';
+  document.getElementById('characterEditorHeading').textContent='New Bible Character Study';
   document.getElementById('characterEditor').scrollIntoView({behavior:'smooth',block:'start'});
   document.getElementById('characterName').focus();
 }
 
 function clearCharacterForm(){
-  ['characterId','characterName','characterVerses','characterFamily','characterBirth',
-   'characterQualities','characterLessons','characterApplication','characterKeyVerse'
-  ].forEach(id=>document.getElementById(id).value='');
+  [
+    'characterId','characterName','characterAlternativeNames','characterDescription',
+    'characterFamilyRelationships','characterFamilyCircumstances','characterFamilyChallenges',
+    'characterFamilyEvents','characterKeyVerseText','characterKeyVerseReference',
+    'characterKeyVerseWhy','characterAdditionalNotes'
+  ].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.value='';
+  });
   activeCharacterImage='';
-  const preview=document.getElementById('characterImagePreview');
-  preview.removeAttribute('src');
-  preview.style.display='none';
-  document.getElementById('characterImageFile').value='';
-  document.getElementById('characterEditorHeading').textContent='Character Profile';
+  setCharacterImagePreview();
+  const file=document.getElementById('characterImageFile');
+  if(file)file.value='';
+  setCharacterFormData({});
+  document.getElementById('characterEditorHeading').textContent='New Bible Character Study';
   document.getElementById('deleteCharacterButton').style.display='none';
   showStatus('characterStatus','');
 }
 
 function editCharacterStudy(id){
-  const item=characterStudies.find(entry=>String(entry.id)===String(id));
-  if(!item)return;
+  const stored=characterStudies.find(entry=>String(entry.id)===String(id));
+  if(!stored)return;
+  const item=normalizeCharacterStudy(stored);
   document.getElementById('characterId').value=item.id;
   document.getElementById('characterName').value=item.name||'';
-  document.getElementById('characterVerses').value=item.verses||'';
-  document.getElementById('characterFamily').value=item.family||'';
-  document.getElementById('characterBirth').value=item.birth||'';
-  document.getElementById('characterQualities').value=item.qualities||'';
-  document.getElementById('characterLessons').value=item.lessons||'';
-  document.getElementById('characterApplication').value=item.application||'';
-  document.getElementById('characterKeyVerse').value=item.keyVerse||'';
+  document.getElementById('characterAlternativeNames').value=item.alternativeNames||'';
+  document.getElementById('characterDescription').value=item.description||'';
+  const dynamics=item.familyDynamics||{};
+  document.getElementById('characterFamilyRelationships').value=dynamics.relationships||'';
+  document.getElementById('characterFamilyCircumstances').value=dynamics.circumstances||'';
+  document.getElementById('characterFamilyChallenges').value=dynamics.challenges||'';
+  document.getElementById('characterFamilyEvents').value=dynamics.events||'';
+  const key=item.keyVerseData||{};
+  document.getElementById('characterKeyVerseText').value=key.text||'';
+  document.getElementById('characterKeyVerseReference').value=key.reference||'';
+  document.getElementById('characterKeyVerseWhy').value=key.why||'';
+  document.getElementById('characterAdditionalNotes').value=item.additionalNotes||'';
   activeCharacterImage=item.image||'';
-  const preview=document.getElementById('characterImagePreview');
-  if(activeCharacterImage){preview.src=activeCharacterImage;preview.style.display='block';}
-  else{preview.removeAttribute('src');preview.style.display='none';}
+  setCharacterImagePreview();
   document.getElementById('characterImageFile').value='';
-  document.getElementById('characterEditorHeading').textContent='Edit Character Profile';
+  setCharacterFormData(item);
+  document.getElementById('characterEditorHeading').textContent='Edit: '+(item.name||'Bible Character Study');
   document.getElementById('deleteCharacterButton').style.display='inline-block';
   showStatus('characterStatus','');
   document.getElementById('characterEditor').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1407,8 +1841,8 @@ function previewCharacterImage(input){
     input.value='';
     return;
   }
-  if(file.size>12*1024*1024){
-    showStatus('characterStatus','Please choose an image smaller than 12 MB.');
+  if(file.size>15*1024*1024){
+    showStatus('characterStatus','Please choose an image smaller than 15 MB.');
     input.value='';
     return;
   }
@@ -1418,17 +1852,16 @@ function previewCharacterImage(input){
     const img=new Image();
     img.onerror=()=>showStatus('characterStatus','This picture could not be opened.');
     img.onload=()=>{
-      const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));
       const canvas=document.createElement('canvas');
       canvas.width=Math.max(1,Math.round(img.width*scale));
       canvas.height=Math.max(1,Math.round(img.height*scale));
       const context=canvas.getContext('2d');
+      if(!context){showStatus('characterStatus','Unable to prepare this picture.');return;}
       context.drawImage(img,0,0,canvas.width,canvas.height);
-      activeCharacterImage=canvas.toDataURL('image/jpeg',0.78);
-      const preview=document.getElementById('characterImagePreview');
-      preview.src=activeCharacterImage;
-      preview.style.display='block';
-      showStatus('characterStatus','Picture ready. Save the profile to keep it offline.');
+      activeCharacterImage=canvas.toDataURL('image/jpeg',0.76);
+      setCharacterImagePreview();
+      showStatus('characterStatus','Picture ready. Save the study to keep it available offline.');
     };
     img.src=reader.result;
   };
@@ -1437,9 +1870,7 @@ function previewCharacterImage(input){
 
 function clearCharacterImage(){
   activeCharacterImage='';
-  const preview=document.getElementById('characterImagePreview');
-  preview.removeAttribute('src');
-  preview.style.display='none';
+  setCharacterImagePreview();
   document.getElementById('characterImageFile').value='';
 }
 
@@ -1447,31 +1878,65 @@ async function saveCharacterStudy(){
   if(!dbReady){showStatus('characterStatus','Local database is not ready.');return;}
   const id=document.getElementById('characterId').value||createId();
   const name=document.getElementById('characterName').value.trim();
-  if(!name){showStatus('characterStatus','Please enter the character name.');return;}
+  if(!name){showStatus('characterStatus','Please enter the character name.');document.getElementById('characterName').focus();return;}
+  syncCharacterFormEntries();
   const existing=characterStudies.find(item=>String(item.id)===String(id));
   const now=new Date().toISOString();
+  const familyDynamics={
+    relationships:document.getElementById('characterFamilyRelationships').value.trim(),
+    circumstances:document.getElementById('characterFamilyCircumstances').value.trim(),
+    challenges:document.getElementById('characterFamilyChallenges').value.trim(),
+    events:document.getElementById('characterFamilyEvents').value.trim()
+  };
+  const keyVerseData={
+    text:document.getElementById('characterKeyVerseText').value.trim(),
+    reference:document.getElementById('characterKeyVerseReference').value.trim(),
+    why:document.getElementById('characterKeyVerseWhy').value.trim()
+  };
+  const references=characterFormData.references||[];
+  const familyMembers=characterFormData.familyMembers||[];
+  const qualitiesList=characterFormData.qualitiesList||[];
+  const lifeLessons=characterFormData.lifeLessons||[];
+  const applications=characterFormData.applications||[];
   const record={
-    id,name,image:activeCharacterImage,
-    verses:document.getElementById('characterVerses').value.trim(),
-    family:document.getElementById('characterFamily').value.trim(),
-    birth:document.getElementById('characterBirth').value.trim(),
-    qualities:document.getElementById('characterQualities').value.trim(),
-    lessons:document.getElementById('characterLessons').value.trim(),
-    application:document.getElementById('characterApplication').value.trim(),
-    keyVerse:document.getElementById('characterKeyVerse').value.trim(),
-    created:existing?.created||now,updated:now
+    ...(existing||{}),
+    id,
+    name,
+    alternativeNames:document.getElementById('characterAlternativeNames').value.trim(),
+    description:document.getElementById('characterDescription').value.trim(),
+    image:activeCharacterImage,
+    references,
+    familyMembers,
+    familyDynamics,
+    interestingFacts:characterFormData.interestingFacts||[],
+    majorEvents:characterFormData.majorEvents||[],
+    qualitiesList,
+    keyVerseData,
+    lifeLessons,
+    applications,
+    studyQuestions:characterFormData.studyQuestions||[],
+    additionalNotes:document.getElementById('characterAdditionalNotes').value.trim(),
+    /* Keep legacy fields so earlier saved records and backups remain readable. */
+    verses:references.map(entry=>(entry.book||'')+' '+(entry.chapterVerse||'')+(entry.additional?' ('+entry.additional+')':'')).join('; '),
+    family:familyMembers.map(entry=>(entry.relationship||'')+': '+(entry.name||'')+' '+(entry.description||'')).join('\n'),
+    qualities:qualitiesList.map(entry=>(entry.quality||'')+(entry.explanation?' - '+entry.explanation:'')).join('\n'),
+    lessons:lifeLessons.map(entry=>entry.lesson||'').join('\n'),
+    application:applications.map(entry=>(entry.lesson||'')+' - '+(entry.how||'')+' '+(entry.reflection||'')).join('\n'),
+    keyVerse:keyVerseData.text,
+    created:existing?.created||now,
+    updated:now
   };
   try{
     await dbPut('characterStudies',record);
     characterStudies=sortNewest(await dbGetAll('characterStudies'));
     renderCharacterStudies();
-    showStatus('characterStatus','Character study saved on this device and available offline.');
     document.getElementById('characterId').value=id;
-    document.getElementById('characterEditorHeading').textContent='Edit Character Profile';
+    document.getElementById('characterEditorHeading').textContent='Edit: '+name;
     document.getElementById('deleteCharacterButton').style.display='inline-block';
+    showStatus('characterStatus','Study saved on this device and available offline.');
   }catch(error){
-    console.error(error);
-    showStatus('characterStatus','Unable to save character study: '+error.message);
+    console.error('Bible Character Study save failed:',error);
+    showStatus('characterStatus','Unable to save study: '+error.message);
   }
 }
 
@@ -1479,17 +1944,39 @@ async function deleteCharacterStudy(){
   const id=document.getElementById('characterId').value;
   const item=characterStudies.find(entry=>String(entry.id)===String(id));
   if(!id||!item)return;
-  const confirmed=await showAppConfirm('Delete the character study for '+item.name+'? This cannot be undone.','Delete Character Study','Delete');
+  const confirmed=await showAppConfirm(
+    'Delete the complete study for '+item.name+'? This cannot be undone.',
+    'Delete Bible Character Study',
+    'Delete Study'
+  );
   if(!confirmed)return;
   try{
     await dbDelete('characterStudies',id);
     characterStudies=sortNewest(await dbGetAll('characterStudies'));
     clearCharacterForm();
     renderCharacterStudies();
-    showStatus('characterStatus','Character study deleted from this device.');
+    showStatus('characterStatus','Bible Character Study deleted from this device.');
   }catch(error){
-    showStatus('characterStatus','Unable to delete: '+error.message);
+    console.error('Bible Character Study deletion failed:',error);
+    showStatus('characterStatus','Unable to delete study: '+error.message);
   }
+}
+
+function exportBibleCharacterStudy(id){
+  if(id){
+    editCharacterStudy(id);
+  }
+  const currentId=document.getElementById('characterId').value;
+  if(!currentId){
+    showStatus('characterStatus','Open a saved study or create one before printing.');
+    return;
+  }
+  syncCharacterFormEntries();
+  document.body.classList.add('character-print-mode');
+  const cleanup=()=>document.body.classList.remove('character-print-mode');
+  window.addEventListener('afterprint',cleanup,{once:true});
+  window.print();
+  setTimeout(cleanup,1500);
 }
 
 
