@@ -429,8 +429,8 @@ button:disabled{opacity:.55;cursor:wait}
 
     <div style="border-top:1px solid var(--border);margin:22px 0"></div>
 
-    <h3>Restore Your Backup</h3>
-    <p>Select a previously exported THE STUDY ROOM JSON backup file to restore your records on this device.</p>
+    <h3>Import / Merge Backup</h3>
+    <p>Select a THE STUDY ROOM JSON backup file. Records from the backup will be added without deleting records already on this device. If an ID already exists, the current device record will be kept.</p>
     <input
       type="file"
       id="backupFileInput"
@@ -438,9 +438,9 @@ button:disabled{opacity:.55;cursor:wait}
       style="display:none"
       onchange="importBackup(event)"
     >
-    <button class="btn btn-primary" id="importBackupButton" onclick="document.getElementById('backupFileInput').click()">Import / Restore Backup</button>
+    <button class="btn btn-primary" id="importBackupButton" onclick="document.getElementById('backupFileInput').click()">Import / Merge Backup</button>
     <div class="status" id="restoreStatus"></div>
-    <p class="footer-note">Important: Restoring a backup replaces your current notes, qualities, progress history, bookmarks, and Daily Text entries with the records in the selected backup. Export your current data first if you want to keep a separate copy.</p>
+    <p class="footer-note">Merge Import adds records from the selected backup and keeps records already on this device. If the same record ID exists in both places, the existing device record is kept. Export a backup regularly for extra protection.</p>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -1898,7 +1898,7 @@ function validateBackupData(data){
   return requiredStores;
 }
 
-function replaceLocalDataFromBackup(data,storeNames){
+function mergeLocalDataFromBackup(data,storeNames){
   return new Promise((resolve,reject)=>{
     if(!db){
       reject(new Error('Local database is not ready.'));
@@ -1906,6 +1906,7 @@ function replaceLocalDataFromBackup(data,storeNames){
     }
 
     let transaction;
+    const result={added:0,kept:0};
 
     try{
       transaction=db.transaction(storeNames,'readwrite');
@@ -1913,10 +1914,17 @@ function replaceLocalDataFromBackup(data,storeNames){
       storeNames.forEach(storeName=>{
         const store=transaction.objectStore(storeName);
 
-        store.clear();
-
         data[storeName].forEach(record=>{
-          store.put(record);
+          const checkRequest=store.get(record.id);
+
+          checkRequest.onsuccess=()=>{
+            if(checkRequest.result===undefined){
+              store.add(record);
+              result.added++;
+            }else{
+              result.kept++;
+            }
+          };
         });
       });
 
@@ -1932,20 +1940,20 @@ function replaceLocalDataFromBackup(data,storeNames){
     }
 
     transaction.oncomplete=()=>{
-      resolve(true);
+      resolve(result);
     };
 
     transaction.onerror=()=>{
       reject(
         transaction.error||
-        new Error('The restore transaction failed.')
+        new Error('The merge import transaction failed.')
       );
     };
 
     transaction.onabort=()=>{
       reject(
         transaction.error||
-        new Error('The restore transaction was cancelled.')
+        new Error('The merge import transaction was cancelled.')
       );
     };
   });
@@ -2012,24 +2020,25 @@ async function importBackup(event){
       'Progress history: '+backupData.qualityHistory.length+'\n'+
       'Bookmarks: '+backupData.bookmarks.length+'\n'+
       'Daily Text entries: '+backupData.dailyEntries.length+
-      '\n\nRESTORE WILL REPLACE THE CURRENT RECORDS ON THIS DEVICE.'+
-      '\n\nIf you want to keep your current records, cancel and export a backup first.';
+      '\n\nMERGE IMPORT will add records from this backup.'+
+      '\nYour existing records on this device will be kept.'+
+      '\nIf the same record ID exists in both places, the current device record will be kept.';
 
     const confirmed=await showAppConfirm(
       summary,
-      'Confirm Backup Restore',
-      'Restore'
+      'Confirm Backup Merge',
+      'Merge Import'
     );
 
     if(!confirmed){
-      showStatus('restoreStatus','Restore cancelled. Your existing records were not changed.');
+      showStatus('restoreStatus','Import cancelled. Your existing records were not changed.');
       return;
     }
 
-    importButton.textContent='Restoring...';
-    showStatus('restoreStatus','Restoring your records. Please wait...');
+    importButton.textContent='Merging...';
+    showStatus('restoreStatus','Adding backup records while keeping existing records. Please wait...');
 
-    await replaceLocalDataFromBackup(backupData,storeNames);
+    const mergeResult=await mergeLocalDataFromBackup(backupData,storeNames);
 
     await loadAllLocalData();
 
@@ -2050,7 +2059,7 @@ async function importBackup(event){
 
     showStatus(
       'restoreStatus',
-      'Backup restored successfully! Your records are now available on this device.'
+      'Backup merged successfully! Added '+mergeResult.added+' records. Kept '+mergeResult.kept+' existing records.'
     );
 
   }catch(error){
