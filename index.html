@@ -533,6 +533,30 @@ h3{font-size:calc(19px * var(--study-text-scale))}
     <div class="status" id="textSizeStatus"></div>
   </div>
 
+
+  <div class="card" style="margin-top:16px">
+    <h3>Feedback / Report a Bug</h3>
+    <p>Help improve THE STUDY ROOM. Tell us what went wrong or share an idea. Your report stays on this device until you choose to share it.</p>
+    <label for="feedbackType">Feedback type</label>
+    <select id="feedbackType">
+      <option value="Bug Report">Report a Bug</option>
+      <option value="Suggestion">Suggestion</option>
+      <option value="General Feedback">General Feedback</option>
+    </select>
+    <label for="feedbackTitle">Short title</label>
+    <input id="feedbackTitle" type="text" maxlength="100" placeholder="Example: Daily Text is not loading">
+    <label for="feedbackDetails">Describe the issue or suggestion</label>
+    <textarea id="feedbackDetails" rows="5" maxlength="3000" placeholder="What happened? What did you expect to happen?"></textarea>
+    <label for="feedbackSteps">Steps to reproduce (optional)</label>
+    <textarea id="feedbackSteps" rows="3" maxlength="1500" placeholder="1. Open the app...&#10;2. Tap...&#10;3. The issue appears..."></textarea>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="shareAppFeedback()">Share Feedback</button>
+      <button class="btn" onclick="clearAppFeedback()">Clear</button>
+    </div>
+    <div class="status" id="feedbackStatus"></div>
+    <p class="theme-help">The report includes your device/browser information to help troubleshoot. It does not include your notes, bookmarks, or personal records. Review the report before sending it.</p>
+  </div>
+
   <div class="card"><h3>About The Study Room</h3><p>A private space for knowledge, reflection, and faith.</p><p class="muted">Version 2.1 • Local-first</p></div>
 
   <div class="card" style="margin-top:16px">
@@ -2196,6 +2220,71 @@ async function importBackup(event){
 }
 
 
+
+
+/* TESTER FEEDBACK */
+function buildAppFeedback(){
+  const type=document.getElementById("feedbackType").value;
+  const title=document.getElementById("feedbackTitle").value.trim();
+  const details=document.getElementById("feedbackDetails").value.trim();
+  const steps=document.getElementById("feedbackSteps").value.trim();
+  if(!title&&!details){
+    showStatus("feedbackStatus","Please enter a title or describe your feedback first.");
+    return "";
+  }
+  return [
+    "THE STUDY ROOM - "+type,
+    "Title: "+(title||"(not provided)"),
+    "",
+    "Details:",
+    details||"(not provided)",
+    "",
+    "Steps to reproduce:",
+    steps||"(not provided)",
+    "",
+    "App: https://romellguillermo-blip.github.io/the-study-room/",
+    "Date: "+new Date().toLocaleString(),
+    "Device / Browser: "+(navigator.userAgent||"Not available")
+  ].join("\n");
+}
+async function shareAppFeedback(){
+  const report=buildAppFeedback();
+  if(!report)return;
+  try{
+    if(navigator.share){
+      await navigator.share({title:"THE STUDY ROOM Feedback",text:report});
+      showStatus("feedbackStatus","Share menu opened. Thank you for helping test the app!");
+      return;
+    }
+  }catch(error){
+    if(error&&error.name==="AbortError")return;
+    console.warn("Native share unavailable:",error);
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(report);
+      showStatus("feedbackStatus","Feedback copied. Paste it into your preferred message app and send it to the app owner.");
+      return;
+    }
+  }catch(error){console.warn("Clipboard API unavailable:",error);}
+  const helper=document.createElement("textarea");
+  helper.value=report;
+  helper.style.position="fixed";
+  helper.style.opacity="0";
+  document.body.appendChild(helper);
+  helper.select();
+  let copied=false;
+  try{copied=document.execCommand("copy");}catch(error){}
+  helper.remove();
+  showStatus("feedbackStatus",copied?
+    "Feedback copied. Paste it into your preferred message app and send it to the app owner.":
+    "Unable to open sharing or copy automatically. Please select and copy your feedback manually.");
+}
+function clearAppFeedback(){
+  ["feedbackTitle","feedbackDetails","feedbackSteps"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("feedbackType").value="Bug Report";
+  showStatus("feedbackStatus","Feedback form cleared.");
+}
 
 /* TEXT SIZE SETTINGS */
 function applyTextSize(value){
