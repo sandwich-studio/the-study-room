@@ -87,6 +87,17 @@ label{display:block;color:var(--muted);font-size:12px;margin:17px 0 8px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
 .full{grid-column:1/-1}
 .daily-box{background:linear-gradient(130deg,#1d2a20,#19251e);border:1px solid var(--border);border-radius:15px;padding:30px;margin-bottom:20px}
+
+.dashboard-daily-widget{background:linear-gradient(130deg,#203327,#17231b);border:1px solid var(--gold);border-radius:16px;padding:24px;margin:0 0 28px;box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.dashboard-daily-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dashboard-daily-label{color:var(--gold-light);font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+.dashboard-daily-date{color:var(--muted);font-size:12px;margin-top:5px}
+.dashboard-daily-verse{font-family:'Playfair Display',serif;font-size:clamp(19px,2.5vw,25px);line-height:1.65;color:var(--cream);white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.dashboard-daily-reference{color:var(--gold-light);font-size:14px;margin-top:8px}
+.dashboard-daily-commentary{color:var(--muted);font-size:13px;line-height:1.75;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dashboard-daily-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:650px){.dashboard-daily-widget{padding:20px}.dashboard-daily-actions .btn{flex:1 1 100%}}
+
 .daily-verse{font-family:'Playfair Display',serif;font-size:23px;line-height:1.6;color:var(--cream);white-space:pre-wrap;overflow-wrap:anywhere}
 .daily-reference{color:var(--gold-light);margin-top:15px}
 .status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}
@@ -275,6 +286,24 @@ h3{font-size:calc(19px * var(--study-text-scale))}
     <h2>Knowledge. Reflection. Faith.</h2>
     <p>A quiet place to learn, reflect, organize your thoughts, and keep track of your personal growth.</p>
   </div>
+
+  <section class="dashboard-daily-widget" aria-labelledby="dashboardDailyHeading">
+    <div class="dashboard-daily-top">
+      <div>
+        <div class="dashboard-daily-label" id="dashboardDailyHeading">☼ Daily Text of the Day</div>
+        <div class="dashboard-daily-date" id="dashboardDailyDate">Loading today's Daily Text...</div>
+      </div>
+      <span class="storage-pill" id="dashboardDailyLanguage">Tagalog</span>
+    </div>
+    <div class="dashboard-daily-verse" id="dashboardDailyVerse">Your Daily Text will appear here when it loads.</div>
+    <div class="dashboard-daily-reference" id="dashboardDailyReference"></div>
+    <div class="dashboard-daily-commentary" id="dashboardDailyCommentary"></div>
+    <div class="dashboard-daily-actions">
+      <button class="btn btn-primary" type="button" onclick="openDashboardDailyText()">Open Daily Text</button>
+      <button class="btn" type="button" onclick="refreshDashboardDailyText()">↻ Refresh</button>
+    </div>
+    <div class="status" id="dashboardDailyStatus" aria-live="polite"></div>
+  </section>
   <div class="stats">
     <div class="stat-card"><div class="stat-label">Total Notes</div><div class="stat-number" id="dashNotes">0</div><div class="muted">Saved entries</div></div>
     <div class="stat-card"><div class="stat-label">Qualities</div><div class="stat-number" id="dashQualities">0</div><div class="muted">Being monitored</div></div>
@@ -1483,6 +1512,41 @@ function displayAutomaticDailyText(result,isCached){
 
   document.getElementById('autoDailySource').href=
     result.sourceUrl||'https://wol.jw.org/tl/';
+
+  updateDashboardDailyWidget(result,isCached);
+}
+
+function updateDashboardDailyWidget(result,isCached){
+  if(!result)return;
+
+  const date=document.getElementById('dashboardDailyDate');
+  const verse=document.getElementById('dashboardDailyVerse');
+  const reference=document.getElementById('dashboardDailyReference');
+  const commentary=document.getElementById('dashboardDailyCommentary');
+  const language=document.getElementById('dashboardDailyLanguage');
+  const status=document.getElementById('dashboardDailyStatus');
+
+  if(date)date.textContent=(result.dateLabel||result.date||'')+(isCached?' • Offline copy':'');
+  if(verse)verse.textContent=result.verse||'Daily Text is not available.';
+  if(reference)reference.textContent=result.reference||'';
+  if(commentary)commentary.textContent=result.commentary||'';
+  if(language)language.textContent=result.languageName||getDailyTextLanguageName(getSelectedDailyTextLanguage());
+  if(status)status.textContent=isCached?'Showing the last saved copy on this device.':'';
+}
+
+function getDailyTextLanguageName(language){
+  return ({tl:'Tagalog',ilo:'Iloko',en:'English'})[language]||'Daily Text';
+}
+
+function openDashboardDailyText(){
+  showPage('daily');
+  useAutomaticDailyText();
+}
+
+function refreshDashboardDailyText(){
+  const status=document.getElementById('dashboardDailyStatus');
+  if(status)status.textContent='Refreshing Daily Text...';
+  loadAutomaticDailyText(getSelectedDailyTextLanguage());
 }
 
 async function changeDailyTextLanguage(){  const language=getSelectedDailyTextLanguage();
