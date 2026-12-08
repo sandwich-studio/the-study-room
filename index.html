@@ -2583,6 +2583,7 @@ async function importBackup(event){
     renderGrowth();
     renderDailyEntries();
     renderBookmarks();
+    renderCharacterStudies();
     updateDashboard();
 
     updateStorageStatus('Local database ready');
@@ -2631,7 +2632,7 @@ function buildAppFeedback(){
     "Steps to reproduce:",
     steps||"(not provided)",
     "",
-    "App: https://romellguillermo-blip.github.io/the-study-room/",
+    "App: https://sandwich-studio.github.io/the-study-room/",
     "Date: "+new Date().toLocaleString(),
     "Device / Browser: "+(navigator.userAgent||"Not available")
   ].join("\n");
