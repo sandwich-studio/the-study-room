@@ -219,6 +219,25 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--bg-overla
 .theme-help{font-size:12px;color:var(--muted);line-height:1.6}
 @media(max-width:650px){.theme-controls{grid-template-columns:1fr}.theme-presets{grid-template-columns:1fr 1fr}}
 
+
+/* ACCESSIBLE TEXT SIZE */
+:root{--study-text-scale:1}
+body{font-size:calc(14px * var(--study-text-scale))}
+p,label,input,textarea,select,button,.nav-btn,.nav-label,.brand-tagline,.eyebrow,
+.footer-note,.empty,.status,.muted,.theme-help,.storage-pill,.note-meta,
+.form-hint,.tab-btn,.filter-btn,.daily-reference,.daily-verse,.daily-commentary{
+  font-size:calc(1em * var(--study-text-scale))
+}
+h1{font-size:calc(clamp(27px,4vw,38px) * var(--study-text-scale))}
+h2{font-size:calc(25px * var(--study-text-scale))}
+h3{font-size:calc(19px * var(--study-text-scale))}
+.brand-name{font-size:calc(24px * var(--study-text-scale))}
+.nav-icon{font-size:calc(18px * var(--study-text-scale))}
+.text-size-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.text-size-control input[type=range]{flex:1;min-width:160px;accent-color:var(--gold)}
+.text-size-value{min-width:52px;text-align:center;color:var(--gold-light);font-weight:700}
+.text-size-samples{border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:12px}
+
 </style>
 </head>
 
@@ -492,6 +511,28 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--bg-overla
     <p class="theme-help">Tip: large photos are automatically resized before saving to help reduce device storage use. Themes are stored locally on this device and are not synced to other devices.</p>
   </div>
 
+
+  <div class="card" style="margin-top:16px">
+    <h3>Text Size</h3>
+    <p>Adjust the letter size across the app for easier reading. This setting is saved on this device.</p>
+    <label for="studyTextSize">App text size</label>
+    <div class="text-size-control">
+      <span style="font-size:12px">A</span>
+      <input type="range" id="studyTextSize" min="85" max="140" step="5" value="100" oninput="previewTextSize(this.value)">
+      <span style="font-size:22px">A</span>
+      <span class="text-size-value" id="studyTextSizeValue">100%</span>
+    </div>
+    <div class="text-size-samples">
+      <strong>Preview</strong>
+      <p>This is an example of how your notes and reading text will appear.</p>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="saveTextSize()">Save Text Size</button>
+      <button class="btn" onclick="resetTextSize()">Default Size</button>
+    </div>
+    <div class="status" id="textSizeStatus"></div>
+  </div>
+
   <div class="card"><h3>About The Study Room</h3><p>A private space for knowledge, reflection, and faith.</p><p class="muted">Version 2.1 • Local-first</p></div>
 
   <div class="card" style="margin-top:16px">
@@ -736,6 +777,7 @@ async function initializeApp(){
   }
 
   loadStudyTheme();
+  loadTextSize();
 
   const savedLanguage=localStorage.getItem('studyRoomDailyTextLanguage')||'tl';
 
@@ -2153,6 +2195,33 @@ async function importBackup(event){
   }
 }
 
+
+
+/* TEXT SIZE SETTINGS */
+function applyTextSize(value){
+  const size=Math.min(140,Math.max(85,Number(value)||100));
+  document.documentElement.style.setProperty("--study-text-scale",String(size/100));
+  const slider=document.getElementById("studyTextSize");
+  const output=document.getElementById("studyTextSizeValue");
+  if(slider)slider.value=String(size);
+  if(output)output.textContent=size+"%";
+}
+function previewTextSize(value){applyTextSize(value);}
+function saveTextSize(){
+  const slider=document.getElementById("studyTextSize");
+  const value=slider?slider.value:100;
+  localStorage.setItem("studyRoomTextSize",String(value));
+  applyTextSize(value);
+  showStatus("textSizeStatus","Text size saved on this device.");
+}
+function loadTextSize(){
+  applyTextSize(localStorage.getItem("studyRoomTextSize")||100);
+}
+function resetTextSize(){
+  applyTextSize(100);
+  localStorage.setItem("studyRoomTextSize","100");
+  showStatus("textSizeStatus","Default text size restored.");
+}
 
 /* THEME CUSTOMIZATION */
 const defaultStudyTheme={
