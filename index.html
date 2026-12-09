@@ -931,7 +931,7 @@ h3{font-size:calc(19px * var(--study-text-scale))}
 /* DATABASE CONFIGURATION */
 
 const DB_NAME = 'TheStudyRoomDB';
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 let db = null;
 let dbReady = false;
@@ -1041,6 +1041,10 @@ function openStudyDatabase(){
       if(!database.objectStoreNames.contains('characterStudies')){
         database.createObjectStore('characterStudies',{keyPath:'id'});
       }
+
+      if(!database.objectStoreNames.contains('syncDeletions')){
+        database.createObjectStore('syncDeletions',{keyPath:'id'});
+      }
     };
 
     request.onsuccess=()=>resolve(request.result);
@@ -1102,6 +1106,22 @@ function dbPut(storeName,value){
 
 function dbDelete(storeName,key){
   return storeRequest(storeName,'readwrite',store=>store.delete(key));
+}
+
+/* CLOUD SYNC DELETION QUEUE */
+async function deleteLocalRecord(storeName,key){
+  const recordId=String(key);
+  const deletion={
+    id:storeName+':'+recordId,
+    storeName,
+    recordId,
+    deletedAt:new Date().toISOString()
+  };
+
+  // Keep a tombstone before removing the local record so a future sync
+  // can propagate the deletion to Google Sheets.
+  await dbPut('syncDeletions',deletion);
+  await dbDelete(storeName,key);
 }
 
 function dbGet(storeName,key){
@@ -1313,14 +1333,14 @@ async function deleteNoteById(id){
   if(!confirmed)return;
 
   try{
-    await dbDelete('notes',id);
+    await deleteLocalRecord('notes',id);
 
     const related=bookmarks.filter(
       b=>String(b.noteId)===String(id)
     );
 
     for(const item of related){
-      await dbDelete('bookmarks',item.id);
+      await deleteLocalRecord('bookmarks',item.id);
     }
 
     if(String(document.getElementById('noteId').value)===String(id)){
@@ -1449,7 +1469,7 @@ async function toggleBookmark(noteId){
     const existing=bookmarks.find(item=>String(item.noteId)===String(noteId));
 
     if(existing){
-      await dbDelete('bookmarks',existing.id);
+      await deleteLocalRecord('bookmarks',existing.id);
     }else{
       await dbPut('bookmarks',{
         id:createId(),
@@ -1967,7 +1987,7 @@ async function deleteCharacterStudy(){
   );
   if(!confirmed)return;
   try{
-    await dbDelete('characterStudies',id);
+    await deleteLocalRecord('characterStudies',id);
     characterStudies=sortNewest(await dbGetAll('characterStudies'));
     clearCharacterForm();
     renderCharacterStudies();
@@ -2164,14 +2184,14 @@ async function deleteGrowth(id){
   if(!confirmed)return;
 
   try{
-    await dbDelete('qualities',id);
+    await deleteLocalRecord('qualities',id);
 
     const relatedHistory=qualityHistory.filter(
       entry=>String(entry.qualityId)===String(id)
     );
 
     for(const entry of relatedHistory){
-      await dbDelete('qualityHistory',entry.id);
+      await deleteLocalRecord('qualityHistory',entry.id);
     }
 
     if(String(document.getElementById('qualityId').value)===String(id)){
@@ -2712,7 +2732,7 @@ async function deleteDailyEntry(id){
   if(!confirm('Are you sure you want to delete this Daily Text entry?'))return;
 
   try{
-    await dbDelete('dailyEntries',id);
+    await deleteLocalRecord('dailyEntries',id);
 
     if(String(document.getElementById('dailyId').value)===String(id)){
       clearDailyForm(false);
@@ -2840,14 +2860,15 @@ async function exportNotes(){
 
     const data={
       app:'THE STUDY ROOM',
-      backupVersion:3,
+      backupVersion:4,
       exportedAt:new Date().toISOString(),
       notes,
       qualities,
       qualityHistory,
       bookmarks,
       dailyEntries,
-      characterStudies
+      characterStudies,
+      syncDeletions:await dbGetAll('syncDeletions')
     };
 
     const blob=new Blob(
@@ -2886,8 +2907,8 @@ function validateBackupData(data){
     throw new Error('This file is not a THE STUDY ROOM backup.');
   }
 
-  if(![2,3].includes(data.backupVersion)){
-    throw new Error('Unsupported backup version. Please select a version 2 or 3 backup file.');
+  if(![2,3,4].includes(data.backupVersion)){
+    throw new Error('Unsupported backup version. Please select a version 2, 3, or 4 backup file.');
   }
 
   const requiredStores=[
@@ -2905,6 +2926,13 @@ function validateBackupData(data){
     requiredStores.push('characterStudies');
   }else if(Array.isArray(data.characterStudies)){
     requiredStores.push('characterStudies');
+  }
+
+  if(data.backupVersion>=4){
+    if(!Array.isArray(data.syncDeletions)){
+      throw new Error('The backup is missing valid sync deletion data.');
+    }
+    requiredStores.push('syncDeletions');
   }
 
   requiredStores.forEach(storeName=>{
