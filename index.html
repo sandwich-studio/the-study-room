@@ -756,6 +756,21 @@ h3{font-size:calc(19px * var(--study-text-scale))}
 <section class="page" id="page-settings">
   <div class="section-heading"><h2>Settings</h2></div>
 
+  <div class="card cloud-card" style="margin-top:16px">
+    <h3>Google Cloud Sync</h3>
+    <p>Connect your approved Google account to check access to your private THE STUDY ROOM spreadsheet. Your records will remain on this device until we finish and test the sync feature.</p>
+    <div class="cloud-account-row">
+      <span class="storage-pill" id="cloudConnectionBadge">Not connected</span>
+      <span class="muted" id="cloudAccountEmail"></span>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" id="cloudConnectButton" type="button" onclick="connectStudyRoomGoogle()" disabled>Loading Google connection...</button>
+      <button class="btn" id="cloudDisconnectButton" type="button" onclick="disconnectStudyRoomGoogle()" disabled>Disconnect</button>
+    </div>
+    <div class="status" id="cloudConnectionStatus" aria-live="polite">Preparing secure Google connection...</div>
+    <p class="theme-help">The app requests permission to access Google Sheets and only the Drive files it creates or uses. Your access token is kept in memory and is not saved in local storage. No Client Secret is used.</p>
+  </div>
+
   <div class="card" style="margin-top:16px">
     <h3>Customize Theme</h3>
     <p>Choose a ready-made theme or customize the background, sidebar, and content boxes separately. Changes are saved on this device.</p>
@@ -3345,5 +3360,139 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
+
+<script>
+/* GOOGLE CLOUD CONNECTION: AUTHORIZATION CHECK ONLY */
+const STUDY_ROOM_GOOGLE_CLIENT_ID = '1012197928818-5t37frp3iohfp44aibup52qhppmpdb32.apps.googleusercontent.com';
+const STUDY_ROOM_SPREADSHEET_ID = '1QF6ylTXxQyqSWCFaWc34658aFQgntXYqUc1p5gfYjOc';
+const STUDY_ROOM_ALLOWED_EMAIL = 'romellguillermo@gmail.com';
+const STUDY_ROOM_GOOGLE_SCOPES = [
+  'openid',
+  'email',
+  'https://www.googleapis.com/auth/spreadsheets',
+  'https://www.googleapis.com/auth/drive.file'
+].join(' ');
+
+let studyRoomGoogleTokenClient = null;
+let studyRoomGoogleAccessToken = '';
+let studyRoomGoogleTokenExpiry = 0;
+
+function onStudyRoomGoogleLibraryLoaded(){
+  const button = document.getElementById('cloudConnectButton');
+  if(button){
+    button.disabled = false;
+    button.textContent = 'Connect Google Account';
+  }
+  showStatus('cloudConnectionStatus','Google connection is ready. Tap Connect Google Account to authorize access.');
+}
+
+function connectStudyRoomGoogle(){
+  if(!window.google || !google.accounts || !google.accounts.oauth2){
+    showStatus('cloudConnectionStatus','Google connection is still loading. Please wait a moment and try again.');
+    return;
+  }
+
+  try{
+    if(!studyRoomGoogleTokenClient){
+      studyRoomGoogleTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: STUDY_ROOM_GOOGLE_CLIENT_ID,
+        scope: STUDY_ROOM_GOOGLE_SCOPES,
+        include_granted_scopes: true,
+        callback: handleStudyRoomGoogleToken
+      });
+    }
+
+    showStatus('cloudConnectionStatus','Opening Google authorization. Choose the approved account and review the requested permissions.');
+    studyRoomGoogleTokenClient.requestAccessToken({prompt:'consent'});
+  }catch(error){
+    console.error('Google authorization could not start:',error);
+    showStatus('cloudConnectionStatus','Unable to start Google authorization: '+(error.message || 'Unknown error'));
+  }
+}
+
+async function handleStudyRoomGoogleToken(response){
+  if(!response || response.error || !response.access_token){
+    studyRoomGoogleAccessToken = '';
+    studyRoomGoogleTokenExpiry = 0;
+    showStatus('cloudConnectionStatus','Google authorization was not completed. '+(response && response.error_description ? response.error_description : 'Please try again.'));
+    return;
+  }
+
+  studyRoomGoogleAccessToken = response.access_token;
+  studyRoomGoogleTokenExpiry = Date.now() + (Number(response.expires_in) || 3600) * 1000;
+
+  const connectButton = document.getElementById('cloudConnectButton');
+  if(connectButton) connectButton.disabled = true;
+  showStatus('cloudConnectionStatus','Checking the Google account and spreadsheet permissions...');
+
+  try{
+    const userResponse = await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{
+      headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}
+    });
+    if(!userResponse.ok) throw new Error('Google could not verify the selected account.');
+    const user = await userResponse.json();
+    const email = String(user.email || '').trim().toLowerCase();
+
+    if(email !== STUDY_ROOM_ALLOWED_EMAIL || user.email_verified !== true){
+      studyRoomGoogleAccessToken = '';
+      studyRoomGoogleTokenExpiry = 0;
+      document.getElementById('cloudAccountEmail').textContent = email || 'Unverified account';
+      showStatus('cloudConnectionStatus','Access denied. Please connect using the approved Google account.');
+      return;
+    }
+
+    const sheetResponse = await fetch(
+      'https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(STUDY_ROOM_SPREADSHEET_ID)+'?fields=spreadsheetId,properties(title),sheets.properties(title,sheetId)',
+      {headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}}
+    );
+
+    if(!sheetResponse.ok){
+      const detail = await sheetResponse.json().catch(()=>({}));
+      throw new Error(detail.error && detail.error.message ? detail.error.message : 'The spreadsheet could not be opened. Check that the selected Google account owns or can edit it.');
+    }
+
+    const spreadsheet = await sheetResponse.json();
+    document.getElementById('cloudConnectionBadge').textContent = 'Google connected';
+    document.getElementById('cloudAccountEmail').textContent = email;
+    document.getElementById('cloudDisconnectButton').disabled = false;
+    if(connectButton){
+      connectButton.disabled = false;
+      connectButton.textContent = 'Refresh Google Authorization';
+    }
+    showStatus('cloudConnectionStatus','Connection verified. Spreadsheet: '+(spreadsheet.properties && spreadsheet.properties.title ? spreadsheet.properties.title : 'THE STUDY ROOM DATABASE')+'. No records have been uploaded or changed yet.');
+  }catch(error){
+    console.error('Google connection check failed:',error);
+    studyRoomGoogleAccessToken = '';
+    studyRoomGoogleTokenExpiry = 0;
+    document.getElementById('cloudConnectionBadge').textContent = 'Not connected';
+    document.getElementById('cloudAccountEmail').textContent = '';
+    document.getElementById('cloudDisconnectButton').disabled = true;
+    if(connectButton){
+      connectButton.disabled = false;
+      connectButton.textContent = 'Try Google Connection Again';
+    }
+    showStatus('cloudConnectionStatus','Connection check failed: '+error.message);
+  }
+}
+
+function disconnectStudyRoomGoogle(){
+  if(studyRoomGoogleAccessToken && window.google && google.accounts && google.accounts.oauth2){
+    google.accounts.oauth2.revoke(studyRoomGoogleAccessToken,()=>{});
+  }
+  studyRoomGoogleAccessToken = '';
+  studyRoomGoogleTokenExpiry = 0;
+  document.getElementById('cloudConnectionBadge').textContent = 'Not connected';
+  document.getElementById('cloudAccountEmail').textContent = '';
+  document.getElementById('cloudDisconnectButton').disabled = true;
+  const button = document.getElementById('cloudConnectButton');
+  if(button){
+    button.disabled = false;
+    button.textContent = 'Connect Google Account';
+  }
+  showStatus('cloudConnectionStatus','Google connection cleared from this app session.');
+}
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="onStudyRoomGoogleLibraryLoaded()"></script>
+
 </body>
 </html>
