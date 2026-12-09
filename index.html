@@ -769,6 +769,7 @@ h3{font-size:calc(19px * var(--study-text-scale))}
     </div>
     <div class="editor-actions">
       <button class="btn" id="cloudCheckDatabaseButton" type="button" onclick="checkStudyRoomCloudDatabase()">Check Database (Read Only)</button>
+      <button class="btn" id="cloudPreviewSyncButton" type="button" onclick="previewStudyRoomSync()">Preview Sync (Read Only)</button>
     </div>
     <div class="status" id="cloudConnectionStatus" aria-live="polite">Preparing secure Google connection...</div>
     <p class="theme-help">The app requests permission to verify your Google account and access the designated spreadsheet. Drive permission will be requested separately only when we set up character-image storage. Your access token is kept in memory and is not saved in local storage. No Client Secret is used.</p>
@@ -3561,6 +3562,145 @@ async function checkStudyRoomCloudDatabase(){
     showStatus('cloudConnectionStatus','Database check could not be completed: '+error.message+'\nNo records were changed.');
   }finally{
     if(button){button.disabled=false;button.textContent='Check Database (Read Only)';}
+  }
+}
+
+/* READ-ONLY SYNC PREVIEW
+   Compares local IndexedDB records with cloud rows. It never writes to either database. */
+async function previewStudyRoomSync(){
+  const button=document.getElementById('cloudPreviewSyncButton');
+  if(!studyRoomGoogleAccessToken || Date.now() >= studyRoomGoogleTokenExpiry - 30000){
+    showStatus('cloudConnectionStatus','Please reconnect your approved Google account before previewing sync.');
+    return;
+  }
+
+  const tabs=[
+    {tab:'NOTES',store:'notes'},
+    {tab:'QUALITIES',store:'qualities'},
+    {tab:'QUALITY_HISTORY',store:'qualityHistory'},
+    {tab:'BOOKMARKS',store:'bookmarks'},
+    {tab:'DAILY_ENTRIES',store:'dailyEntries'},
+    {tab:'BIBLE_CHARACTERS',store:'characterStudies'}
+  ];
+  if(!dbReady){
+    showStatus('cloudConnectionStatus','Local database is not ready. Please reopen the app and try again.');
+    return;
+  }
+
+  if(button){button.disabled=true;button.textContent='Preparing Preview...';}
+  showStatus('cloudConnectionStatus','Comparing this device with Google Sheets. READ ONLY: no records will be changed.');
+
+  try{
+    const [localSets,deletions]=await Promise.all([
+      Promise.all(tabs.map(item=>dbGetAll(item.store))),
+      dbGetAll('syncDeletions')
+    ]);
+
+    const lines=['SYNC PREVIEW (READ ONLY)','No records have been changed.'];
+    let totalLocalOnly=0,totalCloudOnly=0,totalLocalNewer=0,totalCloudNewer=0,totalLocalDeletes=0,totalCloudDeletes=0,totalSame=0;
+
+    for(let i=0;i<tabs.length;i++){
+      const item=tabs[i];
+      const localRecords=Array.isArray(localSets[i])?localSets[i]:[];
+      const localMap=new Map(localRecords.map(record=>[String(record.id),record]));
+      const localDeleteMap=new Map(
+        deletions.filter(entry=>entry.storeName===item.store).map(entry=>[String(entry.recordId),entry])
+      );
+
+      const range=encodeURIComponent(item.tab+'!A1:D');
+      const response=await fetch(
+        'https://sheets.googleapis.com/v4/spreadsheets/'+
+        encodeURIComponent(STUDY_ROOM_SPREADSHEET_ID)+
+        '/values/'+range,
+        {headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}}
+      );
+      const payload=await response.json().catch(()=>({}));
+      if(!response.ok){
+        throw new Error(payload.error && payload.error.message ? payload.error.message : 'Unable to read '+item.tab+'.');
+      }
+
+      const rows=Array.isArray(payload.values)?payload.values:[];
+      const headers=(rows[0]||[]).map(value=>String(value||'').trim());
+      const expected=['ID','UPDATED_AT','DELETED_AT','DATA_JSON'];
+      if(!expected.every((header,index)=>headers[index]===header)){
+        throw new Error(item.tab+' has unexpected headers. Run Check Database (Read Only) first.');
+      }
+
+      const cloudMap=new Map();
+      for(const row of rows.slice(1)){
+        const id=String(row[0]||'').trim();
+        if(!id)continue;
+        let record=null;
+        if(row[3]){
+          try{record=JSON.parse(row[3]);}
+          catch(error){throw new Error('Invalid DATA_JSON in '+item.tab+' for record '+id+'. No changes were made.');}
+        }
+        cloudMap.set(id,{
+          id,
+          updatedAt:String(row[1]||''),
+          deletedAt:String(row[2]||''),
+          record
+        });
+      }
+
+      let localOnly=0,cloudOnly=0,localNewer=0,cloudNewer=0,localDeletes=0,cloudDeletes=0,same=0;
+      const allIds=new Set([...localMap.keys(),...cloudMap.keys(),...localDeleteMap.keys()]);
+      for(const id of allIds){
+        const local=localMap.get(id);
+        const cloud=cloudMap.get(id);
+        const localDeletion=localDeleteMap.get(id);
+        const cloudDeleted=!!(cloud&&cloud.deletedAt);
+
+        if(localDeletion && cloudDeleted){same++;continue;}
+        if(localDeletion){localDeletes++;continue;}
+        if(cloudDeleted){cloudDeletes++;continue;}
+        if(local && !cloud){localOnly++;continue;}
+        if(!local && cloud){cloudOnly++;continue;}
+        if(local && cloud){
+          const localTime=Date.parse(local.updated||local.updatedAt||local.date||local.created||'')||0;
+          const cloudTime=Date.parse(cloud.updatedAt||'')||0;
+          if(localTime>cloudTime)localNewer++;
+          else if(cloudTime>localTime)cloudNewer++;
+          else same++;
+        }
+      }
+
+      totalLocalOnly+=localOnly;
+      totalCloudOnly+=cloudOnly;
+      totalLocalNewer+=localNewer;
+      totalCloudNewer+=cloudNewer;
+      totalLocalDeletes+=localDeletes;
+      totalCloudDeletes+=cloudDeletes;
+      totalSame+=same;
+      lines.push(
+        item.tab+': local '+localRecords.length+
+        ', cloud '+Array.from(cloudMap.values()).filter(row=>!row.deletedAt).length+
+        ', local-only '+localOnly+
+        ', cloud-only '+cloudOnly+
+        ', newer on device '+localNewer+
+        ', newer in cloud '+cloudNewer+
+        ', local deletions pending '+localDeletes+
+        ', cloud deletions pending '+cloudDeletes
+      );
+    }
+
+    lines.push('');
+    lines.push('TOTALS:');
+    lines.push('Local-only records: '+totalLocalOnly);
+    lines.push('Cloud-only records: '+totalCloudOnly);
+    lines.push('Newer on this device: '+totalLocalNewer);
+    lines.push('Newer in Google Sheets: '+totalCloudNewer);
+    lines.push('Local deletions pending: '+totalLocalDeletes);
+    lines.push('Cloud deletions pending: '+totalCloudDeletes);
+    lines.push('Same timestamp / already matched: '+totalSame);
+    lines.push('');
+    lines.push('READ ONLY: No records were uploaded, edited, or deleted.');
+    showStatus('cloudConnectionStatus',lines.join('\n'));
+  }catch(error){
+    console.error('Read-only sync preview failed:',error);
+    showStatus('cloudConnectionStatus','Sync preview could not be completed: '+error.message+'\nNo records were changed.');
+  }finally{
+    if(button){button.disabled=false;button.textContent='Preview Sync (Read Only)';}
   }
 }
 
