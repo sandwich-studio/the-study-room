@@ -3814,6 +3814,36 @@ async function studyRoomReadCloudTab(tab){
   return {map,nextRow:Math.max(2,rows.length+1)};
 }
 
+/* Apply all local sync changes in one IndexedDB transaction.
+   If any request fails, IndexedDB aborts the entire local batch. */
+function applyStudyRoomLocalSyncActions(actions){
+  return new Promise((resolve,reject)=>{
+    if(!db){reject(new Error('Local database is not ready.'));return;}
+    const stores=[...new Set([...STUDY_ROOM_SYNC_TABS.map(item=>item.store),'syncDeletions'])];
+    let transaction;
+    try{
+      transaction=db.transaction(stores,'readwrite');
+      actions.forEach(action=>{
+        if(action.type==='putLocal' && action.record){
+          transaction.objectStore(action.store).put(action.record);
+          transaction.objectStore('syncDeletions').delete(action.store+':'+String(action.record.id));
+        }else if(action.type==='deleteLocal'){
+          transaction.objectStore(action.store).delete(action.id);
+        }else if(action.type==='clearDeletion'){
+          transaction.objectStore('syncDeletions').delete(action.store+':'+String(action.id));
+        }
+      });
+    }catch(error){
+      try{if(transaction)transaction.abort();}catch(ignore){}
+      reject(error);
+      return;
+    }
+    transaction.oncomplete=()=>resolve();
+    transaction.onerror=()=>reject(transaction.error||new Error('Local sync transaction failed.'));
+    transaction.onabort=()=>reject(transaction.error||new Error('Local sync transaction was aborted. No partial local changes were committed.'));
+  });
+}
+
 async function syncStudyRoomNow(){
   const button=document.getElementById('cloudSyncNowButton');
   if(!STUDY_ROOM_SPREADSHEET_ID){
@@ -3968,25 +3998,22 @@ async function syncStudyRoomNow(){
       if(!response.ok)throw new Error(payload.error&&payload.error.message?payload.error.message:'Google Sheets could not save the sync changes.');
     }
 
-    // Apply downloads and deletion cleanup only after Google confirms its writes.
+    // Preserve device-only character photos before opening the atomic write transaction.
     for(const action of localActions){
-      if(action.type==='putLocal' && action.record){
-        let record=action.record;
-        if(action.store==='characterStudies' && record.imageSyncPending){
-          const existing=await dbGet(action.store,record.id);
-          if(existing && typeof existing.image==='string' && existing.image.startsWith('data:')){
-            record={...record,image:existing.image};
-          }
+      if(action.type==='putLocal' && action.record &&
+         action.store==='characterStudies' && action.record.imageSyncPending){
+        const existing=await dbGet(action.store,action.record.id);
+        if(existing && typeof existing.image==='string' && existing.image.startsWith('data:')){
+          action.record={...action.record,image:existing.image};
         }
-        await dbPut(action.store,record);
-        localWrites++;
-      }else if(action.type==='deleteLocal'){
-        await dbDelete(action.store,action.id);
-      }else if(action.type==='clearDeletion'){
-        await dbDelete('syncDeletions',action.store+':'+String(action.id));
-        localTombstonesCleared++;
       }
     }
+
+    // All local downloads, deletions, and tombstone cleanup commit together or not at all.
+    await applyStudyRoomLocalSyncActions(localActions);
+    localWrites=localActions.filter(action=>action.type==='putLocal' && action.record).length;
+    localDeletes=localActions.filter(action=>action.type==='deleteLocal').length;
+    localTombstonesCleared=localActions.filter(action=>action.type==='clearDeletion').length;
 
     await loadAllLocalData();
     renderNotes();renderGrowth();renderDailyEntries();renderBookmarks();renderCharacterStudies();updateDashboard();
