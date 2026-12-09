@@ -767,6 +767,9 @@ h3{font-size:calc(19px * var(--study-text-scale))}
       <button class="btn btn-primary" id="cloudConnectButton" type="button" onclick="connectStudyRoomGoogle()" disabled>Loading Google connection...</button>
       <button class="btn" id="cloudDisconnectButton" type="button" onclick="disconnectStudyRoomGoogle()" disabled>Disconnect</button>
     </div>
+    <div class="editor-actions">
+      <button class="btn" id="cloudCheckDatabaseButton" type="button" onclick="checkStudyRoomCloudDatabase()">Check Database (Read Only)</button>
+    </div>
     <div class="status" id="cloudConnectionStatus" aria-live="polite">Preparing secure Google connection...</div>
     <p class="theme-help">The app requests permission to verify your Google account and access the designated spreadsheet. Drive permission will be requested separately only when we set up character-image storage. Your access token is kept in memory and is not saved in local storage. No Client Secret is used.</p>
   </div>
@@ -3503,6 +3506,61 @@ async function handleStudyRoomGoogleToken(response){
       connectButton.textContent = 'Try Google Connection Again';
     }
     showStatus('cloudConnectionStatus','Connection check failed: '+error.message);
+  }
+}
+
+/* READ-ONLY CLOUD DATABASE CHECK
+   This verifies tab names, headers and row counts. It does not write or change data. */
+async function checkStudyRoomCloudDatabase(){
+  const button=document.getElementById('cloudCheckDatabaseButton');
+  if(!studyRoomGoogleAccessToken || Date.now() >= studyRoomGoogleTokenExpiry - 30000){
+    showStatus('cloudConnectionStatus','Please reconnect your approved Google account before checking the database.');
+    return;
+  }
+
+  const expectedTabs=[
+    'NOTES',
+    'QUALITIES',
+    'QUALITY_HISTORY',
+    'BOOKMARKS',
+    'DAILY_ENTRIES',
+    'BIBLE_CHARACTERS'
+  ];
+  const expectedHeaders=['ID','UPDATED_AT','DELETED_AT','DATA_JSON'];
+
+  if(button){button.disabled=true;button.textContent='Checking...';}
+  showStatus('cloudConnectionStatus','Checking database tabs and headers. This is read-only; no records will be uploaded or changed.');
+
+  try{
+    const results=[];
+    for(const tab of expectedTabs){
+      const range=encodeURIComponent(tab+'!A1:D');
+      const response=await fetch(
+        'https://sheets.googleapis.com/v4/spreadsheets/'+
+        encodeURIComponent(STUDY_ROOM_SPREADSHEET_ID)+
+        '/values/'+range,
+        {headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}}
+      );
+      const payload=await response.json().catch(()=>({}));
+      if(!response.ok){
+        throw new Error(payload.error && payload.error.message ? payload.error.message : 'Unable to read the '+tab+' tab.');
+      }
+
+      const rows=Array.isArray(payload.values)?payload.values:[];
+      const headers=(rows[0]||[]).map(value=>String(value||'').trim());
+      const valid=expectedHeaders.every((header,index)=>headers[index]===header);
+      if(!valid){
+        throw new Error('The '+tab+' tab has unexpected column headers. Expected: '+expectedHeaders.join(', ')+'. No changes were made.');
+      }
+      results.push(tab+': '+Math.max(0,rows.length-1)+' rows');
+    }
+
+    showStatus('cloudConnectionStatus','Database check passed. All 6 tabs and headers are correct.\n'+results.join('\n')+'\n\nREAD ONLY: No records were uploaded, edited, or deleted.');
+  }catch(error){
+    console.error('Cloud database read-only check failed:',error);
+    showStatus('cloudConnectionStatus','Database check could not be completed: '+error.message+'\nNo records were changed.');
+  }finally{
+    if(button){button.disabled=false;button.textContent='Check Database (Read Only)';}
   }
 }
 
