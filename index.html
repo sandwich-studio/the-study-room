@@ -3403,7 +3403,7 @@ function connectStudyRoomGoogle(){
     }
 
     showStatus('cloudConnectionStatus','Opening Google authorization. Choose the approved account and review the requested permissions.');
-    studyRoomGoogleTokenClient.requestAccessToken({prompt:'consent'});
+    studyRoomGoogleTokenClient.requestAccessToken({prompt:'select_account'});
   }catch(error){
     console.error('Google authorization could not start:',error);
     showStatus('cloudConnectionStatus','Unable to start Google authorization: '+(error.message || 'Unknown error'));
@@ -3437,6 +3437,10 @@ async function handleStudyRoomGoogleToken(response){
       studyRoomGoogleAccessToken = '';
       studyRoomGoogleTokenExpiry = 0;
       document.getElementById('cloudAccountEmail').textContent = email || 'Unverified account';
+      if(connectButton){
+        connectButton.disabled = false;
+        connectButton.textContent = 'Connect Approved Google Account';
+      }
       showStatus('cloudConnectionStatus','Access denied. Please connect using the approved Google account.');
       return;
     }
