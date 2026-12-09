@@ -768,7 +768,7 @@ h3{font-size:calc(19px * var(--study-text-scale))}
       <button class="btn" id="cloudDisconnectButton" type="button" onclick="disconnectStudyRoomGoogle()" disabled>Disconnect</button>
     </div>
     <div class="status" id="cloudConnectionStatus" aria-live="polite">Preparing secure Google connection...</div>
-    <p class="theme-help">The app requests permission to access Google Sheets and only the Drive files it creates or uses. Your access token is kept in memory and is not saved in local storage. No Client Secret is used.</p>
+    <p class="theme-help">The app requests permission to verify your Google account and access the designated spreadsheet. Drive permission will be requested separately only when we set up character-image storage. Your access token is kept in memory and is not saved in local storage. No Client Secret is used.</p>
   </div>
 
   <div class="card" style="margin-top:16px">
@@ -3369,8 +3369,7 @@ const STUDY_ROOM_ALLOWED_EMAIL = 'romellguillermo@gmail.com';
 const STUDY_ROOM_GOOGLE_SCOPES = [
   'openid',
   'email',
-  'https://www.googleapis.com/auth/spreadsheets',
-  'https://www.googleapis.com/auth/drive.file'
+  'https://www.googleapis.com/auth/spreadsheets'
 ].join(' ');
 
 let studyRoomGoogleTokenClient = null;
