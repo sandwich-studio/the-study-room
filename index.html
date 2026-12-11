@@ -3396,6 +3396,13 @@ function applyJournalIdentity(identity){
   if(taglineInput)taglineInput.value=value.tagline;
   if(welcomeInput)welcomeInput.value=value.welcome;
   document.title=value.name;
+  let descriptionMeta=document.querySelector('meta[name="description"]');
+  if(!descriptionMeta){
+    descriptionMeta=document.createElement("meta");
+    descriptionMeta.name="description";
+    document.head.appendChild(descriptionMeta);
+  }
+  descriptionMeta.content=value.description;
 }
 function loadJournalIdentity(){
   let identity=defaultJournalIdentity;
@@ -3433,10 +3440,13 @@ function applyJournalDisplayMode(mode){
   applyStudyTheme();
 }
 function loadJournalDisplayMode(){
-  const mode=getJournalDisplayMode();
+  let savedMode=null;
+  try{savedMode=localStorage.getItem("studyRoomDisplayMode");}catch(error){}
+  const mode=savedMode||"light";
   const select=document.getElementById("displayModeSelect");
   if(select)select.value=mode;
-  if(mode==="light"||mode==="dark"||mode==="system")applyJournalDisplayMode(mode);
+  // Preserve an existing custom theme unless the user explicitly selects a display mode.
+  if(savedMode&&["light","dark","system"].includes(savedMode))applyJournalDisplayMode(savedMode);
   if(window.matchMedia){
     const media=window.matchMedia("(prefers-color-scheme: dark)");
     if(media.addEventListener)media.addEventListener("change",()=>{
