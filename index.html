@@ -804,31 +804,31 @@ h3{font-size:calc(19px * var(--study-text-scale))}
     <div class="theme-controls">
       <div class="theme-control">
         <h3>App Background</h3>
-        <label>Background color</label><input type="color" id="themeBgColor" value="#101813" onchange="updateThemeColor('bg',this.value)">
+        <label>Background color</label><input type="color" id="themeBgColor" value="#F3EBDD" onchange="updateThemeColor('bg',this.value)">
         <label>Background picture</label><input class="theme-file" type="file" id="themeBgImage" accept="image/*" onchange="uploadThemeImage('bg',this)">
-        <label>Picture overlay / opacity <span id="themeBgOpacityLabel">35%</span></label><input type="range" id="themeBgOpacity" min="0" max="95" value="35" oninput="updateThemeOpacity('bg',this.value)">
+        <label>Picture overlay / opacity <span id="themeBgOpacityLabel">35%</span></label><input type="range" id="themeBgOpacity" min="0" max="95" value="0" oninput="updateThemeOpacity('bg',this.value)">
         <button class="btn" onclick="clearThemeImage('bg')">Remove picture</button>
       </div>
       <div class="theme-control">
         <h3>Sidebar</h3>
-        <label>Sidebar color</label><input type="color" id="themeSidebarColor" value="#141f18" onchange="updateThemeColor('sidebar',this.value)">
+        <label>Sidebar color</label><input type="color" id="themeSidebarColor" value="#E8E0D1" onchange="updateThemeColor('sidebar',this.value)">
         <label>Sidebar picture</label><input class="theme-file" type="file" id="themeSidebarImage" accept="image/*" onchange="uploadThemeImage('sidebar',this)">
-        <label>Picture overlay / opacity <span id="themeSidebarOpacityLabel">25%</span></label><input type="range" id="themeSidebarOpacity" min="0" max="95" value="25" oninput="updateThemeOpacity('sidebar',this.value)">
-        <label>Sidebar text color</label><input type="color" id="themeSidebarText" value="#eee9dc" onchange="updateThemeColor('sidebarText',this.value)">
+        <label>Picture overlay / opacity <span id="themeSidebarOpacityLabel">25%</span></label><input type="range" id="themeSidebarOpacity" min="0" max="95" value="0" oninput="updateThemeOpacity('sidebar',this.value)">
+        <label>Sidebar text color</label><input type="color" id="themeSidebarText" value="#26343A" onchange="updateThemeColor('sidebarText',this.value)">
         <button class="btn" onclick="clearThemeImage('sidebar')">Remove picture</button>
       </div>
       <div class="theme-control">
         <h3>Content Boxes</h3>
-        <label>Box color</label><input type="color" id="themeBoxColor" value="#19251e" onchange="updateThemeColor('box',this.value)">
+        <label>Box color</label><input type="color" id="themeBoxColor" value="#FFF9F0" onchange="updateThemeColor('box',this.value)">
         <label>Box picture</label><input class="theme-file" type="file" id="themeBoxImage" accept="image/*" onchange="uploadThemeImage('box',this)">
-        <label>Picture overlay / opacity <span id="themeBoxOpacityLabel">20%</span></label><input type="range" id="themeBoxOpacity" min="0" max="95" value="20" oninput="updateThemeOpacity('box',this.value)">
-        <label>Box text color</label><input type="color" id="themeBoxText" value="#eee9dc" onchange="updateThemeColor('boxText',this.value)">
+        <label>Picture overlay / opacity <span id="themeBoxOpacityLabel">20%</span></label><input type="range" id="themeBoxOpacity" min="0" max="95" value="0" oninput="updateThemeOpacity('box',this.value)">
+        <label>Box text color</label><input type="color" id="themeBoxText" value="#26343A" onchange="updateThemeColor('boxText',this.value)">
         <button class="btn" onclick="clearThemeImage('box')">Remove picture</button>
       </div>
       <div class="theme-control">
         <h3>Text & Accents</h3>
-        <label>Main text color</label><input type="color" id="themeTextColor" value="#eee9dc" onchange="updateThemeColor('text',this.value)">
-        <label>Accent color</label><input type="color" id="themeAccentColor" value="#c5a15d" onchange="updateThemeColor('accent',this.value)">
+        <label>Main text color</label><input type="color" id="themeTextColor" value="#26343A" onchange="updateThemeColor('text',this.value)">
+        <label>Accent color</label><input type="color" id="themeAccentColor" value="#126B83" onchange="updateThemeColor('accent',this.value)">
         <p class="theme-help">Use light text on dark surfaces and dark text on light surfaces. You can fine-tune each text color above.</p>
         <button class="btn" onclick="autoThemeText()">Auto text contrast</button>
       </div>
@@ -3334,7 +3334,7 @@ function loadStudyTheme(){
     const saved=localStorage.getItem("studyRoomCustomTheme");
     if(saved){
       const parsed=JSON.parse(saved);
-      const wasOldDefault=parsed.bg==="#101813"&&parsed.sidebar==="#141f18"&&parsed.box==="#19251e"&&parsed.accent==="#c5a15d"&&!parsed.bgImage&&!parsed.sidebarImage&&!parsed.boxImage;
+      const wasOldDefault=parsed.bg==="#101813"&&parsed.sidebar==="#141f18"&&parsed.box==="#19251e"&&parsed.text==="#eee9dc"&&parsed.sidebarText==="#eee9dc"&&parsed.boxText==="#eee9dc"&&parsed.accent==="#c5a15d"&&Number(parsed.bgOpacity)===35&&Number(parsed.sidebarOpacity)===25&&Number(parsed.boxOpacity)===20&&!parsed.bgImage&&!parsed.sidebarImage&&!parsed.boxImage;
       activeStudyTheme=wasOldDefault?{...defaultStudyTheme}:{...defaultStudyTheme,...parsed};
     }
   }catch(error){console.warn("Theme settings could not be loaded:",error);}
