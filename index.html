@@ -352,8 +352,8 @@ h3{font-size:calc(19px * var(--study-text-scale))}
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand">
-    <div class="brand-name">THE STUDY ROOM</div>
-    <div class="brand-tagline">A PRIVATE SPACE FOR KNOWLEDGE,<br>REFLECTION & FAITH.</div>
+    <div class="brand-name" id="appBrandName">My Spiritual Journal</div>
+    <div class="brand-tagline" id="appBrandTagline">LEARN • REFLECT • APPLY • GROW</div>
   </div>
   <div class="nav-label">Workspace</div>
   <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
@@ -379,9 +379,9 @@ h3{font-size:calc(19px * var(--study-text-scale))}
 
 <section class="page active" id="page-dashboard">
   <div class="welcome">
-    <div class="eyebrow">A PLACE TO GROW</div>
-    <h2>Knowledge. Reflection. Faith.</h2>
-    <p>A quiet place to learn, reflect, organize your thoughts, and keep track of your personal growth.</p>
+    <div class="eyebrow" id="welcomeEyebrow">A PLACE TO GROW</div>
+    <h2 id="welcomeHeading">Knowledge. Reflection. Faith.</h2>
+    <p id="welcomeMessage">A quiet place to learn, reflect, organize your thoughts, and keep track of your personal growth.</p>
   </div>
 
   <section class="dashboard-daily-widget" aria-labelledby="dashboardDailyHeading">
@@ -756,6 +756,36 @@ h3{font-size:calc(19px * var(--study-text-scale))}
 
 <section class="page" id="page-settings">
   <div class="section-heading"><h2>Settings</h2></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Personalize My Journal</h3>
+    <p>Change the journal name, description, tagline, and welcome message. These preferences are saved only on this device and do not affect your notes or cloud records.</p>
+    <label for="journalNameInput">Journal name</label>
+    <input id="journalNameInput" type="text" maxlength="60" value="My Spiritual Journal">
+    <label for="journalDescriptionInput">Short description</label>
+    <input id="journalDescriptionInput" type="text" maxlength="140" value="A Private Space for Bible Study, Reflection & Spiritual Growth">
+    <label for="journalTaglineInput">Tagline</label>
+    <input id="journalTaglineInput" type="text" maxlength="100" value="Learn • Reflect • Apply • Grow">
+    <label for="journalWelcomeInput">Welcome message</label>
+    <textarea id="journalWelcomeInput" rows="3" maxlength="300" >A quiet place to study the Bible, reflect on what you learn, and apply spiritual principles in daily life.</textarea>
+    <div class="editor-actions">
+      <button class="btn btn-primary" type="button" onclick="saveJournalIdentity()">Save Personalization</button>
+      <button class="btn" type="button" onclick="resetJournalIdentity()">Reset to Default</button>
+    </div>
+    <div class="status" id="journalIdentityStatus" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Display Mode</h3>
+    <p>Choose Light Mode, Dark Mode, or let your device choose automatically. This setting is saved on this device.</p>
+    <label for="displayModeSelect">Appearance</label>
+    <select id="displayModeSelect" onchange="setJournalDisplayMode(this.value)">
+      <option value="light">Light Mode</option>
+      <option value="dark">Dark Mode</option>
+      <option value="system">System Default</option>
+    </select>
+    <div class="status" id="displayModeStatus" aria-live="polite"></div>
+  </div>
 
   <div class="card cloud-card" style="margin-top:16px">
     <h3>Google Cloud Sync</h3>
@@ -1164,6 +1194,7 @@ async function initializeApp(){
   }
 
   loadStudyTheme();
+  loadJournalIdentity();
   loadTextSize();
 
   const savedLanguage=localStorage.getItem('studyRoomDailyTextLanguage')||'tl';
@@ -3339,7 +3370,88 @@ function loadStudyTheme(){
     }
   }catch(error){console.warn("Theme settings could not be loaded:",error);}
   applyStudyTheme();
+  loadJournalDisplayMode();
 }
+const defaultJournalIdentity={
+  name:"My Spiritual Journal",
+  description:"A Private Space for Bible Study, Reflection & Spiritual Growth",
+  tagline:"Learn • Reflect • Apply • Grow",
+  welcome:"A quiet place to study the Bible, reflect on what you learn, and apply spiritual principles in daily life."
+};
+
+function applyJournalIdentity(identity){
+  const value={...defaultJournalIdentity,...identity};
+  const name=document.getElementById("appBrandName");
+  const tagline=document.getElementById("appBrandTagline");
+  const message=document.getElementById("welcomeMessage");
+  if(name)name.textContent=value.name;
+  if(tagline)tagline.textContent=value.tagline.toUpperCase();
+  if(message)message.textContent=value.welcome;
+  const nameInput=document.getElementById("journalNameInput");
+  const descriptionInput=document.getElementById("journalDescriptionInput");
+  const taglineInput=document.getElementById("journalTaglineInput");
+  const welcomeInput=document.getElementById("journalWelcomeInput");
+  if(nameInput)nameInput.value=value.name;
+  if(descriptionInput)descriptionInput.value=value.description;
+  if(taglineInput)taglineInput.value=value.tagline;
+  if(welcomeInput)welcomeInput.value=value.welcome;
+  document.title=value.name;
+}
+function loadJournalIdentity(){
+  let identity=defaultJournalIdentity;
+  try{
+    const saved=localStorage.getItem("studyJournalIdentity");
+    if(saved)identity={...defaultJournalIdentity,...JSON.parse(saved)};
+  }catch(error){console.warn("Journal personalization could not be loaded:",error);}
+  applyJournalIdentity(identity);
+}
+function saveJournalIdentity(){
+  const identity={
+    name:(document.getElementById("journalNameInput").value||"").trim()||defaultJournalIdentity.name,
+    description:(document.getElementById("journalDescriptionInput").value||"").trim()||defaultJournalIdentity.description,
+    tagline:(document.getElementById("journalTaglineInput").value||"").trim()||defaultJournalIdentity.tagline,
+    welcome:(document.getElementById("journalWelcomeInput").value||"").trim()||defaultJournalIdentity.welcome
+  };
+  try{
+    localStorage.setItem("studyJournalIdentity",JSON.stringify(identity));
+    applyJournalIdentity(identity);
+    showStatus("journalIdentityStatus","Your journal personalization has been saved on this device.");
+  }catch(error){showStatus("journalIdentityStatus","Unable to save your journal personalization.");}
+}
+function resetJournalIdentity(){
+  try{localStorage.removeItem("studyJournalIdentity");}catch(error){}
+  applyJournalIdentity(defaultJournalIdentity);
+  showStatus("journalIdentityStatus","Default journal name and messages restored.");
+}
+
+function getJournalDisplayMode(){
+  try{return localStorage.getItem("studyJournalDisplayMode")||"light";}catch(error){return "light";}
+}
+function applyJournalDisplayMode(mode){
+  const dark=mode==="dark"||(mode==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  activeStudyTheme={...(dark?studyThemePresets.forest:studyThemePresets.tropicalcream)};
+  applyStudyTheme();
+}
+function loadJournalDisplayMode(){
+  const mode=getJournalDisplayMode();
+  const select=document.getElementById("displayModeSelect");
+  if(select)select.value=mode;
+  if(mode==="light"||mode==="dark"||mode==="system")applyJournalDisplayMode(mode);
+  if(window.matchMedia){
+    const media=window.matchMedia("(prefers-color-scheme: dark)");
+    if(media.addEventListener)media.addEventListener("change",()=>{
+      if(getJournalDisplayMode()==="system")applyJournalDisplayMode("system");
+    });
+  }
+}
+function setJournalDisplayMode(mode){
+  if(!["light","dark","system"].includes(mode))return;
+  try{localStorage.setItem("studyRoomDisplayMode",mode);}catch(error){}
+  applyJournalDisplayMode(mode);
+  const messages={light:"Light Mode is now active.",dark:"Dark Mode is now active.",system:"Your device appearance will control the journal theme."};
+  showStatus("displayModeStatus",messages[mode]);
+}
+
 function applyThemePreset(name){
   const preset=studyThemePresets[name];
   if(!preset)return;
