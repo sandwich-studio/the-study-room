@@ -1,4 +1,4 @@
-const CACHE_NAME = "study-room-v12";
+const CACHE_NAME = "study-room-v13";
 
 const APP_FILES = [
   "./",
