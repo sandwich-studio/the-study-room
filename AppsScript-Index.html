@@ -1,0 +1,4177 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126B83">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Study Room">
+  <title>THE STUDY ROOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#F3EBDD;--sidebar:#E8E0D1;--card:#FFF9F0;--card2:#E8E0D1;
+  --border:#D6C9B4;--gold:#126B83;--gold-light:#126B83;
+  --cream:#26343A;--muted:#687574;--green:#3D8B91;
+  --danger:#A94F49;--input:#FFFCF6;--sidebar-active:rgba(18,107,131,.12);--progress-track:#D9E2DF;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+.sidebar{width:265px;min-width:265px;background:var(--sidebar);border-right:1px solid var(--border);padding:28px 18px;min-height:100vh}
+.brand{padding:8px 14px 32px;border-bottom:1px solid var(--border);margin-bottom:25px}
+.brand-name{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:2px;color:var(--gold-light)}
+.brand-tagline{color:var(--muted);font-size:10px;letter-spacing:1.5px;line-height:1.8;margin-top:8px}
+.nav-label{color:#718074;font-size:10px;letter-spacing:2px;margin:25px 14px 10px;text-transform:uppercase}
+.nav-btn{width:100%;border:0;background:transparent;color:#b2bbb1;text-align:left;padding:14px;border-radius:10px;margin:3px 0;display:flex;align-items:center;gap:13px}
+.nav-btn:hover,.nav-btn.active{background:var(--sidebar-active);color:var(--gold-light)}
+.nav-icon{color:var(--gold);font-size:18px;width:22px;text-align:center}
+.main{flex:1;min-width:0;padding:38px clamp(20px,4vw,58px);max-width:1600px;margin:0 auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.eyebrow{color:var(--gold);text-transform:uppercase;font-size:10px;letter-spacing:2px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;color:var(--gold-light)}
+h1{font-size:clamp(27px,4vw,38px);margin:8px 0}
+h2{font-size:25px;margin:0 0 20px}
+h3{font-size:19px;margin:0 0 12px}
+p{color:var(--muted);line-height:1.7}
+.page{display:none}.page.active{display:block}
+.welcome{background:linear-gradient(120deg,#1b2a20,#17221b);border:1px solid var(--border);border-radius:17px;padding:35px;margin-bottom:28px}
+.welcome p{max-width:650px;margin-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:25px 0 38px}
+.stat-card,.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.stat-label{color:var(--muted);font-size:12px;text-transform:uppercase}
+.stat-number{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:29px;margin:15px 0 5px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:34px 0 16px}
+.section-heading h2{margin:0}
+.growth-overview{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:28px}
+.growth-row{margin-bottom:23px}.growth-row:last-child{margin-bottom:0}
+.growth-row-top{display:flex;justify-content:space-between;margin-bottom:10px;gap:10px}
+.growth-percent{color:var(--gold-light)}
+.progress-track{height:7px;background:var(--progress-track);border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold-light));border-radius:20px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.quick-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:23px;color:var(--cream);text-align:left;min-height:110px;transition:.2s}
+.quick-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.quick-icon{display:block;color:var(--gold);font-size:21px;margin-bottom:15px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+input,textarea,select{width:100%;color:var(--cream);background:var(--input);border:1px solid var(--border);border-radius:9px;padding:13px 14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+label{display:block;color:var(--muted);font-size:12px;margin:17px 0 8px}
+.search-input{max-width:340px}
+.btn{border:1px solid var(--border);border-radius:9px;padding:11px 17px;background:var(--card2);color:var(--cream);transition:.2s}
+.btn:hover{border-color:var(--gold);color:var(--gold-light)}
+.btn-primary{background:var(--gold);color:#171b14;border-color:var(--gold);font-weight:700}
+.btn-primary:hover{background:var(--gold-light);color:#171b14}
+.btn-danger{color:var(--danger)}
+.note-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:20px;align-items:start}
+.note-list{display:grid;gap:12px}
+.note-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;cursor:pointer;transition:.2s}
+.note-item:hover{border-color:var(--gold)}
+.note-item h3{margin:7px 0}
+.note-meta{font-size:11px;color:var(--muted)}
+.note-preview{color:var(--muted);margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.editor-actions,.quality-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.quality-card{margin-bottom:14px}
+.quality-card .growth-row-top{align-items:center}
+.history-item{border-left:2px solid var(--gold);padding:3px 0 15px 16px;margin:15px 0}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px}
+.muted{color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.full{grid-column:1/-1}
+.daily-box{background:linear-gradient(130deg,#1d2a20,#19251e);border:1px solid var(--border);border-radius:15px;padding:30px;margin-bottom:20px}
+
+.dashboard-daily-widget{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:24px;margin:0 0 28px;box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.dashboard-daily-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dashboard-daily-label{color:var(--gold-light);font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+.dashboard-daily-date{color:var(--muted);font-size:12px;margin-top:5px}
+.dashboard-daily-verse{font-family:'Playfair Display',serif;font-size:clamp(19px,2.5vw,25px);line-height:1.65;color:var(--cream);white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.dashboard-daily-reference{color:var(--gold-light);font-size:14px;margin-top:8px}
+.dashboard-daily-commentary{color:var(--muted);font-size:13px;line-height:1.75;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dashboard-daily-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:650px){.dashboard-daily-widget{padding:20px}.dashboard-daily-actions .btn{flex:1 1 100%}}
+
+.daily-verse{font-family:'Playfair Display',serif;font-size:23px;line-height:1.6;color:var(--cream);white-space:pre-wrap;overflow-wrap:anywhere}
+.daily-reference{color:var(--gold-light);margin-top:15px}
+.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}
+.footer-note{color:#778378;font-size:11px;line-height:1.7;margin-top:25px}
+.mobile-menu{display:none}
+.daily-entry-details{white-space:pre-wrap;overflow-wrap:anywhere}
+.daily-entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.daily-source-link{color:var(--gold-light);text-decoration:none}
+.daily-source-link:hover{text-decoration:underline}
+button:disabled{opacity:.55;cursor:wait}
+.storage-pill{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:5px 10px;color:var(--gold-light);font-size:11px;margin-top:8px}
+
+/* OFFICIAL DAILY TEXT PUBLICATIONS */
+
+.publication-links{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+
+.publication-link{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:17px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--cream);
+  text-decoration:none;
+  transition:.2s;
+}
+
+.publication-link:hover{
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+
+.publication-link strong{
+  color:var(--gold-light);
+  font-size:14px;
+}
+
+.publication-link span{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.publication-link .publication-action{
+  color:var(--gold);
+  margin-top:5px;
+}
+
+/* CUSTOM CONFIRMATION DIALOG */
+.confirm-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:9999;
+}.confirm-box{
+  width:min(420px,100%);
+  background:var(--card);
+  border:1px solid var(--gold);
+  border-radius:15px;
+  padding:25px;
+  box-shadow:0 18px 60px rgba(0,0,0,.45);
+}
+.confirm-box h3{
+  color:var(--gold-light);
+  margin-bottom:12px;
+}
+.confirm-box p{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.confirm-box .editor-actions{
+  justify-content:flex-end;
+}
+
+@media(max-width:900px){
+.sidebar{width:220px;min-width:220px}
+.note-layout{grid-template-columns:1fr}
+.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+.app{display:block}
+.sidebar{display:none;width:100%;min-width:0;min-height:auto;padding:15px}
+.sidebar.open{display:block}
+.brand{padding-bottom:15px;margin-bottom:10px}
+.nav-label{margin-top:15px}
+.main{padding:22px 16px}
+.mobile-menu{display:inline-block}
+.stats{grid-template-columns:1fr;gap:10px}
+.stat-card{padding:17px}
+.stat-number{margin:8px 0 3px}
+.quick-grid{grid-template-columns:1fr 1fr}
+.quick-card{padding:17px}
+.welcome{padding:23px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.daily-box{padding:21px}
+.daily-verse{font-size:20px}
+.publication-links{grid-template-columns:1fr}
+}
+
+/* CUSTOM THEME */
+body{background-color:var(--bg);background-image:linear-gradient(var(--bg-overlay,rgba(16,24,19,.35)),var(--bg-overlay,rgba(16,24,19,.35))),var(--bg-image,none);background-size:cover;background-position:center;background-attachment:fixed}
+.sidebar{background-color:var(--sidebar);background-image:linear-gradient(var(--sidebar-overlay,rgba(20,31,24,.25)),var(--sidebar-overlay,rgba(20,31,24,.25))),var(--sidebar-image,none);background-size:cover;background-position:center}
+.card,.stat-card,.welcome,.growth-overview,.daily-box,.note-item,.quick-card,.publication-link{background-color:var(--card);background-image:linear-gradient(var(--box-overlay,rgba(25,37,30,.20)),var(--box-overlay,rgba(25,37,30,.20))),var(--box-image,none);background-size:cover;background-position:center;color:var(--box-text,var(--cream))}
+.sidebar{color:var(--sidebar-text,var(--cream))}
+.sidebar .nav-btn{color:var(--sidebar-text,#26343A)}
+.sidebar .nav-btn:hover,.sidebar .nav-btn.active{background:var(--sidebar-active);color:var(--gold-light)}
+.sidebar .brand-name,.sidebar .nav-icon{color:var(--sidebar-accent,var(--gold-light))}
+.card,.stat-card,.welcome,.growth-overview,.daily-box,.note-item,.quick-card,.publication-link{color:var(--box-text,var(--cream))}
+.card p,.stat-card .muted,.welcome p,.growth-overview p,.daily-box p,.note-item p,.publication-link span{color:var(--box-muted,var(--muted))}
+.theme-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.theme-control{border:1px solid var(--border);border-radius:12px;padding:16px;background:rgba(0,0,0,.08)}
+.theme-control h3{margin-bottom:8px}
+.theme-control input[type=color]{height:44px;padding:4px;max-width:100%}
+.theme-control input[type=range]{padding:0;accent-color:var(--gold)}
+.theme-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.theme-preset{border:1px solid var(--border);border-radius:10px;padding:12px;text-align:left;color:var(--cream);background:var(--card);display:flex;align-items:center;gap:10px}
+.theme-swatch{width:35px;height:35px;border-radius:50%;border:2px solid rgba(255,255,255,.35);flex:0 0 auto}
+.theme-file{font-size:12px}
+.theme-help{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:650px){.theme-controls{grid-template-columns:1fr}.theme-presets{grid-template-columns:1fr 1fr}}
+
+
+/* ACCESSIBLE TEXT SIZE */
+:root{--study-text-scale:1}
+body{font-size:calc(14px * var(--study-text-scale))}
+p,label,input,textarea,select,button,.nav-btn,.nav-label,.brand-tagline,.eyebrow,
+.footer-note,.empty,.status,.muted,.theme-help,.storage-pill,.note-meta,
+.form-hint,.tab-btn,.filter-btn,.daily-reference,.daily-verse,.daily-commentary{
+  font-size:1em
+}
+h1{font-size:calc(clamp(27px,4vw,38px) * var(--study-text-scale))}
+h2{font-size:calc(25px * var(--study-text-scale))}
+h3{font-size:calc(19px * var(--study-text-scale))}
+.brand-name{font-size:calc(24px * var(--study-text-scale))}
+.nav-icon{font-size:calc(18px * var(--study-text-scale))}
+.text-size-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.text-size-control input[type=range]{flex:1;min-width:160px;accent-color:var(--gold)}
+.text-size-value{min-width:52px;text-align:center;color:var(--gold-light);font-weight:700}
+.text-size-samples{border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:12px}
+
+
+/* BIBLE CHARACTER STUDY WORKSHEET */
+.character-page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:28px 0 18px}
+.character-page-heading h2{margin:7px 0}
+.character-page-heading p{max-width:760px;margin:0}
+.character-library{margin-bottom:20px}
+.character-toolbar{align-items:center;margin-bottom:14px}
+.character-library-label{font-size:10px;letter-spacing:1.7px;color:var(--gold-light);font-weight:700;margin:8px 0 12px}
+.character-starter-label{margin-top:24px}
+.character-saved-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.character-saved-card{display:flex;gap:12px;align-items:center;min-width:0;padding:12px;border:1px solid var(--border);border-radius:11px;background:rgba(0,0,0,.08)}
+.character-saved-thumb{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:8px;background:var(--input)}
+.character-saved-placeholder{display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Playfair Display',serif;font-size:22px}
+.character-saved-info{min-width:0;flex:1}
+.character-saved-info strong{display:block;color:var(--cream);overflow-wrap:anywhere}
+.character-saved-info small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
+.character-saved-card .btn{padding:8px 10px;white-space:nowrap}
+.character-suggestions{display:flex;flex-wrap:wrap;gap:8px}
+.character-suggestions .btn{padding:8px 12px}
+.character-editor{margin-top:22px}
+.character-editor-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.character-editor-top h3{font-size:23px;margin:6px 0}
+.character-editor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.character-identity-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--border)}
+.character-short-text{min-height:92px}
+.character-illustration{border:1px solid var(--border);border-radius:13px;padding:15px;background:rgba(0,0,0,.08)}
+.character-image-frame{min-height:260px;border:1px dashed var(--border);border-radius:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(0,0,0,.12)}
+.character-image-frame img{width:100%;height:300px;object-fit:contain;display:block}
+.character-image-placeholder{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;padding:24px;color:var(--muted)}
+.character-image-placeholder strong{color:var(--cream);font-family:'Playfair Display',serif;font-size:18px}
+.character-image-symbol{font-size:34px;color:var(--gold)}
+.character-image-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.character-file-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.character-worksheet{display:grid;gap:12px;padding-top:22px}
+.character-section{border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.07);overflow:hidden}
+.character-section>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:17px;cursor:pointer}
+.character-section>summary::-webkit-details-marker{display:none}
+.character-section>summary:after{content:'+';margin-left:auto;color:var(--gold-light);font-size:20px}
+.character-section[open]>summary:after{content:'−'}
+.character-section>summary strong{display:block;color:var(--cream);font-size:14px}
+.character-section>summary small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.character-section-number{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(197,161,93,.13);color:var(--gold-light);font-size:11px;font-weight:700;flex:0 0 34px}
+.character-section-body{padding:0 17px 18px}
+.character-section-body label{margin-top:12px}
+.character-family-guide{color:var(--muted);font-size:12px;margin:0 0 12px}
+.character-repeat-list{display:grid;gap:10px}
+.character-repeat-row{border:1px solid var(--border);border-radius:10px;padding:13px;background:rgba(0,0,0,.08)}
+.character-repeat-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.character-repeat-fields .character-field-wide{grid-column:1/-1}
+.character-repeat-fields label{margin:5px 0 6px}
+.character-repeat-fields input,.character-repeat-fields textarea{margin-bottom:5px}
+.character-repeat-fields textarea{min-height:72px}
+.character-repeat-controls{display:flex;justify-content:flex-end;gap:7px;margin-top:8px}
+.character-repeat-controls .btn{padding:7px 11px}
+.character-add-btn{margin-top:11px}
+.character-bottom-actions{border-top:1px solid var(--border);margin-top:22px;padding-top:14px}
+.character-bottom-actions .editor-actions{justify-content:flex-end}
+.character-long-text{min-height:220px}
+@media(max-width:760px){
+  .character-identity-grid{grid-template-columns:1fr}
+  .character-saved-grid{grid-template-columns:1fr}
+  .character-editor-top{display:block}
+  .character-editor-actions{margin-top:14px}
+}
+@media(max-width:520px){
+  .character-page-heading{display:block}
+  .character-page-heading>.btn{margin-top:12px;width:100%}
+  .character-repeat-fields{grid-template-columns:1fr}
+  .character-repeat-fields .character-field-wide{grid-column:auto}
+  .character-image-frame{min-height:210px}
+  .character-image-frame img{height:230px}
+  .character-section>summary{padding:14px}
+}
+@media print{
+  body.character-print-mode *{visibility:hidden!important}
+  body.character-print-mode #characterEditor,
+  body.character-print-mode #characterEditor *{visibility:visible!important}
+  body.character-print-mode #characterEditor{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:16px!important;background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}
+  body.character-print-mode #characterEditor .character-editor-actions,
+  body.character-print-mode #characterEditor .character-bottom-actions .editor-actions,
+  body.character-print-mode #characterEditor .character-add-btn,
+  body.character-print-mode #characterEditor .character-repeat-controls,
+  body.character-print-mode #characterEditor .character-image-controls{display:none!important}
+  body.character-print-mode #characterEditor .character-section{break-inside:avoid;background:#fff!important;border:1px solid #bbb!important}
+  body.character-print-mode #characterEditor .character-section>summary strong,
+  body.character-print-mode #characterEditor label,
+  body.character-print-mode #characterEditor h3,
+  body.character-print-mode #characterEditor .character-library-label{color:#111!important}
+  body.character-print-mode #characterEditor input,
+  body.character-print-mode #characterEditor textarea{background:#fff!important;color:#111!important;border:0!important;padding:4px 0!important}
+  body.character-print-mode #characterEditor .character-illustration{background:#fff!important}
+  body.character-print-mode #characterEditor .character-image-frame{min-height:120px}
+  body.character-print-mode #characterEditor .character-image-frame img{height:180px}
+}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-name" id="appBrandName">My Spiritual Journal</div>
+    <div class="brand-tagline" id="appBrandTagline">LEARN • REFLECT • APPLY • GROW</div>
+  </div>
+  <div class="nav-label">Workspace</div>
+  <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+  <button class="nav-btn" data-page="notebook"><span class="nav-icon">▤</span>My Notebook</button>
+  <div class="nav-label">Study Collection</div>
+  <button class="nav-btn" data-page="bible"><span class="nav-icon">◇</span>Bible Study</button>
+  <button class="nav-btn" data-page="gems"><span class="nav-icon">✧</span>Spiritual Gems</button>
+  <button class="nav-btn" data-page="meeting"><span class="nav-icon">▧</span>Meeting Notes</button>
+  <button class="nav-btn" data-page="daily"><span class="nav-icon">☼</span>Daily Text</button>
+  <button class="nav-btn" data-page="characters"><span class="nav-icon">♙</span>Bible Character Study</button>
+  <div class="nav-label">Personal Development</div>
+  <button class="nav-btn" data-page="growth"><span class="nav-icon">◇</span>Personal Growth</button>
+  <button class="nav-btn" data-page="bookmarks"><span class="nav-icon">☆</span>Bookmarks</button>
+  <div class="nav-label">Preferences</div>
+  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+</aside>
+
+<main class="main">
+<div class="topbar">
+  <div><div class="eyebrow">YOUR PRIVATE WORKSPACE</div><h1 id="pageTitle">Welcome to your Study Room.</h1></div>
+  <button class="btn mobile-menu" onclick="toggleSidebar()">☰ Menu</button>
+</div>
+
+<section class="page active" id="page-dashboard">
+  <div class="welcome">
+    <div class="eyebrow" id="welcomeEyebrow">A PLACE TO GROW</div>
+    <h2 id="welcomeHeading">Knowledge. Reflection. Faith.</h2>
+    <p id="welcomeMessage">A quiet place to learn, reflect, organize your thoughts, and keep track of your personal growth.</p>
+  </div>
+
+  <section class="dashboard-daily-widget" aria-labelledby="dashboardDailyHeading">
+    <div class="dashboard-daily-top">
+      <div>
+        <div class="dashboard-daily-label" id="dashboardDailyHeading">☼ Daily Text of the Day</div>
+        <div class="dashboard-daily-date" id="dashboardDailyDate">Loading today's Daily Text...</div>
+      </div>
+      <span class="storage-pill" id="dashboardDailyLanguage">Tagalog</span>
+    </div>
+    <div class="dashboard-daily-verse" id="dashboardDailyVerse">Your Daily Text will appear here when it loads.</div>
+    <div class="dashboard-daily-reference" id="dashboardDailyReference"></div>
+    <div class="dashboard-daily-commentary" id="dashboardDailyCommentary"></div>
+    <div class="dashboard-daily-actions">
+      <button class="btn btn-primary" type="button" onclick="openDashboardDailyText()">Open Daily Text</button>
+      <button class="btn" type="button" onclick="refreshDashboardDailyText()">↻ Refresh</button>
+    </div>
+    <div class="status" id="dashboardDailyStatus" aria-live="polite"></div>
+  </section>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-label">Total Notes</div><div class="stat-number" id="dashNotes">0</div><div class="muted">Saved entries</div></div>
+    <div class="stat-card"><div class="stat-label">Qualities</div><div class="stat-number" id="dashQualities">0</div><div class="muted">Being monitored</div></div>
+    <div class="stat-card"><div class="stat-label">Bookmarks</div><div class="stat-number" id="dashBookmarks">0</div><div class="muted">Saved favorites</div></div>
+  </div>
+  <div class="section-heading"><h2>Personal Growth Overview</h2><button class="btn" onclick="showPage('growth')">View all →</button></div>
+  <div class="growth-overview" id="dashboardGrowth"><div class="empty">Loading personal growth...</div></div>
+  <div class="section-heading"><h2>Quick Access</h2></div>
+  <div class="quick-grid">
+    <button class="quick-card" onclick="newNote('Bible Study')"><span class="quick-icon">◇</span>New Bible Study</button>
+    <button class="quick-card" onclick="newNote('Spiritual Gems')"><span class="quick-icon">✧</span>New Spiritual Gem</button>
+    <button class="quick-card" onclick="newNote('Meeting Notes')"><span class="quick-icon">▧</span>Meeting Notes</button>
+    <button class="quick-card" onclick="newNote('Personal Study')"><span class="quick-icon">▤</span>Personal Note</button>
+    <button class="quick-card" onclick="showPage('growth')"><span class="quick-icon">◇</span>Personal Growth</button>
+    <button class="quick-card" onclick="showPage('daily')"><span class="quick-icon">☼</span>Daily Text</button>
+  </div>
+  <div class="section-heading"><h2>Recently Added</h2><button class="btn" onclick="showPage('notebook')">Open notebook →</button></div>
+  <div id="recentNotes" class="note-list"></div>
+  <p class="footer-note">Personal growth percentages are only for your own reflection and tracking. They do not measure your spirituality, your worth, or your relationship with God.</p>
+</section>
+
+<section class="page" id="page-notebook">
+  <div class="section-heading"><h2>My Notebook</h2><button class="btn btn-primary" onclick="newNote()">+ New Note</button></div>
+  <div class="toolbar">
+    <input class="search-input" id="noteSearch" placeholder="Search your notes..." oninput="renderNotes()">
+    <select id="categoryFilter" onchange="renderNotes()" style="max-width:220px">
+      <option value="">All Categories</option><option>Bible Study</option><option>Spiritual Gems</option><option>Meeting Notes</option><option>Personal Study</option>
+    </select>
+  </div>
+  <div class="note-layout">
+    <div id="noteList" class="note-list"></div>
+    <div class="card" id="noteEditor">
+      <h3 id="editorHeading">Create a Note</h3><input type="hidden" id="noteId">
+      <label>Category</label>
+      <select id="noteCategory"><option>Personal Study</option><option>Bible Study</option><option>Spiritual Gems</option><option>Meeting Notes</option></select>
+      <label>Title</label><input id="noteTitle" placeholder="Enter note title">
+      <label>Content</label><textarea id="noteContent" placeholder="Write your thoughts, research, or reflections..."></textarea>
+      <div class="editor-actions">
+        <button class="btn btn-primary" onclick="saveNote()">Save Note</button><button class="btn" onclick="clearEditor()">Clear</button><button class="btn btn-danger" id="deleteNoteBtn" onclick="removeNote()" style="display:none">Delete</button>
+      </div>
+      <div class="status" id="noteStatus"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-bible">
+  <div class="section-heading"><h2>Bible Study</h2><button class="btn btn-primary" onclick="newNote('Bible Study')">+ New Study</button></div>
+  <p>Keep your Bible research, scripture notes, and personal lessons organized in one place.</p><div id="bibleNotes" class="note-list"></div>
+</section>
+
+<section class="page" id="page-gems">
+  <div class="section-heading"><h2>Spiritual Gems</h2><button class="btn btn-primary" onclick="newNote('Spiritual Gems')">+ Add Gem</button></div>
+  <p>Save meaningful thoughts and lessons from your Bible reading.</p><div id="gemNotes" class="note-list"></div>
+</section>
+
+<section class="page" id="page-meeting">
+  <div class="section-heading"><h2>Meeting Notes</h2><button class="btn btn-primary" onclick="newNote('Meeting Notes')">+ New Entry</button></div>
+  <p>Keep your meeting preparation, comments, and personal notes together.</p><div id="meetingNotes" class="note-list"></div>
+</section>
+
+<section class="page" id="page-daily">
+  <div class="section-heading"><h2>Daily Text</h2><button class="btn" onclick="loadDailyEntries();loadAutomaticDailyText()">↻ Refresh</button></div>
+  <div class="daily-box">
+    <div class="eyebrow">OFFICIAL DAILY TEXT • JW.ORG / WOL</div>
+    <label for="dailyTextLanguage">Daily Text Language</label>
+    <select id="dailyTextLanguage" onchange="changeDailyTextLanguage()" style="max-width:260px;margin-bottom:20px">
+      <option value="tl">Tagalog</option><option value="ilo">Iloko</option><option value="en">English</option>
+    </select>
+    <!-- OFFICIAL PUBLICATION DOWNLOAD LINKS -->
+    <div style="margin:10px 0 22px">
+      <h3>Download the Daily Text Publication</h3>
+      <p>Open the official JW.org publication page to view or download the complete 2027 Daily Text publication.</p>
+
+      <div class="publication-links">
+
+        <a
+          class="publication-link"
+          href="https://www.jw.org/tl/library/brosyur/Pagsusuri-sa-Kasulatan-Araw-araw-2027/"
+          target="_blank"
+          rel="noopener"
+        >
+          <strong>Tagalog</strong>
+          <span>Pagsusuri sa Kasulatan Araw-araw 2027</span>
+          <span class="publication-action">Open / Download ↗</span>
+        </a>
+
+        <a
+          class="publication-link"
+          href="https://www.jw.org/ilo/libraria/broshur/Examining-the-Scriptures-Daily-2027/"
+          target="_blank"
+          rel="noopener"
+        >
+          <strong>Iloko</strong>
+          <span>Examining the Scriptures Daily 2027</span>
+          <span class="publication-action">Open / Download ↗</span>
+        </a>
+
+        <a
+          class="publication-link"
+          href="https://www.jw.org/en/library/brochures/Examining-the-Scriptures-Daily-2027/"
+          target="_blank"
+          rel="noopener"
+        >
+          <strong>English</strong>
+          <span>Examining the Scriptures Daily 2027</span>
+          <span class="publication-action">Open / Download ↗</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div id="autoDailyDate" class="daily-reference">Loading today's Daily Text...</div>
+    <div class="daily-verse" id="autoDailyVerse">Please wait...</div>
+    <div class="daily-reference" id="autoDailyReference"></div>
+    <div id="autoDailyCommentary" class="daily-entry-details" style="margin-top:20px;color:var(--muted);line-height:1.8"></div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="useAutomaticDailyText()">Use This Scripture in My Entry</button>
+      <a id="autoDailySource" href="https://wol.jw.org/tl/" target="_blank" rel="noopener" class="btn daily-source-link">Read on JW.org / WOL ↗</a>
+    </div>
+    <div class="status" id="autoDailyStatus"></div>
+  </div>
+
+  <div class="daily-box">
+    <div class="eyebrow">MY DAILY REFLECTION</div>
+    <div class="daily-verse" id="dailyDisplay">Your daily text will appear here after you save an entry.</div>
+    <div class="daily-reference" id="dailyReference"></div>
+  </div>
+
+  <div class="card">
+    <h3 id="dailyFormTitle">Save a Daily Text Entry</h3><input type="hidden" id="dailyId">
+    <div class="form-grid">
+      <div><label>Date</label><input type="date" id="dailyDate"></div>
+      <div>
+        <label>Find an entry by date</label>
+        <div style="display:flex;gap:8px"><input type="date" id="dailySearchDate"><button class="btn" onclick="findDailyByDate()">Find</button></div>
+      </div>
+    </div>
+    <label>Scripture / Daily Text</label><textarea id="dailyVerse" placeholder="Enter the scripture or daily text..."></textarea>
+    <label>Bible Reference</label><input id="dailyRef" placeholder="Example: Matthew 6:33">
+    <label>Explanation</label><textarea id="dailyExplanation" placeholder="Write the explanation or key points..."></textarea>
+    <label>Related Scriptures</label><textarea id="dailyRelated" placeholder="Add related Bible verses..."></textarea>
+    <label>Personal Reflection</label><textarea id="dailyReflection" placeholder="What did you learn? How can you apply it?"></textarea>
+    <div class="editor-actions">
+      <button class="btn btn-primary" id="dailySaveButton" onclick="saveDailyText()">Save Entry</button>
+      <button class="btn" onclick="clearDailyForm()">Clear Form</button>
+      <button class="btn btn-danger" id="dailyDeleteButton" onclick="deleteDailyEntry()" style="display:none">Delete Entry</button>
+    </div>
+    <div class="status" id="dailyStatus"></div>
+  </div>
+  <div class="section-heading"><h2>Saved Entries</h2><input class="search-input" id="dailySearch" placeholder="Search entries..." oninput="renderDailyEntries()"></div>
+  <div id="dailyList" class="note-list"><div class="empty">Loading saved entries...</div></div>
+  <p class="footer-note">The automatic Daily Text is retrieved from the Watchtower ONLINE LIBRARY. Your personal notes and reflections are saved locally in this browser using IndexedDB.</p>
+</section>
+
+<section class="page" id="page-growth">
+  <div class="section-heading"><h2>Personal Growth Monitor</h2><button class="btn" onclick="clearGrowthForm()">+ New Quality</button></div>
+  <p>A personal space to reflect on qualities you want to develop. You decide when and how to update your progress.</p>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-label">Qualities</div><div class="stat-number" id="growthTotal">0</div><div class="muted">Being monitored</div></div>
+    <div class="stat-card"><div class="stat-label">Average Percentage</div><div class="stat-number" id="growthAverage">0%</div><div class="muted">Based on your entries</div></div>
+    <div class="stat-card"><div class="stat-label">Updates</div><div class="stat-number" id="growthUpdates">0</div><div class="muted">Saved history entries</div></div>
+  </div>
+  <div class="card">
+    <h3 id="growthFormTitle">Add a Quality</h3><input type="hidden" id="qualityId">
+    <label>Quality</label><input id="qualityName" placeholder="Example: Patience, Humility, Self-control">
+    <div class="form-grid">
+      <div><label>Your Personal Percentage (%)</label><input type="number" id="qualityPercentage" min="0" max="100" step="1" placeholder="0 - 100"></div>
+      <div><label>Update Frequency</label><select id="qualityFrequency"><option>Daily</option><option selected>Weekly</option><option>Monthly</option><option>Yearly</option></select></div>
+    </div>
+    <label>Personal Reflection</label><textarea id="qualityReflection" placeholder="What have you noticed? What can you improve?"></textarea>
+    <div class="editor-actions"><button class="btn btn-primary" onclick="saveGrowth()">Save Update</button><button class="btn" onclick="clearGrowthForm()">Clear</button></div>
+    <div class="status" id="growthStatus"></div>
+  </div>
+  <div class="section-heading"><h2>My Qualities</h2></div><div id="growthList"></div>
+  <div class="section-heading"><h2>Progress History</h2></div>
+  <div class="card" id="growthHistory"><div class="empty">Choose a quality and select View History.</div></div>
+  <p class="footer-note">These percentages are personal self-assessments only. They are not a measure of actual spirituality, personal worth, or God's approval.</p>
+</section>
+
+<section class="page" id="page-characters">
+  <div class="character-page-heading">
+    <div>
+      <div class="eyebrow">STUDY • REFLECT • APPLY</div>
+      <h2>Bible Character Study</h2>
+      <p>Explore a Bible character's life, family, qualities, and example. Keep your research and personal reflections together.</p>
+    </div>
+    <button class="btn btn-primary" type="button" onclick="newCharacterStudy()">+ New Character</button>
+  </div>
+
+  <div class="card character-library">
+    <div class="toolbar character-toolbar">
+      <input class="search-input" id="characterSearch" placeholder="Search saved characters..." oninput="renderCharacterStudies()" aria-label="Search saved Bible characters">
+      <a class="btn" href="https://www.jw.org/tl/turo-ng-bibliya/pambata/bible-card/" target="_blank" rel="noopener">Official JW.org Bible Cards ↗</a>
+    </div>
+    <div class="character-library-label">SAVED CHARACTER STUDIES</div>
+    <div id="characterStudyList" class="character-saved-grid"></div>
+    <div class="character-library-label character-starter-label">START A STUDY WITH A BIBLE CHARACTER</div>
+    <div id="characterSuggestions" class="character-suggestions"></div>
+    <p class="theme-help">The JW.org link opens the official Bible Cards collection. Upload only pictures you own or have permission to use. Saved pictures stay on this device for offline access.</p>
+  </div>
+
+  <div class="card character-editor" id="characterEditor">
+    <input type="hidden" id="characterId" value="">
+    <div class="character-editor-top">
+      <div>
+        <div class="eyebrow">INTERACTIVE WORKSHEET</div>
+        <h3 id="characterEditorHeading">New Bible Character Study</h3>
+        <p class="theme-help">Complete the sections that are useful to your research. You can save a study even when some sections are blank.</p>
+      </div>
+      <div class="character-editor-actions">
+        <button class="btn" type="button" onclick="clearCharacterForm()">Clear</button>
+        <button class="btn btn-primary" type="button" onclick="saveCharacterStudy()">Save Study</button>
+      </div>
+    </div>
+
+    <div class="character-identity-grid">
+      <div class="character-identity-fields">
+        <label for="characterName">Character Name</label>
+        <input id="characterName" placeholder="Enter the Bible character's name">
+        <label for="characterAlternativeNames">Alternative Names</label>
+        <input id="characterAlternativeNames" placeholder="Other names, titles, or forms of the name">
+        <label for="characterDescription">Short Description</label>
+        <textarea id="characterDescription" class="character-short-text" placeholder="Who was this person? Briefly describe their role in the Bible."></textarea>
+      </div>
+      <div class="character-illustration">
+        <div class="character-library-label">CHARACTER ILLUSTRATION</div>
+        <div class="character-image-frame">
+          <img id="characterImagePreview" alt="Bible character illustration preview" style="display:none">
+          <div id="characterImagePlaceholder" class="character-image-placeholder">
+            <span class="character-image-symbol">✧</span>
+            <strong>Your illustration</strong>
+            <span>Upload a picture to personalize this study.</span>
+          </div>
+        </div>
+        <div class="character-image-controls">
+          <label class="btn" for="characterImageFile">Upload / Replace Image</label>
+          <input id="characterImageFile" type="file" accept="image/*" onchange="previewCharacterImage(this)" class="character-file-input">
+          <button class="btn btn-danger" type="button" onclick="clearCharacterImage()">Remove Image</button>
+        </div>
+        <p class="theme-help">Images are resized before being saved in your local study database.</p>
+      </div>
+    </div>
+
+    <div class="character-worksheet">
+      <details class="character-section" open>
+        <summary><span class="character-section-number">01</span><span><strong>Bible Books &amp; Verses</strong><small>Where can I read about this person?</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-references" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('references')">+ Add Bible Reference</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">02</span><span><strong>Family Tree</strong><small>Parents, siblings, spouse, children, and relatives</small></span></summary>
+        <div class="character-section-body">
+          <div class="character-family-guide">Record each family member and describe the relationship to the main character.</div>
+          <div id="characterRepeat-familyMembers" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('familyMembers')">+ Add Family Member</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">03</span><span><strong>Family Dynamics</strong><small>Relationships, circumstances, challenges, and events</small></span></summary>
+        <div class="character-section-body form-grid">
+          <div class="full"><label for="characterFamilyRelationships">Relationships</label><textarea id="characterFamilyRelationships" placeholder="Describe the relationships within the family."></textarea></div>
+          <div class="full"><label for="characterFamilyCircumstances">Family Circumstances</label><textarea id="characterFamilyCircumstances" placeholder="What were the family's circumstances?"></textarea></div>
+          <div class="full"><label for="characterFamilyChallenges">Challenges</label><textarea id="characterFamilyChallenges" placeholder="What difficulties did the family experience?"></textarea></div>
+          <div class="full"><label for="characterFamilyEvents">Important Family Events</label><textarea id="characterFamilyEvents" placeholder="Record important events involving the family."></textarea></div>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">04</span><span><strong>Interesting Facts</strong><small>Details worth remembering</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-interestingFacts" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('interestingFacts')">+ Add Interesting Fact</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">05</span><span><strong>Major Events in Their Life</strong><small>Build a chronological timeline</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-majorEvents" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('majorEvents')">+ Add Life Event</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">06</span><span><strong>Personality &amp; Qualities</strong><small>Qualities shown and supporting scriptures</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-qualitiesList" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('qualitiesList')">+ Add Quality</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">07</span><span><strong>Key Verse</strong><small>A scripture that captures an important lesson</small></span></summary>
+        <div class="character-section-body form-grid">
+          <div class="full"><label for="characterKeyVerseText">Scripture Text</label><textarea id="characterKeyVerseText" placeholder="Write the scripture text."></textarea></div>
+          <div class="full"><label for="characterKeyVerseReference">Bible Reference</label><input id="characterKeyVerseReference" placeholder="Example: Hebrews 11:7"></div>
+          <div class="full"><label for="characterKeyVerseWhy">Why This Verse Is Important</label><textarea id="characterKeyVerseWhy" placeholder="Explain why this verse is meaningful to this character's life."></textarea></div>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">08</span><span><strong>Lessons From Their Life</strong><small>What can I learn from this person's example?</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-lifeLessons" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('lifeLessons')">+ Add Lesson</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">09</span><span><strong>What Can I Apply?</strong><small>Turn lessons into personal action</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-applications" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('applications')">+ Add Personal Application</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">10</span><span><strong>Questions for Further Study</strong><small>Questions to research later</small></span></summary>
+        <div class="character-section-body">
+          <div id="characterRepeat-studyQuestions" class="character-repeat-list"></div>
+          <button class="btn character-add-btn" type="button" onclick="addCharacterEntry('studyQuestions')">+ Add Study Question</button>
+        </div>
+      </details>
+
+      <details class="character-section">
+        <summary><span class="character-section-number">11</span><span><strong>Additional Notes / Personal Meditation</strong><small>Personal thoughts, research, prayers, and reminders</small></span></summary>
+        <div class="character-section-body">
+          <label for="characterAdditionalNotes">Personal Notes &amp; Meditation</label>
+          <textarea id="characterAdditionalNotes" class="character-long-text" placeholder="Write your personal thoughts, additional research, prayers, or reminders here."></textarea>
+        </div>
+      </details>
+    </div>
+
+    <div class="character-bottom-actions">
+      <div class="status" id="characterStatus" aria-live="polite"></div>
+      <div class="editor-actions">
+        <button class="btn" type="button" onclick="clearCharacterForm()">Clear Form</button>
+        <button class="btn" type="button" onclick="exportBibleCharacterStudy()">Print / Save as PDF</button>
+        <button class="btn btn-danger" id="deleteCharacterButton" type="button" onclick="deleteCharacterStudy()" style="display:none">Delete Study</button>
+        <button class="btn btn-primary" type="button" onclick="saveCharacterStudy()">Save Study</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-bookmarks">
+  <div class="section-heading"><h2>Bookmarks</h2></div><p>Your saved favorite notes.</p><div id="bookmarkList" class="note-list"></div>
+</section>
+
+<section class="page" id="page-settings">
+  <div class="section-heading"><h2>Settings</h2></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Personalize My Journal</h3>
+    <p>Change the journal name, description, tagline, and welcome message. These preferences are saved only on this device and do not affect your notes or cloud records.</p>
+    <label for="journalNameInput">Journal name</label>
+    <input id="journalNameInput" type="text" maxlength="60" value="My Spiritual Journal">
+    <label for="journalDescriptionInput">Short description</label>
+    <input id="journalDescriptionInput" type="text" maxlength="140" value="A Private Space for Bible Study, Reflection & Spiritual Growth">
+    <label for="journalTaglineInput">Tagline</label>
+    <input id="journalTaglineInput" type="text" maxlength="100" value="Learn • Reflect • Apply • Grow">
+    <label for="journalWelcomeInput">Welcome message</label>
+    <textarea id="journalWelcomeInput" rows="3" maxlength="300" >A quiet place to study the Bible, reflect on what you learn, and apply spiritual principles in daily life.</textarea>
+    <div class="editor-actions">
+      <button class="btn btn-primary" type="button" onclick="saveJournalIdentity()">Save Personalization</button>
+      <button class="btn" type="button" onclick="resetJournalIdentity()">Reset to Default</button>
+    </div>
+    <div class="status" id="journalIdentityStatus" aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Display Mode</h3>
+    <p>Choose Light Mode, Dark Mode, or let your device choose automatically. This setting is saved on this device.</p>
+    <label for="displayModeSelect">Appearance</label>
+    <select id="displayModeSelect" onchange="setJournalDisplayMode(this.value)">
+      <option value="light">Light Mode</option>
+      <option value="dark">Dark Mode</option>
+      <option value="system">System Default</option>
+    </select>
+    <div class="status" id="displayModeStatus" aria-live="polite"></div>
+  </div>
+
+  <div class="card cloud-card" style="margin-top:16px">
+    <h3>Google Cloud Sync</h3>
+    <p>Connect your Google account to create or find your own private THE STUDY ROOM database in your Google Drive. Your records remain on this device until you explicitly use a sync feature.</p>
+    <div class="cloud-account-row">
+      <span class="storage-pill" id="cloudConnectionBadge">Not connected</span>
+      <span class="muted" id="cloudAccountEmail"></span>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" id="cloudConnectButton" type="button" onclick="connectStudyRoomGoogle()" disabled>Loading Google connection...</button>
+      <button class="btn" id="cloudDisconnectButton" type="button" onclick="disconnectStudyRoomGoogle()" disabled>Disconnect</button>
+    </div>
+    <div class="editor-actions">
+      <button class="btn" id="cloudCheckDatabaseButton" type="button" onclick="checkStudyRoomCloudDatabase()">Check Database (Read Only)</button>
+      <button class="btn" id="cloudPreviewSyncButton" type="button" onclick="previewStudyRoomSync()">Preview Sync (Read Only)</button>
+      <button class="btn btn-primary" id="cloudSyncNowButton" type="button" onclick="syncStudyRoomNow()">Sync Now</button>
+    </div>
+    <div class="status" id="cloudConnectionStatus" aria-live="polite">Preparing secure Google connection...</div>
+    <p class="theme-help">The app requests access only to files it creates or that you choose to open with it. Your database is private to your Google account. Your access token is kept in memory and is not saved in local storage. No Client Secret is used. Character photos remain on this device until Drive image sync is added.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Customize Theme</h3>
+    <p>Choose a ready-made theme or customize the background, sidebar, and content boxes separately. Changes are saved on this device.</p>
+    <h3>Ready-made Themes</h3>
+    <div class="theme-presets">
+      <button class="theme-preset" onclick="applyThemePreset('tropicalcream')"><span class="theme-swatch" style="background:#F3EBDD;border-color:#126B83"></span>Tropical Ocean & Cream</button>
+      <button class="theme-preset" onclick="applyThemePreset('forest')"><span class="theme-swatch" style="background:#101813"></span>Forest Green</button>
+      <button class="theme-preset" onclick="applyThemePreset('midnight')"><span class="theme-swatch" style="background:#101827"></span>Midnight Blue</button>
+      <button class="theme-preset" onclick="applyThemePreset('burgundy')"><span class="theme-swatch" style="background:#24151c"></span>Burgundy</button>
+      <button class="theme-preset" onclick="applyThemePreset('ivory')"><span class="theme-swatch" style="background:#eee8d8"></span>Light Ivory</button>
+      <button class="theme-preset" onclick="applyThemePreset('rose')"><span class="theme-swatch" style="background:#3a1f2b"></span>Rose Pink</button>
+      <button class="theme-preset" onclick="applyThemePreset('dustyrose')"><span class="theme-swatch" style="background:#38252d"></span>Dusty Rose</button>
+      <button class="theme-preset" onclick="applyThemePreset('berry')"><span class="theme-swatch" style="background:#321a28"></span>Berry Pink</button>
+      <button class="theme-preset" onclick="applyThemePreset('shockingpink')"><span class="theme-swatch" style="background:#fc0fc0"></span>Shocking Pink</button>
+      <button class="theme-preset" onclick="applyThemePreset('magenta')"><span class="theme-swatch" style="background:#ff00ff"></span>Magenta</button>
+      <button class="theme-preset" onclick="applyThemePreset('ultrapink')"><span class="theme-swatch" style="background:#ff6fff"></span>Ultra Pink</button>
+      <button class="theme-preset" onclick="applyThemePreset('skyblue')"><span class="theme-swatch" style="background:#203750"></span>Sky Blue</button>
+      <button class="theme-preset" onclick="applyThemePreset('ocean')"><span class="theme-swatch" style="background:#102a3a"></span>Ocean Blue</button>
+      <button class="theme-preset" onclick="applyThemePreset('tropicalocean')"><span class="theme-swatch" style="background:#36bfd0"></span>Tropical Ocean</button>
+      <button class="theme-preset" onclick="applyThemePreset('deepocean')"><span class="theme-swatch" style="background:#2c9be8"></span>Deep Ocean</button>
+      <button class="theme-preset" onclick="applyThemePreset('aquamarine')"><span class="theme-swatch" style="background:#62d6c7"></span>Aqua Marine</button>
+      <button class="theme-preset" onclick="applyThemePreset('midnightocean')"><span class="theme-swatch" style="background:#0b1c31"></span>Midnight Ocean</button>
+      <button class="theme-preset" onclick="applyThemePreset('royal')"><span class="theme-swatch" style="background:#1d2340"></span>Royal Blue</button>
+    </div>
+    <div class="theme-controls">
+      <div class="theme-control">
+        <h3>App Background</h3>
+        <label>Background color</label><input type="color" id="themeBgColor" value="#F3EBDD" onchange="updateThemeColor('bg',this.value)">
+        <label>Background picture</label><input class="theme-file" type="file" id="themeBgImage" accept="image/*" onchange="uploadThemeImage('bg',this)">
+        <label>Picture overlay / opacity <span id="themeBgOpacityLabel">35%</span></label><input type="range" id="themeBgOpacity" min="0" max="95" value="0" oninput="updateThemeOpacity('bg',this.value)">
+        <button class="btn" onclick="clearThemeImage('bg')">Remove picture</button>
+      </div>
+      <div class="theme-control">
+        <h3>Sidebar</h3>
+        <label>Sidebar color</label><input type="color" id="themeSidebarColor" value="#E8E0D1" onchange="updateThemeColor('sidebar',this.value)">
+        <label>Sidebar picture</label><input class="theme-file" type="file" id="themeSidebarImage" accept="image/*" onchange="uploadThemeImage('sidebar',this)">
+        <label>Picture overlay / opacity <span id="themeSidebarOpacityLabel">25%</span></label><input type="range" id="themeSidebarOpacity" min="0" max="95" value="0" oninput="updateThemeOpacity('sidebar',this.value)">
+        <label>Sidebar text color</label><input type="color" id="themeSidebarText" value="#26343A" onchange="updateThemeColor('sidebarText',this.value)">
+        <button class="btn" onclick="clearThemeImage('sidebar')">Remove picture</button>
+      </div>
+      <div class="theme-control">
+        <h3>Content Boxes</h3>
+        <label>Box color</label><input type="color" id="themeBoxColor" value="#FFF9F0" onchange="updateThemeColor('box',this.value)">
+        <label>Box picture</label><input class="theme-file" type="file" id="themeBoxImage" accept="image/*" onchange="uploadThemeImage('box',this)">
+        <label>Picture overlay / opacity <span id="themeBoxOpacityLabel">20%</span></label><input type="range" id="themeBoxOpacity" min="0" max="95" value="0" oninput="updateThemeOpacity('box',this.value)">
+        <label>Box text color</label><input type="color" id="themeBoxText" value="#26343A" onchange="updateThemeColor('boxText',this.value)">
+        <button class="btn" onclick="clearThemeImage('box')">Remove picture</button>
+      </div>
+      <div class="theme-control">
+        <h3>Text & Accents</h3>
+        <label>Main text color</label><input type="color" id="themeTextColor" value="#26343A" onchange="updateThemeColor('text',this.value)">
+        <label>Accent color</label><input type="color" id="themeAccentColor" value="#126B83" onchange="updateThemeColor('accent',this.value)">
+        <p class="theme-help">Use light text on dark surfaces and dark text on light surfaces. You can fine-tune each text color above.</p>
+        <button class="btn" onclick="autoThemeText()">Auto text contrast</button>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="saveTheme()">Save Theme</button>
+      <button class="btn" onclick="resetTheme()">Reset Default</button>
+    </div>
+    <div class="status" id="themeStatus"></div>
+    <p class="theme-help">Tip: large photos are automatically resized before saving to help reduce device storage use. Themes are stored locally on this device and are not synced to other devices.</p>
+  </div>
+
+
+  <div class="card" style="margin-top:16px">
+    <h3>Text Size</h3>
+    <p>Adjust the letter size across the app for easier reading. This setting is saved on this device.</p>
+    <label for="studyTextSize">App text size</label>
+    <div class="text-size-control">
+      <span style="font-size:12px">A</span>
+      <input type="range" id="studyTextSize" min="85" max="140" step="5" value="100" oninput="previewTextSize(this.value)">
+      <span style="font-size:22px">A</span>
+      <span class="text-size-value" id="studyTextSizeValue">100%</span>
+    </div>
+    <div class="text-size-samples">
+      <strong>Preview</strong>
+      <p>This is an example of how your notes and reading text will appear.</p>
+    </div>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="saveTextSize()">Save Text Size</button>
+      <button class="btn" onclick="resetTextSize()">Default Size</button>
+    </div>
+    <div class="status" id="textSizeStatus"></div>
+  </div>
+
+
+  <div class="card" style="margin-top:16px">
+    <h3>Feedback / Report a Bug</h3>
+    <p>Help improve THE STUDY ROOM. Tell us what went wrong or share an idea. Your report stays on this device until you choose to share it.</p>
+    <label for="feedbackType">Feedback type</label>
+    <select id="feedbackType">
+      <option value="Bug Report">Report a Bug</option>
+      <option value="Suggestion">Suggestion</option>
+      <option value="General Feedback">General Feedback</option>
+    </select>
+    <label for="feedbackTitle">Short title</label>
+    <input id="feedbackTitle" type="text" maxlength="100" placeholder="Example: Daily Text is not loading">
+    <label for="feedbackDetails">Describe the issue or suggestion</label>
+    <textarea id="feedbackDetails" rows="5" maxlength="3000" placeholder="What happened? What did you expect to happen?"></textarea>
+    <label for="feedbackSteps">Steps to reproduce (optional)</label>
+    <textarea id="feedbackSteps" rows="3" maxlength="1500" placeholder="1. Open the app...&#10;2. Tap...&#10;3. The issue appears..."></textarea>
+    <div class="editor-actions">
+      <button class="btn btn-primary" onclick="shareAppFeedback()">Share Feedback</button>
+      <button class="btn" onclick="clearAppFeedback()">Clear</button>
+    </div>
+    <div class="status" id="feedbackStatus"></div>
+    <p class="theme-help">The report includes your device/browser information to help troubleshoot. It does not include your notes, bookmarks, or personal records. Review the report before sending it.</p>
+  </div>
+
+  <div class="card"><h3>About The Study Room</h3><p>A private space for knowledge, reflection, and faith.</p><p class="muted">Version 2.1 • Local-first</p></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Your Data</h3>
+    <p>Export your notes, personal growth records, bookmarks, and Daily Text entries as a JSON backup file.</p>
+    <button class="btn btn-primary" onclick="exportNotes()">Export Backup</button>
+    <div class="status" id="backupStatus"></div>
+
+    <div style="border-top:1px solid var(--border);margin:22px 0"></div>
+
+    <h3>Import / Merge Backup</h3>
+    <p>Select a THE STUDY ROOM JSON backup file. Records from the backup will be added without deleting records already on this device. If an ID already exists, the current device record will be kept.</p>
+    <input
+      type="file"
+      id="backupFileInput"
+      accept=".json,application/json"
+      style="display:none"
+      onchange="importBackup(event)"
+    >
+    <button class="btn btn-primary" id="importBackupButton" onclick="document.getElementById('backupFileInput').click()">Import / Merge Backup</button>
+    <div class="status" id="restoreStatus"></div>
+    <p class="footer-note">Merge Import adds records from the selected backup and keeps records already on this device. If the same record ID exists in both places, the existing device record is kept. Export a backup regularly for extra protection.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Storage Information</h3>
+    <p>Your personal records and Daily Text cache are saved in IndexedDB in this browser on this device. They are not saved to the app owner's Google Sheets.</p>
+    <p>Use Export Backup regularly to keep a separate copy of your records. Browser data cleanup or device changes may affect locally stored information.</p>
+    <div class="storage-pill" id="storageStatus">Checking local storage...</div>
+  </div>
+</section>
+</main></div>
+
+<!-- CUSTOM CONFIRMATION DIALOG -->
+<div id="confirmModal" class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">Confirm deletion</h3>
+    <p id="confirmMessage"></p>
+    <div class="editor-actions">
+      <button class="btn btn-danger" id="confirmYes">Delete</button>
+      <button class="btn" id="confirmNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* DATABASE CONFIGURATION */
+
+const DB_NAME = 'TheStudyRoomDB';
+const DB_VERSION = 4;
+
+let db = null;
+let dbReady = false;
+
+let notes = [];
+let qualities = [];
+let bookmarks = [];
+let dailyEntries = [];
+let qualityHistory = [];
+let characterStudies = [];
+let activeCharacterImage = '';
+let automaticDailyText = null;
+let dailyTextRequestNumber = 0;
+
+const pageTitles = {
+  dashboard:'Welcome to your Study Room.',
+  notebook:'My Notebook',
+  bible:'Bible Study',
+  gems:'Spiritual Gems',
+  meeting:'Meeting Notes',
+  daily:'Daily Text',
+  characters:'Bible Character Study',
+  growth:'Personal Growth',
+  bookmarks:'Bookmarks',
+  settings:'Settings'
+};
+
+function showStatus(id,message){
+  const el=document.getElementById(id);
+  if(el)el.textContent=message;
+}
+
+/* CUSTOM CONFIRMATION */
+
+function showAppConfirm(message,title='Confirm deletion',confirmLabel='Delete'){
+  return new Promise(resolve=>{
+    const modal=document.getElementById('confirmModal');
+    const yes=document.getElementById('confirmYes');
+    const no=document.getElementById('confirmNo');
+
+    document.getElementById('confirmTitle').textContent=title;
+    document.getElementById('confirmMessage').textContent=message;
+    yes.textContent=confirmLabel;
+
+    const finish=value=>{
+      modal.style.display='none';
+      yes.onclick=null;
+      no.onclick=null;
+      resolve(value);
+    };
+
+    yes.onclick=()=>finish(true);
+    no.onclick=()=>finish(false);
+
+    modal.style.display='flex';
+    yes.focus();
+  });
+}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function isAppsScriptAvailable(){
+  return typeof google!=='undefined' && google.script && google.script.run;
+}
+
+/* INDEXEDDB SETUP */
+
+function openStudyDatabase(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){
+      reject(new Error('IndexedDB is not supported by this browser.'));
+      return;
+    }
+
+    const request=indexedDB.open(DB_NAME,DB_VERSION);
+
+    request.onupgradeneeded=event=>{
+      const database=event.target.result;
+
+      if(!database.objectStoreNames.contains('notes')){
+        database.createObjectStore('notes',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('qualities')){
+        database.createObjectStore('qualities',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('qualityHistory')){
+        const store=database.createObjectStore('qualityHistory',{keyPath:'id'});
+        store.createIndex('qualityId','qualityId',{unique:false});
+      }
+
+      if(!database.objectStoreNames.contains('dailyEntries')){
+        database.createObjectStore('dailyEntries',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('bookmarks')){
+        database.createObjectStore('bookmarks',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('dailyTextCache')){
+        database.createObjectStore('dailyTextCache',{keyPath:'language'});
+      }
+
+      if(!database.objectStoreNames.contains('characterStudies')){
+        database.createObjectStore('characterStudies',{keyPath:'id'});
+      }
+
+      if(!database.objectStoreNames.contains('syncDeletions')){
+        database.createObjectStore('syncDeletions',{keyPath:'id'});
+      }
+    };
+
+    request.onsuccess=()=>resolve(request.result);
+
+    request.onerror=()=>{
+      reject(request.error || new Error('Unable to open local database.'));
+    };
+
+    request.onblocked=()=>{
+      reject(new Error('Database upgrade is blocked by another open tab. Close other Study Room tabs and try again.'));
+    };
+  });
+}
+
+function storeRequest(storeName,mode,operation){
+  return new Promise((resolve,reject)=>{
+    if(!db){
+      reject(new Error('Local database is not ready.'));
+      return;
+    }
+
+    let transaction;
+
+    try{
+      transaction=db.transaction(storeName,mode);
+    }catch(error){
+      reject(error);      return;
+    }
+
+    const store=transaction.objectStore(storeName);
+    let request;
+    let result;
+
+    try{
+      request=operation(store);
+    }catch(error){
+      reject(error);
+      return;
+    }
+
+    if(request){
+      request.onsuccess=()=>{result=request.result;};
+      request.onerror=()=>reject(request.error);
+    }
+
+    transaction.oncomplete=()=>resolve(result);
+    transaction.onerror=()=>reject(transaction.error || new Error('Database transaction failed.'));
+    transaction.onabort=()=>reject(transaction.error || new Error('Database transaction was cancelled.'));
+  });
+}
+
+function dbGetAll(storeName){
+  return storeRequest(storeName,'readonly',store=>store.getAll());
+}
+
+function dbPut(storeName,value){
+  return storeRequest(storeName,'readwrite',store=>store.put(value)).then(async result=>{
+    // A newly saved record supersedes an older local deletion marker for the same ID.
+    if(storeName!=='syncDeletions' && value && value.id!==undefined){
+      await dbDelete('syncDeletions',storeName+':'+String(value.id));
+    }
+    return result;
+  });
+}
+
+function dbDelete(storeName,key){
+  return storeRequest(storeName,'readwrite',store=>store.delete(key));
+}
+
+/* CLOUD SYNC DELETION QUEUE */
+async function deleteLocalRecord(storeName,key){
+  const recordId=String(key);
+  const deletion={
+    id:storeName+':'+recordId,
+    storeName,
+    recordId,
+    deletedAt:new Date().toISOString()
+  };
+
+  // Keep a tombstone before removing the local record so a future sync
+  // can propagate the deletion to Google Sheets.
+  await dbPut('syncDeletions',deletion);
+  await dbDelete(storeName,key);
+}
+
+function dbGet(storeName,key){
+  return storeRequest(storeName,'readonly',store=>store.get(key));
+}
+
+/* INITIALIZATION */
+
+async function initializeApp(){
+  try{
+    db=await openStudyDatabase();
+    dbReady=true;
+
+    await loadAllLocalData();
+
+    updateStorageStatus('Local database ready');
+    showStatus('noteStatus','Your workspace is ready.');
+
+  }catch(error){
+    console.error(error);
+    updateStorageStatus('Local storage unavailable');
+
+    alert('Unable to start local storage: '+error.message+
+      '\nPlease use an updated browser with IndexedDB enabled.');
+
+    return;
+  }
+
+  loadStudyTheme();
+  loadJournalIdentity();
+  loadTextSize();
+
+  const savedLanguage=localStorage.getItem('studyRoomDailyTextLanguage')||'tl';
+
+  document.getElementById('dailyTextLanguage').value=
+    ['tl','ilo','en'].includes(savedLanguage)?savedLanguage:'tl';
+
+  document.getElementById('dailyDate').value=getLocalDateString();
+  document.getElementById('dailySearchDate').value=getLocalDateString();
+
+  renderNotes();
+  renderGrowth();
+  renderDailyEntries();
+  renderBookmarks();
+  renderCharacterStudies();
+  updateDashboard();
+
+  await loadAutomaticDailyText();
+}
+
+async function loadAllLocalData(){
+  const results=await Promise.all([
+    dbGetAll('notes'),
+    dbGetAll('qualities'),
+    dbGetAll('bookmarks'),
+    dbGetAll('dailyEntries'),
+    dbGetAll('qualityHistory'),
+    dbGetAll('characterStudies')
+  ]);
+
+  notes=sortNewest(results[0]||[]);
+  qualities=sortNewest(results[1]||[]);
+  bookmarks=results[2]||[];
+  dailyEntries=sortNewest(results[3]||[]);
+  qualityHistory=sortNewest(results[4]||[]);
+  characterStudies=sortNewest(results[5]||[]);
+}
+
+function sortNewest(items){
+  return items.sort((a,b)=>
+    new Date(b.updated||b.date||0)-new Date(a.updated||a.date||0)
+  );
+}
+
+function updateStorageStatus(message){
+  const el=document.getElementById('storageStatus');
+  if(el)el.textContent=message;
+}
+
+/* NAVIGATION */
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+  document.querySelectorAll('.nav-btn').forEach(b=>
+    b.classList.toggle('active',b.dataset.page===name)
+  );
+
+  const page=document.getElementById('page-'+name);
+  if(page)page.classList.add('active');
+
+  document.getElementById('pageTitle').textContent=pageTitles[name]||'THE STUDY ROOM';
+  document.getElementById('sidebar').classList.remove('open');
+
+  if(name==='growth')renderGrowth();
+  if(name==='bookmarks')renderBookmarks();
+  if(name==='characters')renderCharacterStudies();
+
+  if(name==='daily'){
+    renderDailyEntries();
+    if(!automaticDailyText)loadAutomaticDailyText();
+  }
+
+  renderNotes();
+  updateDashboard();
+}
+
+document.querySelectorAll('.nav-btn').forEach(button=>{
+  button.addEventListener('click',()=>showPage(button.dataset.page));
+});
+
+/* NOTES */
+
+async function newNote(category){
+  showPage('notebook');
+  clearEditor();
+
+  if(category)document.getElementById('noteCategory').value=category;
+
+  document.getElementById('noteTitle').focus();
+  document.getElementById('noteEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function clearEditor(){
+  document.getElementById('noteId').value='';
+  document.getElementById('noteTitle').value='';
+  document.getElementById('noteContent').value='';
+  document.getElementById('noteCategory').value='Personal Study';
+  document.getElementById('editorHeading').textContent='Create a Note';
+  document.getElementById('deleteNoteBtn').style.display='none';
+  showStatus('noteStatus','');
+}
+
+function editNote(id){
+  const note=notes.find(n=>String(n.id)===String(id));
+  if(!note)return;
+
+  showPage('notebook');
+
+  document.getElementById('noteId').value=note.id;
+  document.getElementById('noteTitle').value=note.title||'';
+  document.getElementById('noteContent').value=note.content||'';
+  document.getElementById('noteCategory').value=note.category||'Personal Study';
+  document.getElementById('editorHeading').textContent='Edit Note';
+  document.getElementById('deleteNoteBtn').style.display='inline-block';
+
+  document.getElementById('noteEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function saveNote(){
+  if(!dbReady){
+    showStatus('noteStatus','Local database is not ready.');
+    return;
+  }
+
+  const id=document.getElementById('noteId').value||createId();
+  const title=document.getElementById('noteTitle').value.trim();
+  const content=document.getElementById('noteContent').value;
+  const category=document.getElementById('noteCategory').value;
+
+  if(!title&&!content.trim()){
+    showStatus('noteStatus','Please enter a title or content.');
+    return;
+  }
+
+  const existing=notes.find(n=>String(n.id)===String(id));
+  const now=new Date().toISOString();
+
+  const note={
+    id,
+    date:existing?.date||now,
+    updated:now,
+    category,
+    title:title||'Untitled',
+    content
+  };
+
+  try{
+    await dbPut('notes',note);
+    await loadAllLocalData();
+    renderNotes();
+    updateDashboard();
+    showStatus('noteStatus','Note saved on this device.');
+    clearEditor();
+  }catch(error){
+    console.error(error);
+    showStatus('noteStatus','Unable to save note: '+error.message);
+  }
+}
+
+/* DELETE NOTE: CUSTOM DIALOG */
+
+async function removeNote(){
+  const id=document.getElementById('noteId').value;
+  if(!id)return;
+
+  await deleteNoteById(id);
+}
+
+async function deleteNoteById(id){
+  const note=notes.find(n=>String(n.id)===String(id));
+  if(!note)return;
+
+  const confirmed=await showAppConfirm(
+    'Delete "'+(note.title||'Untitled')+
+    '"?\n\nThis action cannot be undone.',
+    'Delete Note',
+    'Delete'
+  );
+
+  if(!confirmed)return;
+
+  try{
+    await deleteLocalRecord('notes',id);
+
+    const related=bookmarks.filter(
+      b=>String(b.noteId)===String(id)
+    );
+
+    for(const item of related){
+      await deleteLocalRecord('bookmarks',item.id);
+    }
+
+    if(String(document.getElementById('noteId').value)===String(id)){
+      clearEditor();
+    }
+
+    await loadAllLocalData();
+
+    renderNotes();
+    renderBookmarks();
+    renderCharacterStudies();
+    updateDashboard();
+
+    showStatus('noteStatus','Note deleted from this device.');
+
+  }catch(error){
+    console.error(error);
+    showStatus('noteStatus','Unable to delete: '+error.message);
+  }
+}
+
+function renderNotes(){
+  const list=document.getElementById('noteList');
+  if(!list)return;
+
+  const search=(document.getElementById('noteSearch')?.value||'').toLowerCase();
+  const category=document.getElementById('categoryFilter')?.value||'';
+
+  const filtered=notes.filter(note=>
+    ((note.title||'').toLowerCase().includes(search)||
+     (note.content||'').toLowerCase().includes(search))&&
+    (!category||note.category===category)
+  );
+
+  list.innerHTML='';
+
+  if(!filtered.length){
+    list.innerHTML='<div class="empty">No notes found. Create your first note.</div>';
+  }else{
+    filtered.forEach(note=>list.appendChild(createNoteCard(note)));
+  }
+
+  renderCategoryPages();
+}
+
+function createNoteCard(note){
+  const card=document.createElement('div');
+  card.className='note-item';
+
+  const title=document.createElement('h3');
+  title.textContent=note.title||'Untitled';
+
+  const meta=document.createElement('div');  meta.className='note-meta';
+  meta.textContent=(note.category||'Personal Study')+' • '+formatDate(note.updated||note.date);
+
+  const preview=document.createElement('p');
+  preview.className='note-preview';
+  preview.textContent=(note.content||'').slice(0,150);
+
+  const actions=document.createElement('div');
+  actions.className='editor-actions';
+
+  const edit=document.createElement('button');
+  edit.className='btn';
+  edit.textContent='Open';
+  edit.onclick=event=>{
+    event.stopPropagation();
+    editNote(note.id);
+  };
+
+  const mark=document.createElement('button');
+  mark.className='btn';
+  mark.textContent=isBookmarked(note.id)?'★ Saved':'☆ Bookmark';
+  mark.onclick=event=>{
+    event.stopPropagation();
+    toggleBookmark(note.id);
+  };
+
+  const del=document.createElement('button');
+  del.className='btn btn-danger';
+  del.textContent='Delete';
+  del.onclick=event=>{
+    event.stopPropagation();
+    deleteNoteById(note.id);
+  };
+
+  actions.append(edit,mark,del);
+  card.append(title,meta,preview,actions);
+  card.onclick=()=>editNote(note.id);
+
+  return card;
+}
+
+function renderCategoryPages(){
+  const groups={
+    bibleNotes:'Bible Study',
+    gemNotes:'Spiritual Gems',
+    meetingNotes:'Meeting Notes'
+  };
+
+  Object.entries(groups).forEach(([elementId,category])=>{
+    const box=document.getElementById(elementId);
+    if(!box)return;
+
+    box.innerHTML='';
+
+    const items=notes.filter(note=>note.category===category);
+
+    if(!items.length){
+      box.innerHTML='<div class="empty">No entries yet.</div>';
+      return;
+    }
+
+    items.forEach(note=>box.appendChild(createNoteCard(note)));
+  });
+}
+
+/* BOOKMARKS */
+
+function isBookmarked(noteId){
+  return bookmarks.some(item=>String(item.noteId)===String(noteId));
+}
+
+async function toggleBookmark(noteId){
+  try{
+    const existing=bookmarks.find(item=>String(item.noteId)===String(noteId));
+
+    if(existing){
+      await deleteLocalRecord('bookmarks',existing.id);
+    }else{
+      await dbPut('bookmarks',{
+        id:createId(),
+        noteId,
+        date:new Date().toISOString()
+      });
+    }
+
+    bookmarks=await dbGetAll('bookmarks');
+    renderNotes();
+    renderBookmarks();
+    updateDashboard();
+
+  }catch(error){
+    console.error(error);
+    alert('Unable to update bookmark: '+error.message);
+  }
+}
+
+function renderBookmarks(){
+  const box=document.getElementById('bookmarkList');
+  if(!box)return;
+
+  box.innerHTML='';
+
+  const saved=notes.filter(note=>isBookmarked(note.id));
+
+  if(!saved.length){
+    box.innerHTML='<div class="empty">You have no bookmarks yet.</div>';
+    return;
+  }
+
+  saved.forEach(note=>box.appendChild(createNoteCard(note)));
+}
+
+
+/* BIBLE CHARACTER STUDY */
+
+const suggestedBibleCharacters=[
+  'Adam','Eve','Noah','Abraham','Sarah','Isaac','Rebekah','Jacob','Joseph',
+  'Moses','Miriam','Joshua','Rahab','Deborah','Gideon','Ruth','Naomi','Hannah',
+  'Samuel','David','Jonathan','Solomon','Elijah','Elisha','Hezekiah','Josiah',
+  'Esther','Mordecai','Daniel','Nehemiah','Mary','Joseph (husband of Mary)',
+  'John the Baptist','Peter','John','Paul','Jesus'
+];
+
+const characterEntryConfig={
+  references:{
+    title:'Bible Reference',
+    fields:[
+      {key:'book',label:'Bible Book',placeholder:'Example: Genesis'},
+      {key:'chapterVerse',label:'Chapter and Verse',placeholder:'Example: 12:1-9'},
+      {key:'additional',label:'Additional References',placeholder:'Other related verses',wide:true,area:true}
+    ]
+  },
+  familyMembers:{
+    title:'Family Member',
+    fields:[
+      {key:'relationship',label:'Relationship',type:'select',options:['Parents','Siblings','Main Character','Spouse','Children','Other Relatives']},
+      {key:'name',label:'Family Member Name',placeholder:'Name'},
+      {key:'description',label:'Relationship Description',placeholder:'Explain the relationship or add a Bible reference.',wide:true,area:true}
+    ]
+  },
+  interestingFacts:{
+    title:'Interesting Fact',
+    fields:[{key:'fact',label:'Fact',placeholder:'Record an interesting detail.',wide:true,area:true}]
+  },
+  majorEvents:{
+    title:'Life Event',
+    fields:[
+      {key:'title',label:'Event Title',placeholder:'Name of the event'},
+      {key:'reference',label:'Bible Reference',placeholder:'Book chapter:verse'},
+      {key:'description',label:'Description',placeholder:'What happened? What was the outcome?',wide:true,area:true}
+    ]
+  },
+  qualitiesList:{
+    title:'Quality',
+    fields:[
+      {key:'quality',label:'Quality',placeholder:'Example: Faith'},
+      {key:'reference',label:'Supporting Bible Reference',placeholder:'Book chapter:verse'},
+      {key:'explanation',label:'Explanation',placeholder:'How did the character show this quality?',wide:true,area:true}
+    ]
+  },
+  lifeLessons:{
+    title:'Life Lesson',
+    fields:[{key:'lesson',label:'Lesson',placeholder:'What can be learned from this example?',wide:true,area:true}]
+  },
+  applications:{
+    title:'Personal Application',
+    fields:[
+      {key:'lesson',label:'Lesson',placeholder:'What lesson will I apply?'},
+      {key:'how',label:'How I Can Apply It',placeholder:'What action can I take?',wide:true,area:true},
+      {key:'reflection',label:'Personal Reflection',placeholder:'What will I think about or work on?',wide:true,area:true}
+    ]
+  },
+  studyQuestions:{
+    title:'Further Study Question',
+    fields:[{key:'question',label:'Question',placeholder:'What would I like to research?',wide:true,area:true}]
+  }
+};
+
+function characterLegacyText(item,key){
+  return String(item&&item[key]||'').trim();
+}
+
+function normalizeCharacterStudy(item){
+  const data={...(item||{})};
+  if(!Array.isArray(data.references)){
+    data.references=String(data.verses||'').split(/[;\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>{
+      const match=value.match(/^(.+?)\s+(\d+:\d.*)$/);
+      return match?{book:match[1],chapterVerse:match[2],additional:''}:{book:value,chapterVerse:'',additional:''};
+    });
+  }
+  if(!Array.isArray(data.familyMembers)){
+    data.familyMembers=String(data.family||'').split(/\n+/).map(value=>value.trim()).filter(Boolean).map(value=>({relationship:'Other Relatives',name:value,description:''}));
+  }
+  if(!data.familyDynamics)data.familyDynamics={relationships:'',circumstances:'',challenges:'',events:''};
+  if(!Array.isArray(data.interestingFacts))data.interestingFacts=[];
+  if(!Array.isArray(data.majorEvents))data.majorEvents=[];
+  if(!Array.isArray(data.qualitiesList)){
+    data.qualitiesList=String(data.qualities||'').split(/[;\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>({quality:value,explanation:'',reference:''}));
+  }
+  if(!data.keyVerseData){
+    data.keyVerseData={text:String(data.keyVerse||''),reference:'',why:''};
+  }
+  if(!Array.isArray(data.lifeLessons)){
+    data.lifeLessons=String(data.lessons||'').split(/[;\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>({lesson:value}));
+  }
+  if(!Array.isArray(data.applications)){
+    data.applications=String(data.application||'').split(/[;\n]+/).map(value=>value.trim()).filter(Boolean).map(value=>({lesson:value,how:'',reflection:''}));
+  }
+  if(!Array.isArray(data.studyQuestions))data.studyQuestions=[];
+  data.alternativeNames=data.alternativeNames||'';
+  data.description=data.description||'';
+  data.additionalNotes=data.additionalNotes||'';
+  return data;
+}
+
+function renderCharacterStudies(){
+  const suggestions=document.getElementById('characterSuggestions');
+  const list=document.getElementById('characterStudyList');
+  if(!suggestions||!list)return;
+
+  const existingNames=new Set(characterStudies.map(item=>(item.name||'').toLowerCase()));
+  suggestions.innerHTML='';
+  suggestedBibleCharacters.filter(name=>!existingNames.has(name.toLowerCase())).forEach(name=>{
+    const button=document.createElement('button');
+    button.className='btn';
+    button.type='button';
+    button.textContent='+ '+name;
+    button.onclick=()=>newCharacterStudy(name);
+    suggestions.appendChild(button);
+  });
+
+  const query=(document.getElementById('characterSearch')?.value||'').trim().toLowerCase();
+  const filtered=characterStudies.filter(item=>{
+    const record=normalizeCharacterStudy(item);
+    const searchable=[
+      item.name,record.alternativeNames,record.description,
+      ...(record.references||[]).flatMap(entry=>[entry.book,entry.chapterVerse,entry.additional])
+    ];
+    return searchable.some(value=>String(value||'').toLowerCase().includes(query));
+  }).sort((a,b)=>new Date(b.updated||0)-new Date(a.updated||0));
+
+  list.innerHTML='';
+  if(!filtered.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.textContent=characterStudies.length?'No matching character studies found.':'No saved character studies yet. Create a new study or choose a suggested character below.';
+    list.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(item=>{
+    const card=document.createElement('article');
+    card.className='character-saved-card';
+    if(item.image){
+      const img=document.createElement('img');
+      img.className='character-saved-thumb';
+      img.src=item.image;
+      img.alt=(item.name||'Bible character')+' illustration';
+      card.appendChild(img);
+    }else{
+      const placeholder=document.createElement('div');
+      placeholder.className='character-saved-thumb character-saved-placeholder';
+      placeholder.textContent='✧';
+      card.appendChild(placeholder);
+    }
+    const info=document.createElement('div');
+    info.className='character-saved-info';
+    const name=document.createElement('strong');
+    name.textContent=item.name||'Unnamed Character';
+    const meta=document.createElement('small');
+    const record=normalizeCharacterStudy(item);
+    meta.textContent=(record.references.length?record.references.length+' Bible reference(s)':'No Bible references yet')+' • Updated '+formatDate(item.updated||item.created);
+    info.append(name,meta);
+    const open=document.createElement('button');
+    open.className='btn';
+    open.type='button';
+    open.textContent='Open';
+    open.onclick=()=>editCharacterStudy(item.id);
+    card.append(info,open);
+    list.appendChild(card);
+  });
+}
+
+function createCharacterEntryField(config,value,section,index){
+  const wrap=document.createElement('div');
+  if(config.wide)wrap.className='character-field-wide';
+  const label=document.createElement('label');
+  label.textContent=config.label;
+  const id='character-'+section+'-'+index+'-'+config.key;
+  label.htmlFor=id;
+  let input;
+  if(config.type==='select'){
+    input=document.createElement('select');
+    (config.options||[]).forEach(option=>{
+      const opt=document.createElement('option');
+      opt.value=option;
+      opt.textContent=option;
+      input.appendChild(opt);
+    });
+  }else if(config.area){
+    input=document.createElement('textarea');
+    input.rows=2;
+  }else{
+    input=document.createElement('input');
+    input.type='text';
+    input.placeholder=config.placeholder||'';
+  }
+  input.id=id;
+  input.value=value||'';
+  input.dataset.field=config.key;
+  wrap.append(label,input);
+  return wrap;
+}
+
+function renderCharacterEntryRows(section){
+  const target=document.getElementById('characterRepeat-'+section);
+  if(!target)return;
+  const config=characterEntryConfig[section];
+  const entries=Array.isArray(characterFormData[section])?characterFormData[section]:[];
+  target.innerHTML='';
+  if(!entries.length){
+    const empty=document.createElement('div');
+    empty.className='empty';
+    empty.textContent='No entries added yet.';
+    target.appendChild(empty);
+    return;
+  }
+  entries.forEach((entry,index)=>{
+    const row=document.createElement('div');
+    row.className='character-repeat-row';
+    row.dataset.index=String(index);
+    const fields=document.createElement('div');
+    fields.className='character-repeat-fields';
+    config.fields.forEach(field=>fields.appendChild(createCharacterEntryField(field,entry[field.key],section,index)));
+    const controls=document.createElement('div');
+    controls.className='character-repeat-controls';
+    if(section==='majorEvents'){
+      const up=document.createElement('button');
+      up.className='btn';up.type='button';up.textContent='↑';up.title='Move event up';
+      up.disabled=index===0;up.onclick=()=>moveCharacterEntry(section,index,-1);
+      const down=document.createElement('button');
+      down.className='btn';down.type='button';down.textContent='↓';down.title='Move event down';
+      down.disabled=index===entries.length-1;down.onclick=()=>moveCharacterEntry(section,index,1);
+      controls.append(up,down);
+    }
+    const remove=document.createElement('button');
+    remove.className='btn btn-danger';remove.type='button';remove.textContent='Remove';
+    remove.onclick=()=>removeCharacterEntry(section,index);
+    controls.appendChild(remove);
+    row.append(fields,controls);
+    target.appendChild(row);
+  });
+}
+
+let characterFormData={};
+
+function collectCharacterEntryRows(section){
+  const target=document.getElementById('characterRepeat-'+section);
+  if(!target)return [];
+  return Array.from(target.querySelectorAll('.character-repeat-row')).map(row=>{
+    const entry={};
+    row.querySelectorAll('[data-field]').forEach(input=>{
+      entry[input.dataset.field]=input.value.trim();
+    });
+    return entry;
+  });
+}
+
+function syncCharacterFormEntries(){
+  Object.keys(characterEntryConfig).forEach(section=>{
+    characterFormData[section]=collectCharacterEntryRows(section);
+  });
+}
+
+function addCharacterEntry(section){
+  if(!characterEntryConfig[section])return;
+  syncCharacterFormEntries();
+  characterFormData[section].push({});
+  renderCharacterEntryRows(section);
+  const sectionNode=document.getElementById('characterRepeat-'+section)?.closest('details');
+  if(sectionNode)sectionNode.open=true;
+}
+
+function removeCharacterEntry(section,index){
+  syncCharacterFormEntries();
+  characterFormData[section].splice(index,1);
+  renderCharacterEntryRows(section);
+}
+
+function moveCharacterEntry(section,index,direction){
+  syncCharacterFormEntries();
+  const next=index+direction;
+  const entries=characterFormData[section];
+  if(next<0||next>=entries.length)return;
+  [entries[index],entries[next]]=[entries[next],entries[index]];
+  renderCharacterEntryRows(section);
+}
+
+function setCharacterFormData(record){
+  characterFormData={};
+  Object.keys(characterEntryConfig).forEach(section=>{
+    characterFormData[section]=Array.isArray(record[section])?record[section].map(entry=>({...entry})):[];
+    renderCharacterEntryRows(section);
+  });
+}
+
+function setCharacterImagePreview(){
+  const preview=document.getElementById('characterImagePreview');
+  const placeholder=document.getElementById('characterImagePlaceholder');
+  if(activeCharacterImage){
+    preview.src=activeCharacterImage;
+    preview.style.display='block';
+    placeholder.style.display='none';
+  }else{
+    preview.removeAttribute('src');
+    preview.style.display='none';
+    placeholder.style.display='flex';
+  }
+}
+
+function newCharacterStudy(name=''){
+  clearCharacterForm();
+  if(name)document.getElementById('characterName').value=name;
+  document.getElementById('characterEditorHeading').textContent='New Bible Character Study';
+  document.getElementById('characterEditor').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('characterName').focus();
+}
+
+function clearCharacterForm(){
+  [
+    'characterId','characterName','characterAlternativeNames','characterDescription',
+    'characterFamilyRelationships','characterFamilyCircumstances','characterFamilyChallenges',
+    'characterFamilyEvents','characterKeyVerseText','characterKeyVerseReference',
+    'characterKeyVerseWhy','characterAdditionalNotes'
+  ].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.value='';
+  });
+  activeCharacterImage='';
+  setCharacterImagePreview();
+  const file=document.getElementById('characterImageFile');
+  if(file)file.value='';
+  setCharacterFormData({});
+  document.getElementById('characterEditorHeading').textContent='New Bible Character Study';
+  document.getElementById('deleteCharacterButton').style.display='none';
+  showStatus('characterStatus','');
+}
+
+function editCharacterStudy(id){
+  const stored=characterStudies.find(entry=>String(entry.id)===String(id));
+  if(!stored)return;
+  const item=normalizeCharacterStudy(stored);
+  document.getElementById('characterId').value=item.id;
+  document.getElementById('characterName').value=item.name||'';
+  document.getElementById('characterAlternativeNames').value=item.alternativeNames||'';
+  document.getElementById('characterDescription').value=item.description||'';
+  const dynamics=item.familyDynamics||{};
+  document.getElementById('characterFamilyRelationships').value=dynamics.relationships||'';
+  document.getElementById('characterFamilyCircumstances').value=dynamics.circumstances||'';
+  document.getElementById('characterFamilyChallenges').value=dynamics.challenges||'';
+  document.getElementById('characterFamilyEvents').value=dynamics.events||'';
+  const key=item.keyVerseData||{};
+  document.getElementById('characterKeyVerseText').value=key.text||'';
+  document.getElementById('characterKeyVerseReference').value=key.reference||'';
+  document.getElementById('characterKeyVerseWhy').value=key.why||'';
+  document.getElementById('characterAdditionalNotes').value=item.additionalNotes||'';
+  activeCharacterImage=item.image||'';
+  setCharacterImagePreview();
+  document.getElementById('characterImageFile').value='';
+  setCharacterFormData(item);
+  document.getElementById('characterEditorHeading').textContent='Edit: '+(item.name||'Bible Character Study');
+  document.getElementById('deleteCharacterButton').style.display='inline-block';
+  showStatus('characterStatus','');
+  document.getElementById('characterEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function previewCharacterImage(input){
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){
+    showStatus('characterStatus','Please choose an image file.');
+    input.value='';
+    return;
+  }
+  if(file.size>15*1024*1024){
+    showStatus('characterStatus','Please choose an image smaller than 15 MB.');
+    input.value='';
+    return;
+  }
+  const reader=new FileReader();
+  reader.onerror=()=>showStatus('characterStatus','Unable to read this picture.');
+  reader.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>showStatus('characterStatus','This picture could not be opened.');
+    img.onload=()=>{
+      const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      const context=canvas.getContext('2d');
+      if(!context){showStatus('characterStatus','Unable to prepare this picture.');return;}
+      context.drawImage(img,0,0,canvas.width,canvas.height);
+      activeCharacterImage=canvas.toDataURL('image/jpeg',0.76);
+      setCharacterImagePreview();
+      showStatus('characterStatus','Picture ready. Save the study to keep it available offline.');
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearCharacterImage(){
+  activeCharacterImage='';
+  setCharacterImagePreview();
+  document.getElementById('characterImageFile').value='';
+}
+
+async function saveCharacterStudy(){
+  if(!dbReady){showStatus('characterStatus','Local database is not ready.');return;}
+  const id=document.getElementById('characterId').value||createId();
+  const name=document.getElementById('characterName').value.trim();
+  if(!name){showStatus('characterStatus','Please enter the character name.');document.getElementById('characterName').focus();return;}
+  syncCharacterFormEntries();
+  const existing=characterStudies.find(item=>String(item.id)===String(id));
+  const now=new Date().toISOString();
+  const familyDynamics={
+    relationships:document.getElementById('characterFamilyRelationships').value.trim(),
+    circumstances:document.getElementById('characterFamilyCircumstances').value.trim(),
+    challenges:document.getElementById('characterFamilyChallenges').value.trim(),
+    events:document.getElementById('characterFamilyEvents').value.trim()
+  };
+  const keyVerseData={
+    text:document.getElementById('characterKeyVerseText').value.trim(),
+    reference:document.getElementById('characterKeyVerseReference').value.trim(),
+    why:document.getElementById('characterKeyVerseWhy').value.trim()
+  };
+  const references=characterFormData.references||[];
+  const familyMembers=characterFormData.familyMembers||[];
+  const qualitiesList=characterFormData.qualitiesList||[];
+  const lifeLessons=characterFormData.lifeLessons||[];
+  const applications=characterFormData.applications||[];
+  const record={
+    ...(existing||{}),
+    id,
+    name,
+    alternativeNames:document.getElementById('characterAlternativeNames').value.trim(),
+    description:document.getElementById('characterDescription').value.trim(),
+    image:activeCharacterImage,
+    references,
+    familyMembers,
+    familyDynamics,
+    interestingFacts:characterFormData.interestingFacts||[],
+    majorEvents:characterFormData.majorEvents||[],
+    qualitiesList,
+    keyVerseData,
+    lifeLessons,
+    applications,
+    studyQuestions:characterFormData.studyQuestions||[],
+    additionalNotes:document.getElementById('characterAdditionalNotes').value.trim(),
+    /* Keep legacy fields so earlier saved records and backups remain readable. */
+    verses:references.map(entry=>(entry.book||'')+' '+(entry.chapterVerse||'')+(entry.additional?' ('+entry.additional+')':'')).join('; '),
+    family:familyMembers.map(entry=>(entry.relationship||'')+': '+(entry.name||'')+' '+(entry.description||'')).join('\n'),
+    qualities:qualitiesList.map(entry=>(entry.quality||'')+(entry.explanation?' - '+entry.explanation:'')).join('\n'),
+    lessons:lifeLessons.map(entry=>entry.lesson||'').join('\n'),
+    application:applications.map(entry=>(entry.lesson||'')+' - '+(entry.how||'')+' '+(entry.reflection||'')).join('\n'),
+    keyVerse:keyVerseData.text,
+    created:existing?.created||now,
+    updated:now
+  };
+  try{
+    await dbPut('characterStudies',record);
+    characterStudies=sortNewest(await dbGetAll('characterStudies'));
+    renderCharacterStudies();
+    document.getElementById('characterId').value=id;
+    document.getElementById('characterEditorHeading').textContent='Edit: '+name;
+    document.getElementById('deleteCharacterButton').style.display='inline-block';
+    showStatus('characterStatus','Study saved on this device and available offline.');
+  }catch(error){
+    console.error('Bible Character Study save failed:',error);
+    showStatus('characterStatus','Unable to save study: '+error.message);
+  }
+}
+
+async function deleteCharacterStudy(){
+  const id=document.getElementById('characterId').value;
+  const item=characterStudies.find(entry=>String(entry.id)===String(id));
+  if(!id||!item)return;
+  const confirmed=await showAppConfirm(
+    'Delete the complete study for '+item.name+'? This cannot be undone.',
+    'Delete Bible Character Study',
+    'Delete Study'
+  );
+  if(!confirmed)return;
+  try{
+    await deleteLocalRecord('characterStudies',id);
+    characterStudies=sortNewest(await dbGetAll('characterStudies'));
+    clearCharacterForm();
+    renderCharacterStudies();
+    showStatus('characterStatus','Bible Character Study deleted from this device.');
+  }catch(error){
+    console.error('Bible Character Study deletion failed:',error);
+    showStatus('characterStatus','Unable to delete study: '+error.message);
+  }
+}
+
+function exportBibleCharacterStudy(id){
+  if(id){
+    editCharacterStudy(id);
+  }
+  const currentId=document.getElementById('characterId').value;
+  if(!currentId){
+    showStatus('characterStatus','Open a saved study or create one before printing.');
+    return;
+  }
+  syncCharacterFormEntries();
+  document.body.classList.add('character-print-mode');
+  const cleanup=()=>document.body.classList.remove('character-print-mode');
+  window.addEventListener('afterprint',cleanup,{once:true});
+  window.print();
+  setTimeout(cleanup,1500);
+}
+
+
+/* PERSONAL GROWTH */
+
+function renderGrowth(){
+  const box=document.getElementById('growthList');
+  if(!box)return;
+
+  box.innerHTML='';
+
+  const total=qualities.length;
+
+  const average=total
+    ?Math.round(qualities.reduce((sum,item)=>sum+Number(item.percentage||0),0)/total)
+    :0;
+
+  document.getElementById('growthTotal').textContent=total;
+  document.getElementById('growthAverage').textContent=average+'%';
+  document.getElementById('growthUpdates').textContent=qualityHistory.length;
+
+  if(!total){
+    box.innerHTML='<div class="empty">No qualities added yet. Start with one quality you want to develop.</div>';
+  }
+
+  qualities.forEach(item=>{
+    const card=document.createElement('div');
+    card.className='card quality-card';
+
+    const top=document.createElement('div');
+    top.className='growth-row-top';
+
+    const name=document.createElement('strong');
+    name.textContent=item.quality;
+
+    const percent=document.createElement('span');
+    percent.className='growth-percent';
+    percent.textContent=Number(item.percentage)+'%';
+
+    top.append(name,percent);
+    const track=document.createElement('div');
+    track.className='progress-track';
+
+    const fill=document.createElement('div');
+    fill.className='progress-fill';
+    fill.style.width=Math.max(0,Math.min(100,Number(item.percentage)))+'%';
+
+    track.append(fill);
+
+    const frequency=document.createElement('p');
+    frequency.textContent='Update frequency: '+(item.frequency||'Weekly');
+
+    const reflection=document.createElement('p');
+    reflection.textContent=item.reflection||'No reflection added.';
+    reflection.style.whiteSpace='pre-wrap';
+
+    const actions=document.createElement('div');
+    actions.className='quality-actions';
+
+    const edit=document.createElement('button');
+    edit.className='btn';
+    edit.textContent='Edit / Update';
+    edit.onclick=()=>editGrowth(item.id);
+
+    const history=document.createElement('button');
+    history.className='btn';
+    history.textContent='View History';
+    history.onclick=()=>showGrowthHistory(item.id);
+
+    const del=document.createElement('button');
+    del.className='btn btn-danger';
+    del.textContent='Delete';
+    del.onclick=()=>deleteGrowth(item.id);
+
+    actions.append(edit,history,del);
+    card.append(top,track,frequency,reflection,actions);
+    box.append(card);
+  });
+
+  document.getElementById('dashQualities').textContent=total;
+  renderDashboardGrowth();
+}
+
+async function saveGrowth(){
+  if(!dbReady){
+    showStatus('growthStatus','Local database is not ready.');
+    return;
+  }
+
+  const id=document.getElementById('qualityId').value||createId();
+  const quality=document.getElementById('qualityName').value.trim();
+  const input=document.getElementById('qualityPercentage').value;
+  const percentage=Number(input);
+  const frequency=document.getElementById('qualityFrequency').value;
+  const reflection=document.getElementById('qualityReflection').value;
+
+  if(!quality){
+    showStatus('growthStatus','Please enter a quality name.');
+    return;
+  }
+
+  if(input===''||!Number.isFinite(percentage)||percentage<0||percentage>100){
+    showStatus('growthStatus','Enter a percentage from 0 to 100.');
+    return;
+  }
+
+  const now=new Date().toISOString();
+  const existing=qualities.find(item=>String(item.id)===String(id));
+
+  const data={
+    id,
+    quality,
+    percentage,
+    frequency,
+    reflection,
+    created:existing?.created||now,
+    updated:now
+  };
+
+  try{
+    await dbPut('qualities',data);
+
+    await dbPut('qualityHistory',{
+      id:createId(),
+      qualityId:id,
+      quality,
+      percentage,
+      frequency,
+      reflection,
+      updated:now
+    });
+
+    await loadAllLocalData();
+    renderGrowth();
+    updateDashboard();
+    clearGrowthForm();
+
+    showStatus('growthStatus','Your update and history have been saved on this device.');
+
+  }catch(error){
+    showStatus('growthStatus','Unable to save: '+error.message);
+  }
+}
+
+function editGrowth(id){
+  const item=qualities.find(q=>String(q.id)===String(id));
+  if(!item)return;
+
+  document.getElementById('qualityId').value=item.id;
+  document.getElementById('qualityName').value=item.quality||'';
+  document.getElementById('qualityPercentage').value=item.percentage;
+  document.getElementById('qualityFrequency').value=item.frequency||'Weekly';
+  document.getElementById('qualityReflection').value=item.reflection||'';
+  document.getElementById('growthFormTitle').textContent='Update Quality';
+
+  document.getElementById('qualityName').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+async function deleteGrowth(id){
+  const item=qualities.find(q=>String(q.id)===String(id));
+  if(!item)return;
+
+  const confirmed=await showAppConfirm(
+    'Delete "'+item.quality+'" and all its progress history?\n\nThis action cannot be undone.',
+    'Delete Quality',
+    'Delete'
+  );
+
+  if(!confirmed)return;
+
+  try{
+    await deleteLocalRecord('qualities',id);
+
+    const relatedHistory=qualityHistory.filter(
+      entry=>String(entry.qualityId)===String(id)
+    );
+
+    for(const entry of relatedHistory){
+      await deleteLocalRecord('qualityHistory',entry.id);
+    }
+
+    if(String(document.getElementById('qualityId').value)===String(id)){
+      clearGrowthForm();
+    }
+
+    await loadAllLocalData();
+
+    renderGrowth();
+    updateDashboard();
+    document.getElementById('growthHistory').innerHTML=
+      '<div class="empty">Choose a quality and select View History.</div>';
+
+    showStatus(
+      'growthStatus',
+      'Quality and its progress history deleted successfully.'
+    );
+
+  }catch(error){
+    console.error(error);
+    showStatus(
+      'growthStatus',
+      'Unable to delete quality: '+error.message
+    );
+  }
+}
+
+function clearGrowthForm(){
+  document.getElementById('qualityId').value='';
+  document.getElementById('qualityName').value='';
+  document.getElementById('qualityPercentage').value='';
+  document.getElementById('qualityFrequency').value='Weekly';
+  document.getElementById('qualityReflection').value='';
+  document.getElementById('growthFormTitle').textContent='Add a Quality';
+
+  showStatus('growthStatus','');
+}
+
+async function showGrowthHistory(id){
+  const box=document.getElementById('growthHistory');
+  box.innerHTML='<div class="empty">Loading history...</div>';
+
+  try{
+    const history=(await dbGetAll('qualityHistory'))
+      .filter(item=>String(item.qualityId)===String(id))
+      .sort((a,b)=>new Date(b.updated)-new Date(a.updated));
+
+    box.innerHTML='';
+
+    if(!history.length){
+      box.innerHTML='<div class="empty">No history entries found.</div>';
+      return;
+    }
+
+    history.forEach(item=>{
+      const entry=document.createElement('div');
+      entry.className='history-item';
+
+      const title=document.createElement('strong');
+      title.textContent=item.percentage+'% • '+item.quality;
+
+      const date=document.createElement('p');
+      date.textContent=formatDate(item.updated)+' • '+item.frequency;
+
+      const reflection=document.createElement('p');
+      reflection.textContent=item.reflection||'No reflection recorded.';
+      reflection.style.whiteSpace='pre-wrap';
+
+      entry.append(title,date,reflection);
+      box.append(entry);
+    });
+
+  }catch(error){
+    box.textContent='Unable to load history: '+error.message;
+  }
+}
+
+function renderDashboardGrowth(){
+  const box=document.getElementById('dashboardGrowth');
+  if(!box)return;
+
+  box.innerHTML='';
+
+  if(!qualities.length){
+    box.innerHTML='<div class="empty">Add a quality in Personal Growth to see your overview here.</div>';
+    return;
+  }
+
+  qualities.forEach(item=>{
+    const row=document.createElement('div');
+    row.className='growth-row';
+
+    const top=document.createElement('div');
+    top.className='growth-row-top';
+
+    const name=document.createElement('span');
+    name.textContent=item.quality;
+
+    const percent=document.createElement('span');
+    percent.className='growth-percent';
+    percent.textContent=Number(item.percentage)+'%';
+
+    top.append(name,percent);
+
+    const track=document.createElement('div');
+    track.className='progress-track';
+
+    const fill=document.createElement('div');
+    fill.className='progress-fill';
+    fill.style.width=Math.max(0,Math.min(100,Number(item.percentage)))+'%';
+
+    track.append(fill);
+    row.append(top,track);
+    box.append(row);
+  });
+}
+
+/* AUTOMATIC DAILY TEXT CACHE: INDEXEDDB */
+
+function getSelectedDailyTextLanguage(){
+  const selector=document.getElementById('dailyTextLanguage');
+  return selector?selector.value:'tl';
+}
+
+async function saveAutomaticDailyTextCache(language,result){
+  if(!dbReady||!result)return;
+
+  const record={
+    language,
+    result,
+    savedAt:new Date().toISOString()
+  };
+
+  await dbPut('dailyTextCache',record);
+}
+
+async function getAutomaticDailyTextCache(language){
+  if(!dbReady)return null;
+
+  const record=await dbGet('dailyTextCache',language);
+  return record&&record.result?record.result:null;
+}
+
+function displayAutomaticDailyText(result,isCached){
+  if(!result)return;
+
+  automaticDailyText=result;
+
+  document.getElementById('autoDailyDate').textContent=
+    (result.dateLabel||result.date||'')+(isCached?' • Cached copy':'');
+
+  document.getElementById('autoDailyVerse').textContent=result.verse||'';
+  document.getElementById('autoDailyReference').textContent=result.reference||'';
+  document.getElementById('autoDailyCommentary').textContent=result.commentary||'';
+
+  document.getElementById('autoDailySource').href=
+    result.sourceUrl||'https://wol.jw.org/tl/';
+
+  updateDashboardDailyWidget(result,isCached);
+}
+
+function updateDashboardDailyWidget(result,isCached){
+  if(!result)return;
+
+  const date=document.getElementById('dashboardDailyDate');
+  const verse=document.getElementById('dashboardDailyVerse');
+  const reference=document.getElementById('dashboardDailyReference');
+  const commentary=document.getElementById('dashboardDailyCommentary');
+  const language=document.getElementById('dashboardDailyLanguage');
+  const status=document.getElementById('dashboardDailyStatus');
+
+  if(date)date.textContent=(result.dateLabel||result.date||'')+(isCached?' • Offline copy':'');
+  if(verse)verse.textContent=result.verse||'Daily Text is not available.';
+  if(reference)reference.textContent=result.reference||'';
+  if(commentary)commentary.textContent=result.commentary||'';
+  if(language)language.textContent=result.languageName||getDailyTextLanguageName(getSelectedDailyTextLanguage());
+  if(status)status.textContent=isCached?'Showing the last saved copy on this device.':'';
+}
+
+function getDailyTextLanguageName(language){
+  return ({tl:'Tagalog',ilo:'Iloko',en:'English'})[language]||'Daily Text';
+}
+
+function openDashboardDailyText(){
+  showPage('daily');
+  useAutomaticDailyText();
+}
+
+function refreshDashboardDailyText(){
+  const status=document.getElementById('dashboardDailyStatus');
+  if(status)status.textContent='Refreshing Daily Text...';
+  loadAutomaticDailyText(getSelectedDailyTextLanguage());
+}
+
+async function changeDailyTextLanguage(){  const language=getSelectedDailyTextLanguage();
+
+  localStorage.setItem('studyRoomDailyTextLanguage',language);
+
+  automaticDailyText=null;
+
+  await loadAutomaticDailyText(language);
+}
+
+async function loadAutomaticDailyText(language){
+  const verseBox=document.getElementById('autoDailyVerse');
+  const dateBox=document.getElementById('autoDailyDate');
+  const referenceBox=document.getElementById('autoDailyReference');
+  const commentaryBox=document.getElementById('autoDailyCommentary');
+
+  if(!verseBox||!dateBox)return;
+
+  language=language||getSelectedDailyTextLanguage()||'tl';
+  const requestNumber=++dailyTextRequestNumber;
+  let cached=null;
+
+  try{
+    cached=await getAutomaticDailyTextCache(language);
+  }catch(error){
+    console.error('Unable to read Daily Text cache:',error);
+  }
+
+  if(requestNumber!==dailyTextRequestNumber)return;
+
+  dateBox.textContent='Fetching today’s Daily Text...';
+  verseBox.textContent='Please wait...';
+  referenceBox.textContent='';
+  commentaryBox.textContent='';
+  showStatus('autoDailyStatus','');
+
+  try{
+    const result=await requestDailyTextFromAppsScript(language);
+
+    if(requestNumber!==dailyTextRequestNumber)return;
+
+    if(!result||!result.verse){
+      throw new Error('No Daily Text was returned.');
+    }
+
+    displayAutomaticDailyText(result,false);
+
+    try{
+      await saveAutomaticDailyTextCache(language,result);
+      showStatus('autoDailyStatus','Daily Text loaded and cached on this device in '+(result.languageName||language)+'.');
+    }catch(cacheError){
+      console.error('Unable to save Daily Text cache:',cacheError);
+      showStatus('autoDailyStatus','Daily Text loaded, but the local cache could not be saved.');
+    }
+
+  }catch(error){
+    if(requestNumber!==dailyTextRequestNumber)return;
+
+    if(cached){
+      displayAutomaticDailyText(cached,true);
+      showStatus('autoDailyStatus','Unable to refresh. Showing the last saved Daily Text.');
+      return;
+    }
+
+    dateBox.textContent='Daily Text unavailable';
+    verseBox.textContent='Unable to retrieve today’s Daily Text automatically.';
+    referenceBox.textContent='';
+    commentaryBox.textContent='';
+    showStatus('autoDailyStatus','Error: '+(error&&error.message?error.message:'Unable to connect to the Daily Text service.'));
+  }
+}
+
+function requestDailyTextFromAppsScript(language){
+  return new Promise((resolve,reject)=>{
+    if(!isAppsScriptAvailable()){
+      reject(new Error('This Apps Script connection is unavailable. Please open the journal from its Apps Script web app URL.'));
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(result=>{
+        if(!result||!result.verse){
+          reject(new Error('No Daily Text was returned by Apps Script.'));
+          return;
+        }
+        resolve(result);
+      })
+      .withFailureHandler(error=>{
+        reject(new Error(error&&error.message?error.message:'Unable to load Daily Text from Apps Script.'));
+      })
+      .getAutomaticDailyText(language);
+  });
+}
+function useAutomaticDailyText(){
+  if(!automaticDailyText){
+    showStatus('autoDailyStatus','Please wait for the Daily Text to load.');
+    return;
+  }
+
+  document.getElementById('dailyDate').value=
+    automaticDailyText.date||getLocalDateString();
+
+  document.getElementById('dailyVerse').value=automaticDailyText.verse||'';
+  document.getElementById('dailyRef').value=automaticDailyText.reference||'';
+  document.getElementById('dailyExplanation').value=automaticDailyText.commentary||'';
+
+  document.getElementById('dailyReflection').focus();
+
+  showStatus('dailyStatus','Scripture and reference added. You can now write your personal reflection.');
+
+  document.getElementById('dailyFormTitle').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* DAILY TEXT PERSONAL ENTRIES */
+
+async function loadDailyEntries(){
+  try{
+    dailyEntries=sortNewest(await dbGetAll('dailyEntries'));
+    renderDailyEntries();
+
+    showStatus(
+      'dailyStatus',
+      dailyEntries.length+' saved entr'+(dailyEntries.length===1?'y':'ies')+' on this device.'
+    );
+
+  }catch(error){
+    showStatus('dailyStatus','Unable to load local entries: '+error.message);
+  }
+}
+
+async function saveDailyText(){
+  if(!dbReady){
+    showStatus('dailyStatus','Local database is not ready.');
+    return;
+  }
+
+  const id=document.getElementById('dailyId').value||createId();
+  const date=document.getElementById('dailyDate').value;
+  const verse=document.getElementById('dailyVerse').value.trim();
+  const reference=document.getElementById('dailyRef').value.trim();
+  const explanation=document.getElementById('dailyExplanation').value.trim();
+  const relatedScriptures=document.getElementById('dailyRelated').value.trim();
+  const reflection=document.getElementById('dailyReflection').value.trim();
+
+  if(!date){
+    showStatus('dailyStatus','Please select a date.');
+    return;
+  }
+
+  if(!verse&&!reference){    showStatus('dailyStatus','Please enter the Daily Text or Bible reference.');
+    return;
+  }
+
+  const existing=dailyEntries.find(item=>String(item.id)===String(id));
+
+  const data={
+    id,date,verse,reference,explanation,relatedScriptures,reflection,
+    created:existing?.created||new Date().toISOString(),
+    updated:new Date().toISOString()
+  };
+
+  const button=document.getElementById('dailySaveButton');
+  button.disabled=true;
+  button.textContent='Saving...';
+
+  showStatus('dailyStatus','Saving your entry on this device...');
+
+  try{
+    await dbPut('dailyEntries',data);
+    await loadDailyEntries();
+
+    button.disabled=false;
+    button.textContent='Save Entry';
+
+    showStatus('dailyStatus','Daily Text entry saved on this device.');
+
+    clearDailyForm(false);
+
+  }catch(error){
+    button.disabled=false;
+    button.textContent='Save Entry';
+
+    showStatus('dailyStatus','Unable to save: '+error.message);
+  }
+}
+
+function clearDailyForm(showMessage=true){
+  document.getElementById('dailyId').value='';
+  document.getElementById('dailyDate').value=getLocalDateString();
+  document.getElementById('dailyVerse').value='';
+  document.getElementById('dailyRef').value='';
+  document.getElementById('dailyExplanation').value='';
+  document.getElementById('dailyRelated').value='';
+  document.getElementById('dailyReflection').value='';
+
+  document.getElementById('dailyFormTitle').textContent='Save a Daily Text Entry';
+  document.getElementById('dailySaveButton').textContent='Save Entry';
+  document.getElementById('dailyDeleteButton').style.display='none';
+
+  if(showMessage)showStatus('dailyStatus','');
+}
+
+function renderDailyEntries(){
+  const box=document.getElementById('dailyList');
+  if(!box)return;
+
+  const search=(document.getElementById('dailySearch')?.value||'').toLowerCase().trim();
+
+  const filtered=dailyEntries.filter(item=>{
+    const text=[
+      item.date,item.verse,item.reference,item.explanation,
+      item.relatedScriptures,item.reflection
+    ].join(' ').toLowerCase();
+
+    return text.includes(search);
+  });
+
+  box.innerHTML='';
+
+  if(!dailyEntries.length){
+    box.innerHTML='<div class="empty">No Daily Text entries saved yet. Add your first entry above.</div>';
+
+    document.getElementById('dailyDisplay').textContent=
+      'Your daily text will appear here after you save an entry.';
+
+    document.getElementById('dailyReference').textContent='';
+    return;
+  }
+
+  if(!filtered.length){
+    box.innerHTML='<div class="empty">No entries match your search.</div>';
+    return;
+  }
+
+  displayDailyEntry(filtered[0]);
+
+  filtered.forEach(entry=>{
+    const card=document.createElement('div');
+    card.className='note-item';
+
+    const title=document.createElement('h3');
+    title.textContent=entry.reference||'Daily Text';
+
+    const meta=document.createElement('div');
+    meta.className='note-meta';
+    meta.textContent=formatDate(entry.date);
+
+    const verse=document.createElement('p');
+    verse.className='note-preview';
+    verse.textContent=entry.verse||'';
+
+    const explanation=document.createElement('p');
+    explanation.className='note-preview';
+    explanation.textContent=entry.explanation||'';
+
+    const reflection=document.createElement('p');
+    reflection.className='note-preview';
+    reflection.textContent=entry.reflection||'';
+
+    const actions=document.createElement('div');
+    actions.className='daily-entry-actions';
+
+    const view=document.createElement('button');
+    view.className='btn';
+    view.textContent='View';
+    view.onclick=()=>displayDailyEntry(entry);
+
+    const edit=document.createElement('button');
+    edit.className='btn';
+    edit.textContent='Edit';
+    edit.onclick=()=>editDailyEntry(entry.id);
+
+    const del=document.createElement('button');
+    del.className='btn btn-danger';
+    del.textContent='Delete';
+    del.onclick=()=>deleteDailyEntry(entry.id);
+
+    actions.append(view,edit,del);
+    card.append(title,meta,verse,explanation,reflection,actions);
+    box.append(card);
+  });
+}
+
+function displayDailyEntry(entry){
+  if(!entry)return;
+
+  const parts=[];
+
+  if(entry.verse)parts.push(entry.verse);
+  if(entry.explanation)parts.push('Explanation\n'+entry.explanation);
+  if(entry.relatedScriptures)parts.push('Related Scriptures\n'+entry.relatedScriptures);
+  if(entry.reflection)parts.push('Personal Reflection\n'+entry.reflection);
+
+  document.getElementById('dailyDisplay').textContent=
+    parts.join('\n\n')||'No text has been entered.';
+
+  document.getElementById('dailyReference').textContent=
+    [entry.reference,formatDate(entry.date)].filter(Boolean).join(' • ');
+}
+function editDailyEntry(id){
+  const entry=dailyEntries.find(item=>String(item.id)===String(id));
+  if(!entry)return;
+
+  document.getElementById('dailyId').value=entry.id;
+  document.getElementById('dailyDate').value=normalizeDate(entry.date);
+  document.getElementById('dailyVerse').value=entry.verse||'';
+  document.getElementById('dailyRef').value=entry.reference||'';
+  document.getElementById('dailyExplanation').value=entry.explanation||'';
+  document.getElementById('dailyRelated').value=entry.relatedScriptures||'';
+  document.getElementById('dailyReflection').value=entry.reflection||'';
+
+  document.getElementById('dailyFormTitle').textContent='Edit Daily Text Entry';
+  document.getElementById('dailySaveButton').textContent='Update Entry';
+  document.getElementById('dailyDeleteButton').style.display='inline-block';
+
+  displayDailyEntry(entry);
+
+  document.getElementById('dailyFormTitle').scrollIntoView({behavior:'smooth',block:'center'});
+
+  showStatus('dailyStatus','Editing entry for '+formatDate(entry.date)+'.');
+}
+
+async function deleteDailyEntry(id){
+  if(!id)id=document.getElementById('dailyId').value;
+
+  if(!id){
+    showStatus('dailyStatus','Select an entry first.');
+    return;
+  }
+
+  if(!confirm('Are you sure you want to delete this Daily Text entry?'))return;
+
+  try{
+    await deleteLocalRecord('dailyEntries',id);
+
+    if(String(document.getElementById('dailyId').value)===String(id)){
+      clearDailyForm(false);
+    }
+
+    await loadDailyEntries();
+
+    showStatus('dailyStatus','Entry deleted from this device.');
+
+  }catch(error){
+    showStatus('dailyStatus','Unable to delete: '+error.message);
+  }
+}
+
+function findDailyByDate(){
+  const date=document.getElementById('dailySearchDate').value;
+
+  if(!date){
+    showStatus('dailyStatus','Please select a date to find.');
+    return;
+  }
+
+  const entry=dailyEntries.find(item=>normalizeDate(item.date)===date);
+
+  if(!entry){
+    showStatus('dailyStatus','No saved entry found for '+formatDate(date)+'.');
+    return;
+  }
+
+  displayDailyEntry(entry);
+  editDailyEntry(entry.id);
+}
+
+/* DATE HELPERS */
+
+function normalizeDate(value){
+  if(!value)return '';
+
+  if(typeof value==='string'){
+    const match=value.match(/^(\d{4}-\d{2}-\d{2})/);
+    if(match)return match[1];
+  }
+
+  const date=new Date(value);
+
+  if(isNaN(date.getTime()))return String(value).slice(0,10);
+
+  return date.getFullYear()+'-'+
+    String(date.getMonth()+1).padStart(2,'0')+'-'+
+    String(date.getDate()).padStart(2,'0');
+}
+
+/* DASHBOARD */
+
+function updateDashboard(){
+  document.getElementById('dashNotes').textContent=notes.length;
+  document.getElementById('dashBookmarks').textContent=bookmarks.length;
+  document.getElementById('dashQualities').textContent=qualities.length;
+
+  renderDashboardGrowth();
+
+  const recent=document.getElementById('recentNotes');
+  if(!recent)return;
+
+  recent.innerHTML='';
+
+  if(!notes.length){
+    recent.innerHTML='<div class="empty">Your recent notes will appear here.</div>';
+    return;
+  }
+
+  notes.slice(0,3).forEach(note=>recent.appendChild(createNoteCard(note)));
+}
+
+/* UTILITIES */
+
+function createId(){
+  if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+
+  return 'sr-'+Date.now()+'-'+Math.random().toString(16).slice(2);
+}
+
+function getLocalDateString(){
+  const date=new Date();
+
+  return date.getFullYear()+'-'+
+    String(date.getMonth()+1).padStart(2,'0')+'-'+
+    String(date.getDate()).padStart(2,'0');
+}
+
+function formatDate(value){
+  if(!value)return '';
+
+  const normalized=normalizeDate(value);
+  const date=new Date(normalized+'T12:00:00');
+
+  if(isNaN(date.getTime()))return String(value);
+
+  return date.toLocaleDateString(undefined,{
+    year:'numeric',
+    month:'short',
+    day:'numeric'
+  });
+}
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#039;'
+  })[char]);
+}
+/* EXPORT LOCAL BACKUP */
+
+async function exportNotes(){
+  if(!dbReady){
+    showStatus('backupStatus','Local database is not ready yet.');
+    return;
+  }
+
+  try{
+    await loadAllLocalData();
+
+    const data={
+      app:'THE STUDY ROOM',
+      backupVersion:4,
+      exportedAt:new Date().toISOString(),
+      notes,
+      qualities,
+      qualityHistory,
+      bookmarks,
+      dailyEntries,
+      characterStudies,
+      syncDeletions:await dbGetAll('syncDeletions')
+    };
+
+    const blob=new Blob(
+      [JSON.stringify(data,null,2)],
+      {type:'application/json'}
+    );
+
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+
+    link.href=url;
+    link.download='THE-STUDY-ROOM-backup-'+getLocalDateString()+'.json';
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+    showStatus('backupStatus','Backup file created successfully.');
+
+  }catch(error){
+    console.error(error);
+    showStatus('backupStatus','Unable to create backup: '+error.message);
+  }
+}
+
+/* IMPORT / RESTORE LOCAL BACKUP */
+
+function validateBackupData(data){
+  if(!data||typeof data!=='object'||Array.isArray(data)){
+    throw new Error('The selected file does not contain a valid backup object.');
+  }
+
+  if(data.app!=='THE STUDY ROOM'){
+    throw new Error('This file is not a THE STUDY ROOM backup.');
+  }
+
+  if(![2,3,4].includes(data.backupVersion)){
+    throw new Error('Unsupported backup version. Please select a version 2, 3, or 4 backup file.');
+  }
+
+  const requiredStores=[
+    'notes',
+    'qualities',
+    'qualityHistory',
+    'bookmarks',
+    'dailyEntries'
+  ];
+
+  if(data.backupVersion>=3){
+    if(!Array.isArray(data.characterStudies)){
+      throw new Error('The backup is missing valid character study data.');
+    }
+    requiredStores.push('characterStudies');
+  }else if(Array.isArray(data.characterStudies)){
+    requiredStores.push('characterStudies');
+  }
+
+  if(data.backupVersion>=4){
+    if(!Array.isArray(data.syncDeletions)){
+      throw new Error('The backup is missing valid sync deletion data.');
+    }
+    requiredStores.push('syncDeletions');
+  }
+
+  requiredStores.forEach(storeName=>{
+    if(!Array.isArray(data[storeName])){
+      throw new Error('The backup is missing valid "'+storeName+'" data.');
+    }
+
+    data[storeName].forEach((record,index)=>{
+      if(
+        !record||
+        typeof record!=='object'||
+        Array.isArray(record)||
+        record.id===undefined||
+        record.id===null
+      ){
+        throw new Error(
+          'Invalid record found in "'+storeName+'" at item '+(index+1)+'.'
+        );
+      }
+    });
+  });
+
+  return requiredStores;
+}
+
+function mergeLocalDataFromBackup(data,storeNames){
+  return new Promise((resolve,reject)=>{
+    if(!db){
+      reject(new Error('Local database is not ready.'));
+      return;
+    }
+
+    let transaction;
+    const result={added:0,kept:0};
+
+    try{
+      transaction=db.transaction(storeNames,'readwrite');
+
+      storeNames.forEach(storeName=>{
+        const store=transaction.objectStore(storeName);
+
+        data[storeName].forEach(record=>{
+          const checkRequest=store.get(record.id);
+
+          checkRequest.onsuccess=()=>{
+            if(checkRequest.result===undefined){
+              store.add(record);
+              result.added++;
+            }else{
+              result.kept++;
+            }
+          };
+        });
+      });
+
+    }catch(error){
+      try{
+        if(transaction)transaction.abort();
+      }catch(abortError){
+        console.error(abortError);
+      }
+
+      reject(error);
+      return;
+    }
+
+    transaction.oncomplete=()=>{
+      resolve(result);
+    };
+
+    transaction.onerror=()=>{
+      reject(
+        transaction.error||
+        new Error('The merge import transaction failed.')
+      );
+    };
+
+    transaction.onabort=()=>{
+      reject(
+        transaction.error||
+        new Error('The merge import transaction was cancelled.')
+      );
+    };
+  });
+}
+
+function readBackupFile(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const parsed=JSON.parse(reader.result);
+        resolve(parsed);
+      }catch(error){
+        reject(new Error('The selected file is not valid JSON.'));
+      }
+    };
+
+    reader.onerror=()=>{
+      reject(new Error('Unable to read the selected backup file.'));
+    };
+
+    reader.onabort=()=>{
+      reject(new Error('Reading the backup file was cancelled.'));
+    };
+
+    reader.readAsText(file);
+  });
+}
+
+async function importBackup(event){
+  const input=event.target;
+  const file=input.files&&input.files[0];
+
+  if(!file){
+    return;
+  }
+
+  if(!dbReady){
+    showStatus('restoreStatus','Local database is not ready yet.');
+    input.value='';
+    return;
+  }
+
+  if(!file.name.toLowerCase().endsWith('.json')){
+    showStatus('restoreStatus','Please select a JSON backup file.');
+    input.value='';
+    return;
+  }
+
+  const importButton=document.getElementById('importBackupButton');
+
+  importButton.disabled=true;
+  importButton.textContent='Checking Backup...';
+  showStatus('restoreStatus','Reading and checking your backup file...');
+
+  try{
+    const backupData=await readBackupFile(file);
+    const storeNames=validateBackupData(backupData);
+
+    const summary=
+      'The backup file is valid.\n\n'+
+      'Notes: '+backupData.notes.length+'\n'+
+      'Qualities: '+backupData.qualities.length+'\n'+
+      'Progress history: '+backupData.qualityHistory.length+'\n'+
+      'Bookmarks: '+backupData.bookmarks.length+'\n'+
+      'Daily Text entries: '+backupData.dailyEntries.length+'\n'+
+      'Bible Character Studies: '+(backupData.characterStudies||[]).length+
+      '\n\nMERGE IMPORT will add records from this backup.'+
+      '\nYour existing records on this device will be kept.'+
+      '\nIf the same record ID exists in both places, the current device record will be kept.';
+
+    const confirmed=await showAppConfirm(
+      summary,
+      'Confirm Backup Merge',
+      'Merge Import'
+    );
+
+    if(!confirmed){
+      showStatus('restoreStatus','Import cancelled. Your existing records were not changed.');
+      return;
+    }
+
+    importButton.textContent='Merging...';
+    showStatus('restoreStatus','Adding backup records while keeping existing records. Please wait...');
+
+    const mergeResult=await mergeLocalDataFromBackup(backupData,storeNames);
+
+    await loadAllLocalData();
+
+    clearEditor();
+    clearGrowthForm();
+    clearDailyForm(false);
+
+    document.getElementById('growthHistory').innerHTML=
+      '<div class="empty">Choose a quality and select View History.</div>';
+
+    renderNotes();
+    renderGrowth();
+    renderDailyEntries();
+    renderBookmarks();
+    renderCharacterStudies();
+    updateDashboard();
+
+    updateStorageStatus('Local database ready');
+
+    showStatus(
+      'restoreStatus',
+      'Backup merged successfully! Added '+mergeResult.added+' records. Kept '+mergeResult.kept+' existing records.'
+    );
+
+  }catch(error){
+    console.error('Backup restore error:',error);
+
+    showStatus(
+      'restoreStatus',
+      'Restore failed. Your existing records have not been intentionally replaced. Details: '+error.message
+    );
+
+  }finally{
+    importButton.disabled=false;
+    importButton.textContent='Import / Restore Backup';
+
+    input.value='';
+  }
+}
+
+
+
+
+/* TESTER FEEDBACK */
+function buildAppFeedback(){
+  const type=document.getElementById("feedbackType").value;
+  const title=document.getElementById("feedbackTitle").value.trim();
+  const details=document.getElementById("feedbackDetails").value.trim();
+  const steps=document.getElementById("feedbackSteps").value.trim();
+  if(!title&&!details){
+    showStatus("feedbackStatus","Please enter a title or describe your feedback first.");
+    return "";
+  }
+  return [
+    "THE STUDY ROOM - "+type,
+    "Title: "+(title||"(not provided)"),
+    "",
+    "Details:",
+    details||"(not provided)",
+    "",
+    "Steps to reproduce:",
+    steps||"(not provided)",
+    "",
+    "App: https://sandwich-studio.github.io/the-study-room/",
+    "Date: "+new Date().toLocaleString(),
+    "Device / Browser: "+(navigator.userAgent||"Not available")
+  ].join("\n");
+}
+async function shareAppFeedback(){
+  const report=buildAppFeedback();
+  if(!report)return;
+  try{
+    if(navigator.share){
+      await navigator.share({title:"THE STUDY ROOM Feedback",text:report});
+      showStatus("feedbackStatus","Share menu opened. Thank you for helping test the app!");
+      return;
+    }
+  }catch(error){
+    if(error&&error.name==="AbortError")return;
+    console.warn("Native share unavailable:",error);
+  }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(report);
+      showStatus("feedbackStatus","Feedback copied. Paste it into your preferred message app and send it to the app owner.");
+      return;
+    }
+  }catch(error){console.warn("Clipboard API unavailable:",error);}
+  const helper=document.createElement("textarea");
+  helper.value=report;
+  helper.style.position="fixed";
+  helper.style.opacity="0";
+  document.body.appendChild(helper);
+  helper.select();
+  let copied=false;
+  try{copied=document.execCommand("copy");}catch(error){}
+  helper.remove();
+  showStatus("feedbackStatus",copied?
+    "Feedback copied. Paste it into your preferred message app and send it to the app owner.":
+    "Unable to open sharing or copy automatically. Please select and copy your feedback manually.");
+}
+function clearAppFeedback(){
+  ["feedbackTitle","feedbackDetails","feedbackSteps"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("feedbackType").value="Bug Report";
+  showStatus("feedbackStatus","Feedback form cleared.");
+}
+
+/* TEXT SIZE SETTINGS */
+function applyTextSize(value){
+  const size=Math.min(140,Math.max(85,Number(value)||100));
+  document.documentElement.style.setProperty("--study-text-scale",String(size/100));
+  const slider=document.getElementById("studyTextSize");
+  const output=document.getElementById("studyTextSizeValue");
+  if(slider)slider.value=String(size);
+  if(output)output.textContent=size+"%";
+}
+function previewTextSize(value){applyTextSize(value);}
+function saveTextSize(){
+  const slider=document.getElementById("studyTextSize");
+  const value=slider?slider.value:100;
+  localStorage.setItem("studyRoomTextSize",String(value));
+  applyTextSize(value);
+  showStatus("textSizeStatus","Text size saved on this device.");
+}
+function loadTextSize(){
+  applyTextSize(localStorage.getItem("studyRoomTextSize")||100);
+}
+function resetTextSize(){
+  applyTextSize(100);
+  localStorage.setItem("studyRoomTextSize","100");
+  showStatus("textSizeStatus","Default text size restored.");
+}
+
+/* THEME CUSTOMIZATION */
+const defaultStudyTheme={
+  bg:"#F3EBDD",sidebar:"#E8E0D1",box:"#FFF9F0",text:"#26343A",
+  sidebarText:"#26343A",boxText:"#26343A",accent:"#126B83",
+  bgOpacity:0,sidebarOpacity:0,boxOpacity:0,
+  bgImage:"",sidebarImage:"",boxImage:""
+};
+const studyThemePresets={
+  forest:{...defaultStudyTheme,bg:"#101813",sidebar:"#141f18",box:"#19251e",text:"#eee9dc",sidebarText:"#eee9dc",boxText:"#eee9dc",accent:"#c5a15d",bgOpacity:35,sidebarOpacity:25,boxOpacity:20},
+  tropicalcream:{...defaultStudyTheme},
+  midnight:{...defaultStudyTheme,bg:"#101827",sidebar:"#17243a",box:"#1c2b43",accent:"#8eb8e8",text:"#edf3fb",sidebarText:"#edf3fb",boxText:"#edf3fb"},
+  burgundy:{...defaultStudyTheme,bg:"#24151c",sidebar:"#301b26",box:"#3b202d",accent:"#d9a0ad",text:"#f7eaf0",sidebarText:"#f7eaf0",boxText:"#f7eaf0"},
+  rose:{...defaultStudyTheme,bg:"#3a1f2b",sidebar:"#4a2635",box:"#5b3042",accent:"#e6a0b4",text:"#fff0f4",sidebarText:"#fff0f4",boxText:"#fff0f4",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  dustyrose:{...defaultStudyTheme,bg:"#38252d",sidebar:"#50333f",box:"#62404e",accent:"#d99aae",text:"#f9eef1",sidebarText:"#f9eef1",boxText:"#f9eef1",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  berry:{...defaultStudyTheme,bg:"#321a28",sidebar:"#482337",box:"#5b2b43",accent:"#f08ab2",text:"#fff0f6",sidebarText:"#fff0f6",boxText:"#fff0f6",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  shockingpink:{...defaultStudyTheme,bg:"#30102a",sidebar:"#46133b",box:"#5a1948",accent:"#fc0fc0",text:"#fff0fa",sidebarText:"#fff0fa",boxText:"#fff0fa",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  magenta:{...defaultStudyTheme,bg:"#2a1234",sidebar:"#3d1748",box:"#511d5e",accent:"#ff00ff",text:"#fff0ff",sidebarText:"#fff0ff",boxText:"#fff0ff",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  ultrapink:{...defaultStudyTheme,bg:"#35132f",sidebar:"#4a1b43",box:"#612354",accent:"#ff6fff",text:"#fff0fc",sidebarText:"#fff0fc",boxText:"#fff0fc",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  skyblue:{...defaultStudyTheme,bg:"#172638",sidebar:"#203750",box:"#294763",accent:"#9cc7e8",text:"#eff6fc",sidebarText:"#eff6fc",boxText:"#eff6fc",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  ocean:{...defaultStudyTheme,bg:"#102a3a",sidebar:"#163b50",box:"#1d4a60",accent:"#79c5dd",text:"#edf8fc",sidebarText:"#edf8fc",boxText:"#edf8fc",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  tropicalocean:{...defaultStudyTheme,bg:"#102b3a",sidebar:"#164458",box:"#1c596c",accent:"#36bfd0",text:"#effcff",sidebarText:"#effcff",boxText:"#effcff",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  deepocean:{...defaultStudyTheme,bg:"#071e38",sidebar:"#0b3152",box:"#10466a",accent:"#2c9be8",text:"#edf7ff",sidebarText:"#edf7ff",boxText:"#edf7ff",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  aquamarine:{...defaultStudyTheme,bg:"#10343a",sidebar:"#174a4d",box:"#1e5d5d",accent:"#62d6c7",text:"#effffb",sidebarText:"#effffb",boxText:"#effffb",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  midnightocean:{...defaultStudyTheme,bg:"#0b1c31",sidebar:"#112b45",box:"#183b59",accent:"#6aa9d8",text:"#eff6ff",sidebarText:"#eff6ff",boxText:"#eff6ff",bgOpacity:10,sidebarOpacity:8,boxOpacity:6},
+  royal:{...defaultStudyTheme,bg:"#1d2340",sidebar:"#292f55",box:"#353d6b",accent:"#a9b9ff",text:"#f1f2ff",sidebarText:"#f1f2ff",boxText:"#f1f2ff",bgOpacity:12,sidebarOpacity:10,boxOpacity:8},
+  ivory:{...defaultStudyTheme,bg:"#eee8d8",sidebar:"#ded5c1",box:"#f8f3e8",accent:"#80602e",text:"#29271f",sidebarText:"#29271f",boxText:"#29271f",bgOpacity:10,sidebarOpacity:10,boxOpacity:5}
+};
+let activeStudyTheme={...defaultStudyTheme};
+
+function themeColor(key,value){
+  const map={bg:"--bg",sidebar:"--sidebar",box:"--card",text:"--cream",sidebarText:"--sidebar-text",boxText:"--box-text",accent:"--gold"};
+  if(map[key])document.documentElement.style.setProperty(map[key],value);
+  if(key==="accent")document.documentElement.style.setProperty("--gold-light",value);
+}
+function applyStudyTheme(){
+  const t=activeStudyTheme;
+  Object.keys(t).forEach(k=>{if(typeof t[k]==="string"&&k!=="bgImage"&&k!=="sidebarImage"&&k!=="boxImage")themeColor(k,t[k]);});
+  const root=document.documentElement;
+  const lightBackground=luminance(t.bg)>.45;
+  root.style.setProperty("--card2",lightBackground?"#E8E0D1":"#202d24");
+  root.style.setProperty("--border",lightBackground?"#D6C9B4":"#354333");
+  root.style.setProperty("--muted",lightBackground?"#687574":"#9ba69b");
+  root.style.setProperty("--input",lightBackground?"#FFFCF6":"#111b15");
+  root.style.setProperty("--sidebar-active",lightBackground?"rgba(18,107,131,.12)":"#292d20");
+  root.style.setProperty("--progress-track",lightBackground?"#D9E2DF":"#344239");
+  root.style.setProperty("--green",lightBackground?"#3D8B91":"#718b69");
+  root.style.setProperty("--danger",lightBackground?"#A94F49":"#c87970");
+  root.style.setProperty("--bg-overlay","rgba("+hexRgb(t.bg)+","+((Number(t.bgOpacity)||0)/100)+")");
+  root.style.setProperty("--sidebar-overlay","rgba("+hexRgb(t.sidebar)+","+((Number(t.sidebarOpacity)||0)/100)+")");
+  root.style.setProperty("--box-overlay","rgba("+hexRgb(t.box)+","+((Number(t.boxOpacity)||0)/100)+")");
+  ["bg","sidebar","box"].forEach(k=>{
+    root.style.setProperty("--"+k+"-image",t[k+"Image"]?'url("'+t[k+"Image"]+'")':"none");
+  });
+  syncThemeControls();
+}
+function hexRgb(hex){
+  const h=String(hex||"#000000").replace("#","");
+  const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16);
+  return [(n>>16)&255,(n>>8)&255,n&255].join(",");
+}
+function syncThemeControls(){
+  const t=activeStudyTheme;
+  const ids={themeBgColor:"bg",themeSidebarColor:"sidebar",themeBoxColor:"box",themeTextColor:"text",themeSidebarText:"sidebarText",themeBoxText:"boxText",themeAccentColor:"accent"};
+  Object.keys(ids).forEach(id=>{const el=document.getElementById(id);if(el)el.value=t[ids[id]];});
+  [["themeBgOpacity","bg"],["themeSidebarOpacity","sidebar"],["themeBoxOpacity","box"]].forEach(([id,k])=>{
+    const el=document.getElementById(id);if(el)el.value=t[k+"Opacity"];
+    const label=document.getElementById(id+"Label");if(label)label.textContent=t[k+"Opacity"]+"%";
+  });
+}
+function updateThemeColor(key,value){activeStudyTheme[key]=value;applyStudyTheme();saveTheme(false);}
+function updateThemeOpacity(key,value){
+  activeStudyTheme[key+"Opacity"]=Number(value);
+  applyStudyTheme();
+  saveTheme(false);
+}
+function saveTheme(showMessage=true){
+  try{
+    localStorage.setItem("studyRoomCustomTheme",JSON.stringify(activeStudyTheme));
+    if(showMessage)showStatus("themeStatus","Your theme has been saved on this device.");
+  }catch(error){
+    showStatus("themeStatus","Unable to save theme. Try using a smaller picture.");
+  }
+}
+function loadStudyTheme(){
+  try{
+    const saved=localStorage.getItem("studyRoomCustomTheme");
+    if(saved){
+      const parsed=JSON.parse(saved);
+      const wasOldDefault=parsed.bg==="#101813"&&parsed.sidebar==="#141f18"&&parsed.box==="#19251e"&&parsed.text==="#eee9dc"&&parsed.sidebarText==="#eee9dc"&&parsed.boxText==="#eee9dc"&&parsed.accent==="#c5a15d"&&Number(parsed.bgOpacity)===35&&Number(parsed.sidebarOpacity)===25&&Number(parsed.boxOpacity)===20&&!parsed.bgImage&&!parsed.sidebarImage&&!parsed.boxImage;
+      activeStudyTheme=wasOldDefault?{...defaultStudyTheme}:{...defaultStudyTheme,...parsed};
+    }
+  }catch(error){console.warn("Theme settings could not be loaded:",error);}
+  applyStudyTheme();
+  loadJournalDisplayMode();
+}
+const defaultJournalIdentity={
+  name:"My Spiritual Journal",
+  description:"A Private Space for Bible Study, Reflection & Spiritual Growth",
+  tagline:"Learn • Reflect • Apply • Grow",
+  welcome:"A quiet place to study the Bible, reflect on what you learn, and apply spiritual principles in daily life."
+};
+
+function applyJournalIdentity(identity){
+  const value={...defaultJournalIdentity,...identity};
+  const name=document.getElementById("appBrandName");
+  const tagline=document.getElementById("appBrandTagline");
+  const message=document.getElementById("welcomeMessage");
+  if(name)name.textContent=value.name;
+  if(tagline)tagline.textContent=value.tagline.toUpperCase();
+  if(message)message.textContent=value.welcome;
+  const nameInput=document.getElementById("journalNameInput");
+  const descriptionInput=document.getElementById("journalDescriptionInput");
+  const taglineInput=document.getElementById("journalTaglineInput");
+  const welcomeInput=document.getElementById("journalWelcomeInput");
+  if(nameInput)nameInput.value=value.name;
+  if(descriptionInput)descriptionInput.value=value.description;
+  if(taglineInput)taglineInput.value=value.tagline;
+  if(welcomeInput)welcomeInput.value=value.welcome;
+  document.title=value.name;
+  let descriptionMeta=document.querySelector('meta[name="description"]');
+  if(!descriptionMeta){
+    descriptionMeta=document.createElement("meta");
+    descriptionMeta.name="description";
+    document.head.appendChild(descriptionMeta);
+  }
+  descriptionMeta.content=value.description;
+}
+function loadJournalIdentity(){
+  let identity=defaultJournalIdentity;
+  try{
+    const saved=localStorage.getItem("studyJournalIdentity");
+    if(saved)identity={...defaultJournalIdentity,...JSON.parse(saved)};
+  }catch(error){console.warn("Journal personalization could not be loaded:",error);}
+  applyJournalIdentity(identity);
+}
+function saveJournalIdentity(){
+  const identity={
+    name:(document.getElementById("journalNameInput").value||"").trim()||defaultJournalIdentity.name,
+    description:(document.getElementById("journalDescriptionInput").value||"").trim()||defaultJournalIdentity.description,
+    tagline:(document.getElementById("journalTaglineInput").value||"").trim()||defaultJournalIdentity.tagline,
+    welcome:(document.getElementById("journalWelcomeInput").value||"").trim()||defaultJournalIdentity.welcome
+  };
+  try{
+    localStorage.setItem("studyJournalIdentity",JSON.stringify(identity));
+    applyJournalIdentity(identity);
+    showStatus("journalIdentityStatus","Your journal personalization has been saved on this device.");
+  }catch(error){showStatus("journalIdentityStatus","Unable to save your journal personalization.");}
+}
+function resetJournalIdentity(){
+  try{localStorage.removeItem("studyJournalIdentity");}catch(error){}
+  applyJournalIdentity(defaultJournalIdentity);
+  showStatus("journalIdentityStatus","Default journal name and messages restored.");
+}
+
+function getJournalDisplayMode(){
+  try{return localStorage.getItem("studyJournalDisplayMode")||"light";}catch(error){return "light";}
+}
+function applyJournalDisplayMode(mode){
+  const dark=mode==="dark"||(mode==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  activeStudyTheme={...(dark?studyThemePresets.forest:studyThemePresets.tropicalcream)};
+  applyStudyTheme();
+}
+function loadJournalDisplayMode(){
+  let savedMode=null;
+  try{savedMode=localStorage.getItem("studyRoomDisplayMode");}catch(error){}
+  const mode=savedMode||"light";
+  const select=document.getElementById("displayModeSelect");
+  if(select)select.value=mode;
+  // Preserve an existing custom theme unless the user explicitly selects a display mode.
+  if(savedMode&&["light","dark","system"].includes(savedMode))applyJournalDisplayMode(savedMode);
+  if(window.matchMedia){
+    const media=window.matchMedia("(prefers-color-scheme: dark)");
+    if(media.addEventListener)media.addEventListener("change",()=>{
+      if(getJournalDisplayMode()==="system")applyJournalDisplayMode("system");
+    });
+  }
+}
+function setJournalDisplayMode(mode){
+  if(!["light","dark","system"].includes(mode))return;
+  try{localStorage.setItem("studyRoomDisplayMode",mode);}catch(error){}
+  applyJournalDisplayMode(mode);
+  const messages={light:"Light Mode is now active.",dark:"Dark Mode is now active.",system:"Your device appearance will control the journal theme."};
+  showStatus("displayModeStatus",messages[mode]);
+}
+
+function applyThemePreset(name){
+  const preset=studyThemePresets[name];
+  if(!preset)return;
+  activeStudyTheme={...preset};
+  applyStudyTheme();
+  saveTheme();
+  showStatus("themeStatus",""+name.charAt(0).toUpperCase()+name.slice(1)+" theme applied.");
+}
+function updateThemeImageFromFile(key,file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("Unable to read this picture."));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("This picture could not be opened."));
+      img.onload=()=>{
+        const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        activeStudyTheme[key+"Image"]=canvas.toDataURL("image/jpeg",0.76);
+        applyStudyTheme();saveTheme(false);
+        resolve();
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function uploadThemeImage(key,input){
+  const file=input.files&&input.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){showStatus("themeStatus","Please choose an image file.");input.value="";return;}
+  showStatus("themeStatus","Preparing picture...");
+  try{await updateThemeImageFromFile(key,file);showStatus("themeStatus","Picture applied and saved on this device.");}
+  catch(error){showStatus("themeStatus",error.message);}
+  input.value="";
+}
+function clearThemeImage(key){
+  activeStudyTheme[key+"Image"]="";
+  applyStudyTheme();saveTheme();
+  showStatus("themeStatus","Background picture removed.");
+}
+function luminance(hex){
+  const rgb=hexRgb(hex).split(",").map(Number).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});
+  return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+}
+function autoThemeText(){
+  const bgLum=luminance(activeStudyTheme.bg),boxLum=luminance(activeStudyTheme.box),sideLum=luminance(activeStudyTheme.sidebar);
+  activeStudyTheme.text=bgLum>.45?"#20231f":"#eee9dc";
+  activeStudyTheme.boxText=boxLum>.45?"#20231f":"#eee9dc";
+  activeStudyTheme.sidebarText=sideLum>.45?"#20231f":"#eee9dc";
+  applyStudyTheme();saveTheme();
+  showStatus("themeStatus","Text colors adjusted for better contrast. Check the result and fine-tune if needed.");
+}
+function resetTheme(){
+  activeStudyTheme={...defaultStudyTheme};
+  applyStudyTheme();saveTheme();
+  showStatus("themeStatus","Default Tropical Ocean Blue and Cream theme restored.");
+}
+
+/* START APPLICATION */
+
+initializeApp();
+</script>
+
+<script>
+/* GOOGLE DRIVE DATABASE CONNECTION: MULTI-USER, PRIVATE PER ACCOUNT */
+const STUDY_ROOM_GOOGLE_CLIENT_ID = '1012197928818-5t37frp3iohfp44aibup52qhppmpdb32.apps.googleusercontent.com';
+let STUDY_ROOM_SPREADSHEET_ID = '';
+const STUDY_ROOM_GOOGLE_SCOPES = [
+  'openid',
+  'email',
+  'https://www.googleapis.com/auth/drive.file'
+].join(' ');
+const STUDY_ROOM_DATABASE_TABS = ['NOTES','QUALITIES','QUALITY_HISTORY','BOOKMARKS','DAILY_ENTRIES','BIBLE_CHARACTERS'];
+const STUDY_ROOM_DATABASE_HEADERS = ['ID','UPDATED_AT','DELETED_AT','DATA_JSON'];
+const STUDY_ROOM_DRIVE_APP_PROPERTY = 'studyRoomApp';
+const STUDY_ROOM_DRIVE_APP_VALUE = 'the-study-room';
+
+let studyRoomGoogleTokenClient = null;
+let studyRoomGoogleAccessToken = '';
+let studyRoomGoogleTokenExpiry = 0;
+
+function onStudyRoomGoogleLibraryLoaded(){
+  const button = document.getElementById('cloudConnectButton');
+  if(button){
+    button.disabled = false;
+    button.textContent = 'Connect Google Account';
+  }
+  showStatus('cloudConnectionStatus','Google connection is ready. Tap Connect Google Account to authorize access.');
+}
+
+function connectStudyRoomGoogle(){
+  if(!window.google || !google.accounts || !google.accounts.oauth2){
+    showStatus('cloudConnectionStatus','Google connection is still loading. Please wait a moment and try again.');
+    return;
+  }
+
+  try{
+    if(!studyRoomGoogleTokenClient){
+      studyRoomGoogleTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: STUDY_ROOM_GOOGLE_CLIENT_ID,
+        scope: STUDY_ROOM_GOOGLE_SCOPES,
+        include_granted_scopes: true,
+        callback: handleStudyRoomGoogleToken
+      });
+    }
+
+    showStatus('cloudConnectionStatus','Opening Google authorization. Choose the approved account and review the requested permissions.');
+    studyRoomGoogleTokenClient.requestAccessToken({prompt:'select_account'});
+  }catch(error){
+    console.error('Google authorization could not start:',error);
+    showStatus('cloudConnectionStatus','Unable to start Google authorization: '+(error.message || 'Unknown error'));
+  }
+}
+
+async function handleStudyRoomGoogleToken(response){
+  if(!response || response.error || !response.access_token){
+    studyRoomGoogleAccessToken='';
+    studyRoomGoogleTokenExpiry=0;
+    showStatus('cloudConnectionStatus','Google authorization was not completed. '+(response&&response.error_description?response.error_description:'Please try again.'));
+    return;
+  }
+  studyRoomGoogleAccessToken=response.access_token;
+  studyRoomGoogleTokenExpiry=Date.now()+(Number(response.expires_in)||3600)*1000;
+  const connectButton=document.getElementById('cloudConnectButton');
+  if(connectButton)connectButton.disabled=true;
+  showStatus('cloudConnectionStatus','Verifying your Google account and finding your private database...');
+  try{
+    const userResponse=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}});
+    if(!userResponse.ok)throw new Error('Google could not verify the selected account.');
+    const user=await userResponse.json();
+    const email=String(user.email||'').trim().toLowerCase();
+    if(!email||user.email_verified!==true)throw new Error('Please use a Google account with a verified email address.');
+    const database=await findOrCreateStudyRoomUserDatabase();
+    STUDY_ROOM_SPREADSHEET_ID=database.id;
+    document.getElementById('cloudConnectionBadge').textContent='Google connected';
+    document.getElementById('cloudAccountEmail').textContent=email;
+    document.getElementById('cloudDisconnectButton').disabled=false;
+    if(connectButton){connectButton.disabled=false;connectButton.textContent='Refresh Google Authorization';}
+    showStatus('cloudConnectionStatus',database.created
+      ?'Your private database was created in your Google Drive: '+database.name+'. Only its database tabs and headers were created. No personal records were uploaded.'
+      :'Your private database was found in your Google Drive: '+database.name+'. No records were uploaded or changed.');
+  }catch(error){
+    console.error('Google connection check failed:',error);
+    studyRoomGoogleAccessToken='';studyRoomGoogleTokenExpiry=0;STUDY_ROOM_SPREADSHEET_ID='';
+    document.getElementById('cloudConnectionBadge').textContent='Not connected';
+    document.getElementById('cloudAccountEmail').textContent='';
+    document.getElementById('cloudDisconnectButton').disabled=true;
+    if(connectButton){connectButton.disabled=false;connectButton.textContent='Try Google Connection Again';}
+    showStatus('cloudConnectionStatus','Google connection could not be completed: '+error.message+'\nNo personal records were uploaded.');
+  }
+}
+
+async function findOrCreateStudyRoomUserDatabase(){
+  const headers={Authorization:'Bearer '+studyRoomGoogleAccessToken};
+  const query="appProperties has { key='"+STUDY_ROOM_DRIVE_APP_PROPERTY+"' and value='"+STUDY_ROOM_DRIVE_APP_VALUE+"' } and trashed=false";
+  const listUrl='https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(query)+'&spaces=drive&orderBy=createdTime%20desc&pageSize=20&fields='+encodeURIComponent('files(id,name,mimeType,createdTime)');
+  const listResponse=await fetch(listUrl,{headers});
+  const list=await listResponse.json().catch(()=>({}));
+  if(!listResponse.ok)throw new Error(list.error&&list.error.message?list.error.message:'Unable to search your Google Drive.');
+  const existing=(list.files||[]).filter(file=>file.mimeType==='application/vnd.google-apps.spreadsheet');
+  if(existing.length){
+    const file=existing[0];
+    await verifyStudyRoomDatabase(file.id);
+    return {id:file.id,name:file.name||'THE STUDY ROOM DATABASE',created:false};
+  }
+
+  const createResponse=await fetch('https://www.googleapis.com/drive/v3/files?fields=id,name,mimeType',{
+    method:'POST',headers:{...headers,'Content-Type':'application/json'},
+    body:JSON.stringify({
+      name:'THE STUDY ROOM DATABASE',
+      mimeType:'application/vnd.google-apps.spreadsheet',
+      appProperties:{studyRoomApp:'the-study-room',schemaVersion:'1'}
+    })
+  });
+  const created=await createResponse.json().catch(()=>({}));
+  if(!createResponse.ok||!created.id)throw new Error(created.error&&created.error.message?created.error.message:'Unable to create your private database.');
+  await initializeStudyRoomUserDatabase(created.id);
+  return {id:created.id,name:created.name||'THE STUDY ROOM DATABASE',created:true};
+}
+
+async function initializeStudyRoomUserDatabase(spreadsheetId){
+  const headers={Authorization:'Bearer '+studyRoomGoogleAccessToken};
+  const metaResponse=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(spreadsheetId)+'?fields=spreadsheetId,properties(title),sheets.properties(sheetId,title)',{headers});
+  const meta=await metaResponse.json().catch(()=>({}));
+  if(!metaResponse.ok)throw new Error(meta.error&&meta.error.message?meta.error.message:'Could not inspect the new spreadsheet.');
+  const sheets=(meta.sheets||[]).map(item=>item.properties||{});
+  if(!sheets.length)throw new Error('The new spreadsheet has no default sheet.');
+  const requests=[{updateSheetProperties:{properties:{sheetId:sheets[0].sheetId,title:STUDY_ROOM_DATABASE_TABS[0]},fields:'title'}}];
+  STUDY_ROOM_DATABASE_TABS.slice(1).forEach(title=>requests.push({addSheet:{properties:{title}}}));
+  const structureResponse=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(spreadsheetId)+':batchUpdate',{
+    method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({requests})
+  });
+  const structure=await structureResponse.json().catch(()=>({}));
+  if(!structureResponse.ok)throw new Error(structure.error&&structure.error.message?structure.error.message:'Could not create database tabs.');
+  const data=STUDY_ROOM_DATABASE_TABS.map(tab=>({range:tab+'!A1:D1',majorDimension:'ROWS',values:[STUDY_ROOM_DATABASE_HEADERS]}));
+  const valuesResponse=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(spreadsheetId)+'/values:batchUpdate',{
+    method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({valueInputOption:'RAW',data})
+  });
+  const values=await valuesResponse.json().catch(()=>({}));
+  if(!valuesResponse.ok)throw new Error(values.error&&values.error.message?values.error.message:'Could not write database headers.');
+}
+
+async function verifyStudyRoomDatabase(spreadsheetId){
+  const response=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(spreadsheetId)+'?fields=spreadsheetId,properties(title),sheets.properties(title,sheetId)',{headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}});
+  const meta=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(meta.error&&meta.error.message?meta.error.message:'The app database could not be opened.');
+  const names=(meta.sheets||[]).map(item=>item.properties&&item.properties.title);
+  const missing=STUDY_ROOM_DATABASE_TABS.filter(tab=>!names.includes(tab));
+  if(missing.length)throw new Error('The app database is missing required tabs: '+missing.join(', ')+'. No changes were made.');
+  return meta;
+}
+
+/* READ-ONLY CLOUD DATABASE CHECK
+   This verifies tab names, headers and row counts. It does not write or change data. */
+async function checkStudyRoomCloudDatabase(){
+  const button=document.getElementById('cloudCheckDatabaseButton');
+  if(!STUDY_ROOM_SPREADSHEET_ID){showStatus('cloudConnectionStatus','Connect your Google account first so the app can locate your private database.');return;}
+  if(!studyRoomGoogleAccessToken || Date.now() >= studyRoomGoogleTokenExpiry - 30000){
+    showStatus('cloudConnectionStatus','Please reconnect your approved Google account before checking the database.');
+    return;
+  }
+
+  const expectedTabs=[
+    'NOTES',
+    'QUALITIES',
+    'QUALITY_HISTORY',
+    'BOOKMARKS',
+    'DAILY_ENTRIES',
+    'BIBLE_CHARACTERS'
+  ];
+  const expectedHeaders=['ID','UPDATED_AT','DELETED_AT','DATA_JSON'];
+
+  if(button){button.disabled=true;button.textContent='Checking...';}
+  showStatus('cloudConnectionStatus','Checking database tabs and headers. This is read-only; no records will be uploaded or changed.');
+
+  try{
+    const results=[];
+    for(const tab of expectedTabs){
+      const range=encodeURIComponent(tab+'!A1:D');
+      const response=await fetch(
+        'https://sheets.googleapis.com/v4/spreadsheets/'+
+        encodeURIComponent(STUDY_ROOM_SPREADSHEET_ID)+
+        '/values/'+range,
+        {headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}}
+      );
+      const payload=await response.json().catch(()=>({}));
+      if(!response.ok){
+        throw new Error(payload.error && payload.error.message ? payload.error.message : 'Unable to read the '+tab+' tab.');
+      }
+
+      const rows=Array.isArray(payload.values)?payload.values:[];
+      const headers=(rows[0]||[]).map(value=>String(value||'').trim());
+      const valid=expectedHeaders.every((header,index)=>headers[index]===header);
+      if(!valid){
+        throw new Error('The '+tab+' tab has unexpected column headers. Expected: '+expectedHeaders.join(', ')+'. No changes were made.');
+      }
+      results.push(tab+': '+Math.max(0,rows.length-1)+' rows');
+    }
+
+    showStatus('cloudConnectionStatus','Database check passed. All 6 tabs and headers are correct.\n'+results.join('\n')+'\n\nREAD ONLY: No records were uploaded, edited, or deleted.');
+  }catch(error){
+    console.error('Cloud database read-only check failed:',error);
+    showStatus('cloudConnectionStatus','Database check could not be completed: '+error.message+'\nNo records were changed.');
+  }finally{
+    if(button){button.disabled=false;button.textContent='Check Database (Read Only)';}
+  }
+}
+
+/* READ-ONLY SYNC PREVIEW
+   Compares local IndexedDB records with cloud rows. It never writes to either database. */
+async function previewStudyRoomSync(){
+  const button=document.getElementById('cloudPreviewSyncButton');
+  if(!STUDY_ROOM_SPREADSHEET_ID){showStatus('cloudConnectionStatus','Connect your Google account first so the app can locate your private database.');return;}
+  if(!studyRoomGoogleAccessToken || Date.now() >= studyRoomGoogleTokenExpiry - 30000){
+    showStatus('cloudConnectionStatus','Please reconnect your approved Google account before previewing sync.');
+    return;
+  }
+
+  const tabs=[
+    {tab:'NOTES',store:'notes'},
+    {tab:'QUALITIES',store:'qualities'},
+    {tab:'QUALITY_HISTORY',store:'qualityHistory'},
+    {tab:'BOOKMARKS',store:'bookmarks'},
+    {tab:'DAILY_ENTRIES',store:'dailyEntries'},
+    {tab:'BIBLE_CHARACTERS',store:'characterStudies'}
+  ];
+  if(!dbReady){
+    showStatus('cloudConnectionStatus','Local database is not ready. Please reopen the app and try again.');
+    return;
+  }
+
+  if(button){button.disabled=true;button.textContent='Preparing Preview...';}
+  showStatus('cloudConnectionStatus','Comparing this device with Google Sheets. READ ONLY: no records will be changed.');
+
+  try{
+    const [localSets,deletions]=await Promise.all([
+      Promise.all(tabs.map(item=>dbGetAll(item.store))),
+      dbGetAll('syncDeletions')
+    ]);
+
+    const lines=['SYNC PREVIEW (READ ONLY)','No records have been changed.'];
+    let totalLocalOnly=0,totalCloudOnly=0,totalLocalNewer=0,totalCloudNewer=0,totalLocalDeletes=0,totalCloudDeletes=0,totalSame=0;
+
+    for(let i=0;i<tabs.length;i++){
+      const item=tabs[i];
+      const localRecords=Array.isArray(localSets[i])?localSets[i]:[];
+      const localMap=new Map(localRecords.map(record=>[String(record.id),record]));
+      const localDeleteMap=new Map(
+        deletions.filter(entry=>entry.storeName===item.store).map(entry=>[String(entry.recordId),entry])
+      );
+
+      const range=encodeURIComponent(item.tab+'!A1:D');
+      const response=await fetch(
+        'https://sheets.googleapis.com/v4/spreadsheets/'+
+        encodeURIComponent(STUDY_ROOM_SPREADSHEET_ID)+
+        '/values/'+range,
+        {headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}}
+      );
+      const payload=await response.json().catch(()=>({}));
+      if(!response.ok){
+        throw new Error(payload.error && payload.error.message ? payload.error.message : 'Unable to read '+item.tab+'.');
+      }
+
+      const rows=Array.isArray(payload.values)?payload.values:[];
+      const headers=(rows[0]||[]).map(value=>String(value||'').trim());
+      const expected=['ID','UPDATED_AT','DELETED_AT','DATA_JSON'];
+      if(!expected.every((header,index)=>headers[index]===header)){
+        throw new Error(item.tab+' has unexpected headers. Run Check Database (Read Only) first.');
+      }
+
+      const cloudMap=new Map();
+      for(const row of rows.slice(1)){
+        const id=String(row[0]||'').trim();
+        if(!id)continue;
+        let record=null;
+        if(row[3]){
+          try{record=JSON.parse(row[3]);}
+          catch(error){throw new Error('Invalid DATA_JSON in '+item.tab+' for record '+id+'. No changes were made.');}
+        }
+        cloudMap.set(id,{
+          id,
+          updatedAt:String(row[1]||''),
+          deletedAt:String(row[2]||''),
+          record
+        });
+      }
+
+      let localOnly=0,cloudOnly=0,localNewer=0,cloudNewer=0,localDeletes=0,cloudDeletes=0,same=0;
+      const allIds=new Set([...localMap.keys(),...cloudMap.keys(),...localDeleteMap.keys()]);
+      for(const id of allIds){
+        const local=localMap.get(id);
+        const cloud=cloudMap.get(id);
+        const localDeletion=localDeleteMap.get(id);
+        const cloudDeleted=!!(cloud&&cloud.deletedAt);
+
+        if(localDeletion && cloudDeleted){same++;continue;}
+        if(localDeletion){localDeletes++;continue;}
+        if(cloudDeleted){cloudDeletes++;continue;}
+        if(local && !cloud){localOnly++;continue;}
+        if(!local && cloud){cloudOnly++;continue;}
+        if(local && cloud){
+          const localTime=Date.parse(local.updated||local.updatedAt||local.date||local.created||'')||0;
+          const cloudTime=Date.parse(cloud.updatedAt||'')||0;
+          if(localTime>cloudTime)localNewer++;
+          else if(cloudTime>localTime)cloudNewer++;
+          else same++;
+        }
+      }
+
+      totalLocalOnly+=localOnly;
+      totalCloudOnly+=cloudOnly;
+      totalLocalNewer+=localNewer;
+      totalCloudNewer+=cloudNewer;
+      totalLocalDeletes+=localDeletes;
+      totalCloudDeletes+=cloudDeletes;
+      totalSame+=same;
+      lines.push(
+        item.tab+': local '+localRecords.length+
+        ', cloud '+Array.from(cloudMap.values()).filter(row=>!row.deletedAt).length+
+        ', local-only '+localOnly+
+        ', cloud-only '+cloudOnly+
+        ', newer on device '+localNewer+
+        ', newer in cloud '+cloudNewer+
+        ', local deletions pending '+localDeletes+
+        ', cloud deletions pending '+cloudDeletes
+      );
+    }
+
+    lines.push('');
+    lines.push('TOTALS:');
+    lines.push('Local-only records: '+totalLocalOnly);
+    lines.push('Cloud-only records: '+totalCloudOnly);
+    lines.push('Newer on this device: '+totalLocalNewer);
+    lines.push('Newer in Google Sheets: '+totalCloudNewer);
+    lines.push('Local deletions pending: '+totalLocalDeletes);
+    lines.push('Cloud deletions pending: '+totalCloudDeletes);
+    lines.push('Same timestamp / already matched: '+totalSame);
+    lines.push('');
+    lines.push('READ ONLY: No records were uploaded, edited, or deleted.');
+    showStatus('cloudConnectionStatus',lines.join('\n'));
+  }catch(error){
+    console.error('Read-only sync preview failed:',error);
+    showStatus('cloudConnectionStatus','Sync preview could not be completed: '+error.message+'\nNo records were changed.');
+  }finally{
+    if(button){button.disabled=false;button.textContent='Preview Sync (Read Only)';}
+  }
+}
+
+/* TWO-WAY SYNC
+   User-triggered only. Cloud changes are written first; local changes follow only
+   after Google confirms the cloud batch. Timestamp ties with different content
+   are left untouched and reported as conflicts. */
+const STUDY_ROOM_SYNC_TABS=[
+  {tab:'NOTES',store:'notes'},
+  {tab:'QUALITIES',store:'qualities'},
+  {tab:'QUALITY_HISTORY',store:'qualityHistory'},
+  {tab:'BOOKMARKS',store:'bookmarks'},
+  {tab:'DAILY_ENTRIES',store:'dailyEntries'},
+  {tab:'BIBLE_CHARACTERS',store:'characterStudies'}
+];
+
+function studyRoomRecordTime(record){
+  if(!record)return 0;
+  const candidates=[record.updated,record.updatedAt,record.date,record.created,record.timestamp];
+  for(const value of candidates){
+    const time=Date.parse(value||'');
+    if(Number.isFinite(time)&&time>0)return time;
+  }
+  return 0;
+}
+
+function studyRoomSafeCloudRecord(record,storeName){
+  const copy=JSON.parse(JSON.stringify(record));
+  // Character photos are kept locally for now. Drive image-file sync is a separate
+  // phase, so never place large base64 images inside a Sheets cell.
+  if(storeName==='characterStudies' && typeof copy.image==='string' && copy.image.startsWith('data:')){
+    copy.image='';
+    copy.imageSyncPending=true;
+  }
+  return copy;
+}
+
+async function studyRoomReadCloudTab(tab){
+  const range=encodeURIComponent(tab+'!A1:D');
+  const response=await fetch(
+    'https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(STUDY_ROOM_SPREADSHEET_ID)+'/values/'+range,
+    {headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken}}
+  );
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error&&payload.error.message?payload.error.message:'Unable to read '+tab+'.');
+  const rows=Array.isArray(payload.values)?payload.values:[];
+  const expected=['ID','UPDATED_AT','DELETED_AT','DATA_JSON'];
+  const headers=(rows[0]||[]).map(value=>String(value||'').trim());
+  if(!expected.every((value,index)=>headers[index]===value)){
+    throw new Error(tab+' has incorrect headers. Run Check Database (Read Only) first.');
+  }
+  const map=new Map();
+  rows.slice(1).forEach((row,index)=>{
+    const id=String(row[0]||'').trim();
+    if(!id)return;
+    if(map.has(id))throw new Error('Duplicate record ID '+id+' found in '+tab+'. No data was changed.');
+    let record=null;
+    if(row[3]){
+      try{record=JSON.parse(row[3]);}
+      catch(error){throw new Error('Invalid JSON for record '+id+' in '+tab+'. No data was changed.');}
+    }
+    map.set(id,{
+      id,
+      rowNumber:index+2,
+      updatedAt:String(row[1]||''),
+      deletedAt:String(row[2]||''),
+      record
+    });
+  });
+  return {map,nextRow:Math.max(2,rows.length+1)};
+}
+
+/* Apply all local sync changes in one IndexedDB transaction.
+   If any request fails, IndexedDB aborts the entire local batch. */
+function applyStudyRoomLocalSyncActions(actions){
+  return new Promise((resolve,reject)=>{
+    if(!db){reject(new Error('Local database is not ready.'));return;}
+    const stores=[...new Set([...STUDY_ROOM_SYNC_TABS.map(item=>item.store),'syncDeletions'])];
+    let transaction;
+    try{
+      transaction=db.transaction(stores,'readwrite');
+      actions.forEach(action=>{
+        if(action.type==='putLocal' && action.record){
+          transaction.objectStore(action.store).put(action.record);
+          transaction.objectStore('syncDeletions').delete(action.store+':'+String(action.record.id));
+        }else if(action.type==='deleteLocal'){
+          transaction.objectStore(action.store).delete(action.id);
+        }else if(action.type==='clearDeletion'){
+          transaction.objectStore('syncDeletions').delete(action.store+':'+String(action.id));
+        }
+      });
+    }catch(error){
+      try{if(transaction)transaction.abort();}catch(ignore){}
+      reject(error);
+      return;
+    }
+    transaction.oncomplete=()=>resolve();
+    transaction.onerror=()=>reject(transaction.error||new Error('Local sync transaction failed.'));
+    transaction.onabort=()=>reject(transaction.error||new Error('Local sync transaction was aborted. No partial local changes were committed.'));
+  });
+}
+
+async function syncStudyRoomNow(){
+  const button=document.getElementById('cloudSyncNowButton');
+  if(!STUDY_ROOM_SPREADSHEET_ID){
+    showStatus('cloudConnectionStatus','Connect your Google account first.');
+    return;
+  }
+  if(!studyRoomGoogleAccessToken || Date.now()>=studyRoomGoogleTokenExpiry-30000){
+    showStatus('cloudConnectionStatus','Your Google authorization has expired. Reconnect before syncing.');
+    return;
+  }
+  if(!dbReady){
+    showStatus('cloudConnectionStatus','Local database is not ready. No data was changed.');
+    return;
+  }
+
+  const confirmed=await showAppConfirm(
+    'This will compare and synchronize your six local record groups with your private Google Drive database. Newer records are kept, deletions are synchronized, and timestamp conflicts are left untouched. Character photos stored on this device will remain local for now. Continue?',
+    'Sync THE STUDY ROOM',
+    'Continue Sync'
+  );
+  if(!confirmed)return;
+
+  if(button){button.disabled=true;button.textContent='Syncing...';}
+  showStatus('cloudConnectionStatus','Preparing a safe two-way sync. Do not close the app.');
+  let cloudWrites=0,localWrites=0,localDeletes=0,localTombstonesCleared=0,conflicts=0,imageWarnings=0;
+
+  try{
+    const [localSets,deletions]=await Promise.all([
+      Promise.all(STUDY_ROOM_SYNC_TABS.map(item=>dbGetAll(item.store))),
+      dbGetAll('syncDeletions')
+    ]);
+    const localDeleteByStore=new Map();
+    deletions.forEach(entry=>{
+      if(!localDeleteByStore.has(entry.storeName))localDeleteByStore.set(entry.storeName,new Map());
+      localDeleteByStore.get(entry.storeName).set(String(entry.recordId),entry);
+    });
+
+    const cloudChanges=[];
+    const localActions=[];
+    const conflictLines=[];
+
+    for(let index=0;index<STUDY_ROOM_SYNC_TABS.length;index++){
+      const item=STUDY_ROOM_SYNC_TABS[index];
+      const localRecords=Array.isArray(localSets[index])?localSets[index]:[];
+      const localMap=new Map(localRecords.map(record=>[String(record.id),record]));
+      const deleteMap=localDeleteByStore.get(item.store)||new Map();
+      const cloud=await studyRoomReadCloudTab(item.tab);
+      let appendRow=cloud.nextRow;
+      const allIds=new Set([...localMap.keys(),...deleteMap.keys(),...cloud.map.keys()]);
+
+      for(const id of allIds){
+        const local=localMap.get(id)||null;
+        const deletion=deleteMap.get(id)||null;
+        const cloudRow=cloud.map.get(id)||null;
+        const localTime=studyRoomRecordTime(local);
+        const localDeleteTime=Date.parse(deletion?.deletedAt||'')||0;
+        const cloudTime=Date.parse(cloudRow?.updatedAt||'')||0;
+        const cloudDeleteTime=Date.parse(cloudRow?.deletedAt||'')||0;
+        const localIsDeleted=!!deletion && (!local || localDeleteTime>localTime);
+        const cloudIsDeleted=!!cloudRow?.deletedAt;
+
+        const queueCloud=(record,updatedAt,deletedAt)=>{
+          let safeRecord=record?studyRoomSafeCloudRecord(record,item.store):null;
+          if(item.store==='characterStudies' && record && typeof record.image==='string' && record.image.startsWith('data:'))imageWarnings++;
+          const row=[id,updatedAt||new Date().toISOString(),deletedAt||'',safeRecord?JSON.stringify(safeRecord):''];
+          const rowNumber=cloudRow?cloudRow.rowNumber:appendRow++;
+          cloudChanges.push({range:item.tab+'!A'+rowNumber+':D'+rowNumber,values:[row]});
+          cloudWrites++;
+        };
+
+        if(localIsDeleted){
+          if(cloudIsDeleted){
+            if(localDeleteTime>cloudDeleteTime){
+              queueCloud(null,new Date(localDeleteTime).toISOString(),new Date(localDeleteTime).toISOString());
+            }
+            localActions.push({type:'clearDeletion',store:item.store,id});
+            continue;
+          }
+          if(!cloudRow || localDeleteTime>=cloudTime){
+            queueCloud(null,new Date(localDeleteTime).toISOString(),new Date(localDeleteTime).toISOString());
+            localActions.push({type:'deleteLocal',store:item.store,id});
+            localActions.push({type:'clearDeletion',store:item.store,id});
+          }else{
+            localActions.push({type:'putLocal',store:item.store,record:cloudRow.record});
+          }
+          continue;
+        }
+
+        if(cloudIsDeleted){
+          if(local && localTime>cloudDeleteTime){
+            queueCloud(local,new Date(localTime).toISOString(),'');
+            localActions.push({type:'clearDeletion',store:item.store,id});
+          }else{
+            if(local){localActions.push({type:'deleteLocal',store:item.store,id});localDeletes++;}
+            if(deletion)localActions.push({type:'clearDeletion',store:item.store,id});
+          }
+          continue;
+        }
+
+        if(local && !cloudRow){
+          queueCloud(local,new Date(localTime||Date.now()).toISOString(),'');
+          localActions.push({type:'clearDeletion',store:item.store,id});
+          continue;
+        }
+
+        if(!local && cloudRow){
+          if(cloudRow.record){
+            localActions.push({type:'putLocal',store:item.store,record:cloudRow.record});
+          }
+          continue;
+        }
+
+        if(local && cloudRow){
+          if(!cloudRow.record){
+            conflictLines.push(item.tab+' / '+id+': cloud row has no record data');
+            conflicts++;
+            continue;
+          }
+          if(localTime>cloudTime){
+            queueCloud(local,new Date(localTime).toISOString(),'');
+            localActions.push({type:'clearDeletion',store:item.store,id});
+          }else if(cloudTime>localTime){
+            localActions.push({type:'putLocal',store:item.store,record:cloudRow.record});
+          }else{
+            const localJson=JSON.stringify(studyRoomSafeCloudRecord(local,item.store));
+            const cloudJson=JSON.stringify(cloudRow.record);
+            if(localJson!==cloudJson){
+              conflictLines.push(item.tab+' / '+id+': same timestamp but different content');
+              conflicts++;
+            }
+          }
+        }
+      }
+    }
+
+    if(!navigator.onLine)throw new Error('This device appears to be offline. No changes were applied.');
+    if(!studyRoomGoogleAccessToken || Date.now()>=studyRoomGoogleTokenExpiry-30000){
+      throw new Error('Google authorization expired while preparing sync. No changes were applied.');
+    }
+
+    // Commit cloud writes in one Sheets batch. Nothing local is changed before this succeeds.
+    if(cloudChanges.length){
+      const response=await fetch(
+        'https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(STUDY_ROOM_SPREADSHEET_ID)+'/values:batchUpdate',
+        {
+          method:'POST',
+          headers:{Authorization:'Bearer '+studyRoomGoogleAccessToken,'Content-Type':'application/json'},
+          body:JSON.stringify({valueInputOption:'RAW',data:cloudChanges})
+        }
+      );
+      const payload=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(payload.error&&payload.error.message?payload.error.message:'Google Sheets could not save the sync changes.');
+    }
+
+    // Preserve device-only character photos before opening the atomic write transaction.
+    for(const action of localActions){
+      if(action.type==='putLocal' && action.record &&
+         action.store==='characterStudies' && action.record.imageSyncPending){
+        const existing=await dbGet(action.store,action.record.id);
+        if(existing && typeof existing.image==='string' && existing.image.startsWith('data:')){
+          action.record={...action.record,image:existing.image};
+        }
+      }
+    }
+
+    // All local downloads, deletions, and tombstone cleanup commit together or not at all.
+    await applyStudyRoomLocalSyncActions(localActions);
+    localWrites=localActions.filter(action=>action.type==='putLocal' && action.record).length;
+    localDeletes=localActions.filter(action=>action.type==='deleteLocal').length;
+    localTombstonesCleared=localActions.filter(action=>action.type==='clearDeletion').length;
+
+    await loadAllLocalData();
+    renderNotes();renderGrowth();renderDailyEntries();renderBookmarks();renderCharacterStudies();updateDashboard();
+
+    const summary=[
+      'SYNC COMPLETED.',
+      'Cloud rows written: '+cloudWrites,
+      'Records downloaded/updated on this device: '+localWrites,
+      'Local records removed by newer cloud deletions: '+localDeletes,
+      'Local deletion markers cleared: '+localTombstonesCleared,
+      'Unresolved timestamp conflicts: '+conflicts
+    ];
+    if(imageWarnings)summary.push('Character photos remain on this device and were not uploaded: '+imageWarnings+'.');
+    if(conflictLines.length)summary.push('Conflicts left unchanged:\n'+conflictLines.slice(0,10).join('\n'));
+    summary.push('');
+    summary.push('Your local database remains available offline.');
+    showStatus('cloudConnectionStatus',summary.join('\n'));
+  }catch(error){
+    console.error('THE STUDY ROOM sync failed:',error);
+    showStatus('cloudConnectionStatus','Sync could not be completed: '+error.message+'\nPlease run Preview Sync (Read Only) before trying again. Your local records were not intentionally cleared.');
+  }finally{
+    if(button){button.disabled=false;button.textContent='Sync Now';}
+  }
+}
+
+function disconnectStudyRoomGoogle(){
+  if(studyRoomGoogleAccessToken && window.google && google.accounts && google.accounts.oauth2){
+    google.accounts.oauth2.revoke(studyRoomGoogleAccessToken,()=>{});
+  }
+  studyRoomGoogleAccessToken = '';
+  studyRoomGoogleTokenExpiry = 0;
+  STUDY_ROOM_SPREADSHEET_ID = '';
+  document.getElementById('cloudConnectionBadge').textContent = 'Not connected';
+  document.getElementById('cloudAccountEmail').textContent = '';
+  document.getElementById('cloudDisconnectButton').disabled = true;
+  const button = document.getElementById('cloudConnectButton');
+  if(button){
+    button.disabled = false;
+    button.textContent = 'Connect Google Account';
+  }
+  showStatus('cloudConnectionStatus','Google connection cleared from this app session.');
+}
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="onStudyRoomGoogleLibraryLoaded()"></script>
+
+</body>
+</html>
