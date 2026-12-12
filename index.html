@@ -2532,7 +2532,7 @@ function requestDailyTextFromAppsScript(language){
     script.onerror=()=>finish(new Error('Unable to connect to the Daily Text service.'));
     const timeoutId=setTimeout(()=>finish(new Error('The Daily Text request timed out.')),20000);
 
-    script.src='https://script.google.com/macros/s/AKfycbwFVmees5eCdfpYAGFisYpY-uuqlWvGH6Hk1Jd67c6mULwdjEcdhgaL8MpqVHrYp7DYgg/exec?action=dailyText&language='+encodeURIComponent(language)+'&callback='+encodeURIComponent(callbackName);
+    script.src='https://script.google.com/macros/s/AKfycbz-NWtOUOxGWnZm_KL7mq1liz94iSBH6SNtu1yh-LJeoywyi8yjyLWLHVN33KxgEKKmNg/exec?action=dailyText&language='+encodeURIComponent(language)+'&callback='+encodeURIComponent(callbackName);
     document.head.appendChild(script);
   });
 }
@@ -3527,6 +3527,7 @@ function resetTheme(){
 /* START APPLICATION */
 
 initializeApp();
+requestStudyRoomPersistentStorage();
 </script>
 
 <script>
@@ -3539,6 +3540,18 @@ if('serviceWorker' in navigator){
 </script>
 
 <script>
+/* Request persistent browser storage when supported. This does not override Safari's own storage policies. */
+async function requestStudyRoomPersistentStorage(){
+  try{
+    if(navigator.storage && navigator.storage.persist){
+      const granted=await navigator.storage.persist();
+      console.info('THE STUDY ROOM persistent storage:',granted?'granted':'not granted');
+    }
+  }catch(error){
+    console.info('Persistent storage request unavailable:',error);
+  }
+}
+
 /* GOOGLE DRIVE DATABASE CONNECTION: MULTI-USER, PRIVATE PER ACCOUNT */
 const STUDY_ROOM_GOOGLE_CLIENT_ID = '1012197928818-5t37frp3iohfp44aibup52qhppmpdb32.apps.googleusercontent.com';
 let STUDY_ROOM_SPREADSHEET_ID = '';
